@@ -455,9 +455,7 @@ layer count.</p>
 <h3 id="do-i-need-via-in-pad-for-my-bga">Do I need via-in-pad for my BGA?</h3>
 <p>If the escape channel is zero, yes. Via-in-pad requires the vias to be filled
 and capped (POFV/VIPPO) so solder does not wick down the barrel — which is free
-at some Chinese fabs on 6+ layers and around +40 % at US fabs. Check the
-tradeoff in the <a href="dfm-thermal-emc.html#pcb-cost-estimator">PCB Cost
-Estimator</a>.</p>
+at some Chinese fabs on 6+ layers and around +40 % at US fabs.</p>
 <h3 id="does-the-bga-pad-designer-know-about-specific-parts">Does the BGA Pad Designer know about specific parts?</h3>
 <p>No, deliberately. The preset dropdown lists standard pitch and ball geometries
 only — it is a shortcut for typing two numbers, not a parts library. Read the
@@ -522,10 +520,8 @@ frequency the stub shorts the signal layer and energy stops getting through.
 The dashed-blue marker is your Nyquist; you want a lot of distance between the
 two.</p>
 <h3 id="what-does-back-drilling-cost">What does back-drilling cost?</h3>
-<p>Roughly +17 % at a Chinese fab and +30 % at a US fab. Model it with the rest of
-your feature set in the <a href="dfm-thermal-emc.html#pcb-cost-estimator">PCB Cost
-Estimator</a> — it is often cheaper than the
-laminate upgrade you were considering instead.</p>
+<p>Roughly +17 % at a Chinese fab and +30 % at a US fab. It is often cheaper than
+the laminate upgrade you were considering instead.</p>
 <h3 id="can-i-avoid-stubs-without-back-drilling">Can I avoid stubs without back-drilling?</h3>
 <p>Yes: route the high-speed signal on the layer pair that leaves the shortest
 unused barrel, use blind or buried vias so there is no stub at all, or use a
@@ -763,18 +759,6 @@ compare two layouts, not to predict a pass.</p>
 frequency. Halving the loop area buys 6 dB, and the frequency term means the
 harmonics of a fast edge dominate. That is the quantitative argument for tight
 return paths — it is not a rule of thumb, it is a squared term.</p>
-<h3 id="what-does-a-6-layer-board-cost">What does a 6-layer board cost?</h3>
-<p>Put the specification into the <a href="dfm-thermal-emc.html#pcb-cost-estimator">PCB Cost
-Estimator</a> and compare regions. Note that
-6 layers is often a sweet spot at Chinese proto fabs because of how their
-promotional pricing is structured — the tool models that rather than assuming a
-smooth curve.</p>
-<h3 id="why-is-my-cost-estimate-different-from-the-fabs-quote">Why is my cost estimate different from the fab's quote?</h3>
-<p>The estimator is engineering-grade, typically within ±25 %. It models published
-price structures rather than any particular fab's live pricing, and it cannot
-know about promotions, panel utilisation on your specific board outline, or
-your account's negotiated rates. Always verify on the fab's quote page before
-purchasing.</p>
 <h3 id="which-features-are-free-at-chinese-fabs-but-expensive-in-the-us">Which features are free at Chinese fabs but expensive in the US?</h3>
 <p>Controlled impedance, ENIG on 6+ layers, POFV/VIPPO via fill, non-green
 soldermask and both-sides silkscreen are all commonly free at Chinese proto
@@ -864,10 +848,8 @@ hold.</p>
 <a href="trace-and-routing.html#differential-pair-designer">Differential Pair Designer</a>
 for the geometry, <a href="signal-integrity.html#channel-insertion-loss-budget">Insertion Loss
 Budget</a> to check the channel,
-<a href="signal-integrity.html#via-stub-impact-s21-eye-and-budget">Via Stub Impact</a> to
-decide on back-drilling, and <a href="dfm-thermal-emc.html#pcb-cost-estimator">PCB Cost
-Estimator</a> to price what you just
-specified.</p>
+and <a href="signal-integrity.html#via-stub-impact-s21-eye-and-budget">Via Stub Impact</a> to
+decide on back-drilling.</p>
 <h2 id="trust-and-limits">Trust and limits</h2>
 <h3 id="how-do-i-know-these-numbers-are-right">How do I know these numbers are right?</h3>
 <p>Every calculator names the standard or paper it implements, and the toolkit is
@@ -877,9 +859,8 @@ verification pages comparing results against independent third-party
 calculators. See <a href="verification-and-limits.html">Verification and limits</a>.</p>
 <h3 id="what-does-engineering-grade-mean">What does &quot;engineering-grade&quot; mean?</h3>
 <p>Good enough to make a design decision with, not good enough to be a
-specification or a contract. The cost estimator is within about ±25 % of a real
-quote; the EMC tool is a screen, not a compliance prediction; the BGA standoff
-is a geometry estimate. Where a number is an estimate, the tool says so.</p>
+specification or a contract. The EMC tool is a screen, not a compliance
+prediction; the BGA standoff is a geometry estimate. Where a number is an estimate, the tool says so.</p>
 <h3 id="can-i-use-this-for-a-safety-critical-design">Can I use this for a safety-critical design?</h3>
 <p>Use it for exploration and sizing, then verify anything safety-related against
 the governing standard and your own qualification process. The creepage and

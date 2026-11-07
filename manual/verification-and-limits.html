@@ -62,10 +62,10 @@ pinned so it cannot drift silently.</li>
 list say what it would take.</li>
 </ul>
 <h3 id="the-scoreboard-in-numbers">The scoreboard in numbers</h3>
-<p>On 2026-11-04: 69 benchmarks, 656 gated checks, 636 within tolerance and 20
-known failures. Of the 52 tools, 37 pass (14 with a part still unchecked), 3
+<p>On 2026-11-07: 69 benchmarks, 656 gated checks, 636 within tolerance and 20
+known failures. Of the 51 tools, 37 pass (14 with a part still unchecked), 3
 have a known failure (Trace Impedance, Differential Pair Designer, Radiated
-Emissions) and 12 have no external check yet.</p>
+Emissions) and 11 have no external check yet.</p>
 <h3 id="kinds-of-reference">Kinds of reference</h3>
 <p>From strongest: <strong>exact</strong> (an analytic answer or a definition), <strong>measured</strong>
 hardware, <strong>published tools</strong> (commercial solvers' results in a paper),
@@ -928,17 +928,14 @@ plane is not; read it as a lower bound.</p>
 <h3 id="not-yet-validated">Not yet validated</h3>
 <p>Material Comparison, Stackup Symmetry, BGA Escape, Fusing Current, Min
 Conductor Spacing, Microvia Analyzer, Padstack, DDR Length Matching, MLCC
-DC-Bias, Mounting Inductance, Planar Spiral Inductor, PCB Cost and the PCB
-Design Wizard have no external check yet. Their numbers are transcribed
+DC-Bias, Mounting Inductance, Planar Spiral Inductor and the PCB Design Wizard
+have no external check yet. Their numbers are transcribed
 standards, vendor-style data or rules of thumb, as each tool's help says.</p>
 <h2 id="what-engineering-grade-means">What &quot;engineering-grade&quot; means</h2>
 <p>Several tools carry that phrase. It means the answer is good enough to make a
 design decision with, and not good enough to be a specification or a contract.</p>
 <p>Concretely:</p>
 <ul>
-<li>The <a href="dfm-thermal-emc.html#pcb-cost-estimator">PCB Cost Estimator</a> is typically
-within ±25 % of a real quote. Use it to compare options; get a real quote
-before you buy.</li>
 <li>The <a href="dfm-thermal-emc.html#radiated-emissions--small-loop">Radiated Emissions</a>
 tool is a first-order screen. It will tell you which harmonic is your problem
 and whether one layout is better than another. It will not tell you that you
@@ -973,8 +970,9 @@ lumped-resistance networks.</p>
 should be; it cannot tell you whether your board follows them.</p>
 <p><strong>It does not compare two revisions of anything</strong>, and it has no project or
 document model — inputs reset when you reopen a tool.</p>
-<p><strong>It does not quote.</strong> The cost estimator models published price structures; it
-is not connected to any fab and cannot place an order.</p>
+<p><strong>It does not price a board.</strong> The PCB Design Wizard weighs relative cost from
+published price structures when it ranks stackups, but it shows no price, is
+not connected to any fab and cannot place an order.</p>
 <p><strong>It does not phone home.</strong> No account, no telemetry, no upload of your inputs.</p>
 <h2 id="when-to-distrust-a-result">When to distrust a result</h2>
 <ul>

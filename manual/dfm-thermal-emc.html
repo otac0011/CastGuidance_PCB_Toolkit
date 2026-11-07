@@ -60,51 +60,6 @@ larger aperture, or a nano-coated or electroformed stencil that releases better
 than laser-cut stainless. On a mixed board where fine-pitch parts need 3 mil and
 connectors need 5 mil, a <strong>step stencil</strong> — locally thinned over the fine-pitch
 area — is the standard answer.</p>
-<h2 id="pcb-cost-estimator">PCB Cost Estimator</h2>
-<p>A fabrication-cost model with regional pricing, per-feature multipliers and the
-current US tariff stack. It is for comparing options — &quot;what does six layers
-cost versus four&quot;, &quot;what does switching to Rogers do&quot; — before you go to a real
-quote.</p>
-<h3 id="the-model">The model</h3>
-<p>Each cost factor carries both a <strong>raw multiplier</strong> (what the reference data
-says, e.g. ×5.00 for a Tachyon 100G laminate) and a <strong>cost share</strong> (the
-fraction of board cost that factor actually affects — about 20 % for a
-prototype, since laminate is a small part of small-quantity board cost).</p>
-<p>The effective multiplier is <code>1 + (raw − 1) × share</code>. So Tachyon 100G on a
-4-layer 5-piece prototype multiplies the board by ×1.80, not ×5.00. The same
-laminate on a 12-layer 1000-piece order has a higher share — material amortises
-more of the total once setup is spread — giving ×2.80.</p>
-<p>The breakdown table shows all three columns (Raw, Share, Effect) so you can see
-the reasoning rather than trusting a single number.</p>
-<h3 id="input-groups">Input groups</h3>
-<p><strong>Order.</strong> Region (China DDP, JLCPCB/PCBWay class, or USA, 4PCB/Sierra/OSH Park
-class), quantity, and board size. The 5-piece prototype is the baseline anchor.
-Area scaling starts above 100 × 100 mm.</p>
-<p><strong>Stackup.</strong> Layer count, board thickness, outer and inner copper weight.</p>
-<p><strong>Fabrication.</strong> Trace/space, material (the same laminate library as the
-impedance tool, each carrying a board-cost factor), surface finish, soldermask
-colour, silkscreen.</p>
-<p><strong>Vias and drill.</strong> Via finish, via-in-pad, minimum drill, PTH aspect ratio,
-drill density.</p>
-<p><strong>HDI and microvias.</strong> HDI build (None / 1+N+1 / 2+N+2 / 3+N+3 / any-layer
-ELIC), laser microvia diameter, microvia stacking, backdrilling.</p>
-<p><strong>Signal integrity.</strong> Controlled impedance and its tolerance.</p>
-<p><strong>Mechanical.</strong> Castellated holes, edge plating.</p>
-<p><strong>Quality and turnaround.</strong> IPC class, lead time.</p>
-<p><strong>Add-ons.</strong> Stencil, construction type (rigid FR-4, aluminium MCPCB,
-copper-core, flex, rigid-flex, ceramic), and a US tariff toggle.</p>
-<h3 id="outputs">Outputs</h3>
-<p>A hero block with total order price, per-piece price and the multiplier/fee
-breakdown, followed by a table of every factor that contributed. Warnings flag
-combinations the reference data explicitly calls out — AS9100 with a Chinese
-fab, ceramic substrates being quote-only, sub-MOQ orders.</p>
-<p><strong>Insight.</strong> Several things that feel expensive are free at Chinese proto fabs
-and expensive in the US: controlled impedance, ENIG on 6+ layers, POFV/VIPPO,
-non-green soldermask, both-sides silkscreen. Several things are expensive
-everywhere: layer count, exotic laminate, tight drill, HDI. The breakdown table
-is there so you can find which knob is actually costing you.</p>
-<p><strong>Engineering-grade, not quote-grade.</strong> Typically within ±25 % of a real quote.
-Always verify on the fab's own quote page before purchasing.</p>
 <h2 id="thermal-management">Thermal Management</h2>
 <p>Junction temperature with and without a heatsink.</p>
 <p><strong>Inputs.</strong> Ambient T_a, dissipated power P, θJA from the package datasheet,

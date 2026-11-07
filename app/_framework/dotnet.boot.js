@@ -1,7 +1,7 @@
 export const config = /*json-start*/{
   "mainAssemblyName": "CastGuidance.Browser.dll",
   "resources": {
-    "hash": "sha256-HV+p6mCjPoKqvOF8vLKt9kVwtapMGFxT3a9bGQRJkEc=",
+    "hash": "sha256-ReiDydIlo80ZjyctLSKJCxXeZUOxHe8EbCvpwfwncuY=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.js"
@@ -15,7 +15,7 @@ export const config = /*json-start*/{
     "wasmNative": [
       {
         "name": "dotnet.native.wasm",
-        "hash": "sha256-D3angtZ0Xy3ww0mAlAi9reVe6XGmRCx23sR7z4QXHjM="
+        "hash": "sha256-THs1FrrNkQxhw6EVqcpc9mRRBiinbP/hSFhuHTbnD7o="
       }
     ],
     "icu": [
@@ -104,37 +104,37 @@ export const config = /*json-start*/{
       {
         "virtualPath": "CastGuidance.Browser.wasm",
         "name": "CastGuidance.Browser.wasm",
-        "hash": "sha256-3B7rjuhfC+5JMvU2sCEA79jbNRq3ki8RHikqlzrrTIM="
+        "hash": "sha256-0TQnD8zVaTKhBGfCu31a3i0x+ZnR/m2KxewU/dDpW+Q="
       },
       {
         "virtualPath": "CastGuidance.Core.wasm",
         "name": "CastGuidance.Core.wasm",
-        "hash": "sha256-XHKx3BND6Duyq14wM/1Wdjw3e/6vZp+Wmbbj6aIHfOE="
+        "hash": "sha256-vTTc0Ue6ExE3sPRPpgNxVFlJPHOEQylB9moOypo4e4Y="
       },
       {
         "virtualPath": "CastGuidance.Data.wasm",
         "name": "CastGuidance.Data.wasm",
-        "hash": "sha256-sS7J+VIhW9jLbQli764PigHgQnkrc39XGDCXU5MSbaE="
+        "hash": "sha256-6GBnOlIrgLQ6dezQpbXEBCYcyqnKmFTANi+u2ayqcR4="
       },
       {
         "virtualPath": "CastGuidance.Licensing.wasm",
         "name": "CastGuidance.Licensing.wasm",
-        "hash": "sha256-sLH8flmihpHCEUNZoEcRa2NWuqawMbimfreXBVDR3IU="
+        "hash": "sha256-fhjPSpvNy8ox8dPuVB9uDjWtWRDlRSqF1q9JvZB0QJU="
       },
       {
         "virtualPath": "CastGuidance.Tools.wasm",
         "name": "CastGuidance.Tools.wasm",
-        "hash": "sha256-RgOhTeVAFyaGm1fBeVFYckoDHoHVUq2jrWYkoaSMqB0="
+        "hash": "sha256-1Y2h9EwwACY6DRdUELci0SvTbOeiSaTTKVozRCyzJYE="
       },
       {
         "virtualPath": "CastGuidance.UI.Avalonia.wasm",
         "name": "CastGuidance.UI.Avalonia.wasm",
-        "hash": "sha256-DEbEOMnSdqM7UjoW5By70I89iuN6YkRBTmaQ6NIuiSQ="
+        "hash": "sha256-9l9JNQorQukbbuYDiwi6KiG1r95epxYhh5uY3y/2NLQ="
       },
       {
         "virtualPath": "CastGuidance.UI.Shared.wasm",
         "name": "CastGuidance.UI.Shared.wasm",
-        "hash": "sha256-FLP7pkUxteTiVsDbQhSgRlHekXzyocOk1H4muUrDOXk="
+        "hash": "sha256-hTsuaJ4H1AvIgqguG4qrpH+t8Ip+IcnJi/r9zVJCigY="
       },
       {
         "virtualPath": "ExCSS.wasm",
