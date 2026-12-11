@@ -40,22 +40,28 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <p>The first decisions on a board: what laminate, how many layers, how thick, and
 whether the copper balance will let it come out flat.</p>
 <h2 id="material-comparison">Material Comparison</h2>
-<p>Every laminate the toolkit knows, on one screen: Panasonic Megtron, Isola, AGC,
-Rogers, ITEQ, EMC, TUC, Shengyi, Ventec and generic FR-4. That is every material
-in the Trace Impedance tool's picker, about 60 rows. It exists so you can compare
-candidates without opening a dozen datasheet PDFs, and every row opens its own
-datasheet when you want the source.</p>
+<p>Every laminate the toolkit knows, on one screen: Panasonic MEGTRON, Isola, AGC,
+Rogers, ITEQ, EMC, TUC, Shengyi, Ventec and generic FR-4, plus the
+embedded-capacitance films (FaradFlex, 3M ECM, Interra). That is every material
+in the Trace Impedance tool's picker and about 80 rows in all. It exists so you
+can compare candidates without opening a dozen datasheet PDFs, and every row
+opens its own datasheet when you want the source.</p>
 <p><strong>One row per product and glass.</strong> A material sold in both regular and low-Dk
-glass has two rows, because they are two products: Megtron 6 is R-5775(N) in
+glass has two rows, because they are two products: MEGTRON6 is R-5775(N) in
 low-Dk glass and R-5775(K)/(G) in E-glass, with different Dk, Df and weaves. The
-two rows sort next to each other. A row marked <strong>(inferred)</strong> is one whose maker
-does not name the glass; its table fits that glass. Hover the Glass cell for the
-maker's own words.</p>
+two rows sort next to each other. Where a grade's name extends the family's, as
+EM-528K does EM-528, the row carries the grade's own name. A row marked
+<strong>(inferred)</strong> is one whose maker does not name the glass; its table fits that
+glass. Hover the Glass cell for the maker's own words.</p>
+<p><strong>Sections.</strong> Rows sit in sections: Standard FR-4, Mid loss, Low loss, Very low
+loss, Ultra low loss, RF and microwave, Bondplies and films (sold with no core),
+and Embedded capacitance. Each header gives the rows the filter leaves in it.</p>
 <p><strong>Filter row.</strong> The filter box matches vendor, product, loss class, glass and
-weave, so <code>megtron 6</code>, <code>low-dk</code>, <code>very low</code> and <code>1078</code> all work. <strong>Sort by</strong>
-orders on Vendor, Product, Tg, Dk or Df at 10 GHz, z-CTE or resin content; rows
-with no value go to the bottom. <strong>Compare selected only</strong> collapses the table to
-the rows you have ticked.</p>
+weave, so <code>megtron 6</code>, <code>low-dk</code>, <code>very low</code>, <code>embedded</code> and <code>1078</code> all work.
+<strong>Sort by</strong> orders the rows inside each section on Vendor, Product, Tg, Dk or Df
+at 10 GHz, z-CTE, resin content or thinnest core; rows with no value go to the
+bottom. <strong>Compare selected only</strong> collapses the table to the rows you have
+ticked.</p>
 <h3 id="material-comparison-columns">Material Comparison columns</h3>
 <ul>
 <li><strong>Tg</strong> — glass transition temperature, with how it was measured. Above Tg the
@@ -70,23 +76,43 @@ show the design Dk, the one for impedance, with the process Dk in the note.</li>
 <li><strong>Dk 10G / Df 10G</strong> — the same values moved to 10 GHz through the
 Djordjevic-Sarkar model, so rows compare at one frequency. The resin content
 stays the sheet's, which is why the Trace Impedance tool's own construction
-is the number to design with.</li>
+is the number to design with. A dash means the sheet quotes below 1 GHz, as
+embedded-capacitance films do, too far to move.</li>
 <li><strong>Resin</strong> — typical resin content by weight: the median of the maker's prepreg
 rows, then their range. A plain range is the two resin contents a maker quotes
-when it publishes no table, as EMC does.</li>
+when it publishes no table, as EMC does for EM-528K, EM-891 and EM-891K.</li>
 </ul>
 <h3 id="material-comparison-weaves-and-thicknesses">Material Comparison weaves and thicknesses</h3>
 <p>Under each row:</p>
 <ul>
-<li><strong>Prepreg</strong> lists each weave with its resin contents and pressed ply thickness.</li>
+<li><strong>Thinnest core</strong> is the thinnest core the product can be bought as, with its
+glass where the source names it and the document it comes from. A maker's
+Dk/Df table lists the cores it measured, which can stop short of what it
+sells, so a thinner core in the maker's catalog, product page or stock list
+wins over the table. Sort by it with <strong>Thinnest core (thinnest first)</strong>.</li>
+<li><strong>Prepreg</strong> lists each weave with its resin contents and pressed ply thickness.
+EMC publishes no weave list; its weaves come from the stock sheet of
+Insulectro, EMC's US distributor, which gives weave and resin content only,
+so EMC rows show no ply thickness.</li>
 <li><strong>Cores</strong> lists the core thicknesses, the weaves they are built from and their
 resin range.</li>
 <li><strong>Sold in</strong> lists the thicknesses of a product sold by thickness, such as
 Rogers laminates.</li>
 </ul>
 <p>These come from the makers' construction tables and follow the app's mm/mil
-switch. Where a maker publishes no table the row says so rather than guessing:
-EMC lists no weaves, and ITEQ has no public table for IT-988G.</p>
+switch. Where there is no table the row says so rather than guessing:
+Insulectro's EMC sheet leaves out EM-528K, EM-891 and EM-891K, and ITEQ has no
+public table for IT-988G.</p>
+<h3 id="embedded-capacitance-films">Embedded capacitance films</h3>
+<p>The last section lists the thin plane-pair dielectrics sold for buried
+capacitance: Oak-Mitsui's FaradFlex grades (3 to 22 µm, epoxy, ceramic-filled
+and high-Dk), 3M's ECM (3 to 19 µm, Dk about 22) and DuPont's Interra HK04J
+(12.5 and 25 µm polyimide). Each FaradFlex and 3M grade is one film thickness.
+The note gives the capacitance density the maker quotes, in nF/in², which is
+the number a power plane pair is chosen by. Many are quoted at 1 kHz or 1 MHz,
+where a filled film's Dk is well above its gigahertz value, so compare them at
+the frequency shown under Quoted at. 3M's sheet prints one Dk, Df and Tg for
+all four grades.</p>
 <h3 id="material-comparison-datasheets">Material Comparison datasheets</h3>
 <p><strong>Open</strong> opens the sheet for that row; hover it to see where the link goes.
 Panasonic's links save the PDF to your Downloads folder instead of opening a tab.
