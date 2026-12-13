@@ -166,6 +166,97 @@ and pulls ε_eff toward 1; a high W/H ratio buries the field in the laminate and
 pulls ε_eff toward the bulk Dk. This is why a narrow microstrip is <em>faster</em>
 than a wide one on the same board. For stripline you do not need this tool at
 all — the trace is surrounded by laminate, so ε_eff = Dk.</p>
+<h2 id="stackup-builder">Stackup Builder</h2>
+<p>A layer stack editor in the manner of a CAD layer stack manager, with one
+difference: the material is picked from the toolkit's laminate table, as its
+maker sells it, instead of typed. The stack is on the left and the material
+picker on the right.</p>
+<p><strong>The stack.</strong> One row per layer, top to bottom: solder mask, copper, and the
+dielectrics between. A copper row takes a type (signal or ground plane), a foil
+weight and a copper coverage. A dielectric row shows its material, its
+construction, its thickness as pressed, and Dk and Df at the design frequency.
+The buttons add a signal layer, a plane or a dielectric under the selected row,
+remove it, move it, or mirror the top half onto the bottom. <strong>New from
+template</strong> starts a 2 to 12 layer foil build in the picker's material, near
+1.6 mm, with every plane ground.</p>
+<p><strong>The picker.</strong> Select a dielectric row, then filter the list by text, by
+manufacturer or by use (the Material Comparison sections) and pick a material.
+Changes apply to the row as you make them.</p>
+<h3 id="core-prepreg-or-film">Core, prepreg or film</h3>
+<ul>
+<li><strong>Core</strong> — pick from the maker's own list. A core is sold as a fixed
+thickness, plies and resin content together; you cannot order a style and a
+resin content of your choosing. Several constructions often share a
+thickness, with Dk up to 0.3 apart: 370HR's 4 mil core is 1×106 + 1×1080 at
+60 % or 1×2116 at 47 %. Cores run a few points lower in resin than prepreg of
+the same glass.</li>
+<li><strong>Prepreg</strong> — choose the glass style, the number of plies and the resin
+content. The resin list holds the values the maker lists for that style;
+<strong>Other</strong> lets you type one.</li>
+<li><strong>Bondply / film</strong> — a product with no glass to choose (fastRise, FaradFlex,
+an RF laminate sold by thickness): pick one of the thicknesses it is sold in.</li>
+</ul>
+<p><strong>Override Dk / Df</strong> replaces the material's values with your fabricator's.</p>
+<h3 id="stackup-builder-dk-and-thickness">Stackup Builder Dk and thickness</h3>
+<p>A datasheet's headline Dk is one construction. 370HR's is about 2116 at 56 %
+resin; its real plies run from 3.54 (106 at 76 %) to 4.26 (7628 at 45 %) at
+10 GHz. The tool gives each row the Dk of what you chose:</p>
+<ul>
+<li>A construction the maker lists takes the maker's own table thickness, Dk and
+Df, moved to the design frequency. The Dk column shows it with no mark.</li>
+<li>Any other construction is computed from its glass and resin, marked <strong>c</strong>.
+Against the makers' tables that model is within about 0.05 in Dk.</li>
+<li>A product with no table and no glass model shows its datasheet value, marked
+<strong>d</strong>; a typed value is marked <strong>t</strong>.</li>
+</ul>
+<p>Spread glass does not change Dk at equal resin content. It evens out the
+weave, which helps skew and laser drilling.</p>
+<h3 id="pressed-prepreg-and-copper-coverage">Pressed prepreg and copper coverage</h3>
+<p>A maker's prepreg thickness is pressed between solid copper. In a board the
+resin flows into the etched copper beside it, so the prepreg ends thinner and
+richer in glass, and its Dk rises. The tool removes copper thickness ×
+(1 − coverage) for each inner copper layer the prepreg touches (Isola's rule,
+with 1.2 mil for 1 oz copper). Outer foil is solid when the board is pressed,
+so it takes none.</p>
+<p><strong>Cover %</strong> is the copper left after etching. Defaults: a plane 80 %, a signal
+layer with ground pour 70 %, a routed layer without pour 25 %. Makers publish
+the plane and routed figures; the poured-signal figure is this tool's own
+estimate, so type your layout's number when you know it.</p>
+<h3 id="stackup-builder-warnings">Stackup Builder warnings</h3>
+<p>A dot marks each dielectric row; hover it for the reason and its source.</p>
+<ul>
+<li><strong>Green</strong> — a construction its maker lists.</li>
+<li><strong>Yellow</strong> — unusual: a resin content between the maker's listed values, an
+alternate or single-plant construction, a core that is not on the maker's
+list, one ply of 106 or 1080 between two signal layers, one ply against 2 oz
+copper, a dielectric under IPC-6012's 65 µm default, a stack that is not
+symmetric.</li>
+<li><strong>Red</strong> — the research says it does not exist or cannot be built: a glass
+style or resin content the maker does not sell for that product, a core
+thinner than the thinnest that can be bought, a core of a product sold only
+as bondply, a prepreg pressed down to its glass, more than three plies in one
+opening.</li>
+</ul>
+<p>The makers' tables behind this cover 38 grades. A grade with no table (EM-891,
+IT-988G) is computed and says so.</p>
+<h3 id="stackup-builder-impedance">Stackup Builder impedance</h3>
+<p>Each profile (single-ended, edge-coupled pair, coplanar with ground) is sized
+on every signal layer: the tool finds the trace width that meets the target and
+shows the impedance and delay there. The structure follows from the stack: the
+nearest planes above and below make the layer a microstrip, an embedded
+microstrip or a stripline. <strong>Impedance method</strong> at the top chooses the Clemens
+Method or the legacy closed forms (Hammerstad-Jensen with IPC-2141 beside it
+for microstrip, Cohn for stripline, Ghione &amp; Naldi for coplanar).</p>
+<p>Both methods take one Dk. A stripline between unlike materials uses the two in
+series and says so; solder mask is left out of outer layers. For a final
+number on such a layer, use <a href="trace-and-routing.html#trace-impedance-openems-3d">Trace Impedance</a>.</p>
+<h3 id="stackup-builder-outputs">Stackup Builder outputs</h3>
+<p><strong>Save</strong> and <strong>Open</strong> keep a stackup as a file. <strong>Report (HTML)</strong> is a
+printable table of the stack, the impedance rows and every finding with its
+source. <strong>CSV</strong> has one row per layer for a spreadsheet. <strong>Altium
+(.stackupx)</strong> writes a file for Layer Stack Manager's <em>File » Load Stackup From
+File</em>; Altium publishes no format for it, so treat that export as experimental
+and check the loaded stack.</p>
 <h2 id="stackup-symmetry-and-bow">Stackup Symmetry and Bow</h2>
 <p>Predicts whether a stackup will warp, and checks the result against the
 IPC-6012E bow and twist limit for your board size.</p>
