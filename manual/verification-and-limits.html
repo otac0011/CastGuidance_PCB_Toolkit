@@ -62,10 +62,10 @@ pinned so it cannot drift silently.</li>
 list say what it would take.</li>
 </ul>
 <h3 id="the-scoreboard-in-numbers">The scoreboard in numbers</h3>
-<p>On 2026-12-12: 69 benchmarks, 656 gated checks, 636 within tolerance and 20
-known failures. Of the 52 tools, 37 pass (14 with a part still unchecked), 3
+<p>On 2026-12-13: 78 benchmarks, 716 gated checks, 696 within tolerance and 20
+known failures. Of the 52 tools, 38 pass (15 with a part still unchecked), 3
 have a known failure (Trace Impedance, Differential Pair Designer, Radiated
-Emissions) and 12 have no external check yet.</p>
+Emissions) and 11 have no external check yet.</p>
 <h3 id="kinds-of-reference">Kinds of reference</h3>
 <p>From strongest: <strong>exact</strong> (an analytic answer or a definition), <strong>measured</strong>
 hardware, <strong>published tools</strong> (commercial solvers' results in a paper),
@@ -287,62 +287,121 @@ percentile 0.5 %.</p>
 <tbody>
 <tr>
 <td>Microstrip</td>
-<td>330</td>
+<td>385</td>
 <td>0.08 %</td>
 <td>0.02 %</td>
 <td>0.04 %</td>
 </tr>
 <tr>
 <td>Embedded microstrip</td>
-<td>1,980</td>
-<td>0.07 %</td>
-<td>0.01 %</td>
+<td>2,310</td>
+<td>0.10 %</td>
+<td>0.02 %</td>
 <td>0.08 %</td>
 </tr>
 <tr>
 <td>CPWG</td>
-<td>2,310</td>
-<td>0.17 %</td>
+<td>2,695</td>
+<td>0.15 %</td>
 <td>0.04 %</td>
-<td>0.21 %</td>
+<td>0.25 %</td>
 </tr>
 <tr>
 <td>Stripline</td>
-<td>396</td>
-<td>0.10 %</td>
+<td>847</td>
+<td>0.08 %</td>
 <td>0.02 %</td>
 <td>exact</td>
 </tr>
 <tr>
 <td>Edge-coupled microstrip (Zdiff)</td>
-<td>2,640</td>
-<td>0.17 %</td>
+<td>3,080</td>
+<td>0.18 %</td>
 <td>0.04 %</td>
-<td>0.19 %</td>
+<td>0.22 %</td>
 </tr>
 <tr>
 <td>Edge-coupled stripline (Zdiff)</td>
-<td>3,168</td>
-<td>0.24 %</td>
-<td>0.03 %</td>
+<td>6,776</td>
+<td>0.22 %</td>
+<td>0.06 %</td>
 <td>exact</td>
 </tr>
 <tr>
 <td>Broadside stripline (Zdiff)</td>
-<td>2,772</td>
-<td>0.12 %</td>
+<td>3,234</td>
+<td>0.11 %</td>
 <td>0.02 %</td>
 <td>exact</td>
 </tr>
 <tr>
 <td>Differential CPWG (Zdiff)</td>
-<td>9,900</td>
-<td>0.24 %</td>
-<td>0.08 %</td>
-<td>0.31 %</td>
+<td>11,880</td>
+<td>0.35 %</td>
+<td>0.07 %</td>
+<td>0.35 %</td>
 </tr>
 </tbody>
 </table>
+<h3 id="clemens-method-at-the-edges-of-its-tables">Clemens Method at the edges of its tables</h3>
+<p>Interpolation is weakest where a table ends, so each table is also checked on
+its faces (one ratio at its smallest or largest value, 18 to 30 points) and in
+its corner cells (12 points), against real 2D solves (benchmarks
+<code>surrogate-edges-*</code>). Gate: 1 %.</p>
+<table>
+<thead>
+<tr>
+<th>Topology</th>
+<th>Worst on a face</th>
+<th>Worst in a corner cell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microstrip</td>
+<td>0.08 %</td>
+<td>0.09 %</td>
+</tr>
+<tr>
+<td>Embedded microstrip</td>
+<td>0.11 %</td>
+<td>0.09 %</td>
+</tr>
+<tr>
+<td>CPWG</td>
+<td>0.18 %</td>
+<td>0.48 %</td>
+</tr>
+<tr>
+<td>Stripline</td>
+<td>0.04 %</td>
+<td>0.04 %</td>
+</tr>
+<tr>
+<td>Edge-coupled microstrip (Zdiff)</td>
+<td>0.23 %</td>
+<td>0.34 %</td>
+</tr>
+<tr>
+<td>Edge-coupled stripline (Zdiff)</td>
+<td>0.15 %</td>
+<td>0.12 %</td>
+</tr>
+<tr>
+<td>Broadside stripline (Zdiff)</td>
+<td>0.08 %</td>
+<td>0.08 %</td>
+</tr>
+<tr>
+<td>Differential CPWG (Zdiff)</td>
+<td>0.32 %</td>
+<td>0.94 %</td>
+</tr>
+</tbody>
+</table>
+<p>The two largest are corners no board has: a trace a tenth as wide as its
+dielectric is thick, with copper more than ten times thicker than the trace is
+wide, beside a gap a quarter of the dielectric.</p>
 <h3 id="the-clemens-method-against-fdtd">The Clemens Method against FDTD</h3>
 <p>As a sanity check, seven typical FR-4 lines were solved in 3D with openEMS FDTD
 at Standard quality (benchmark <code>clemens-fdtd-typical</code>). The FDTD includes the
@@ -403,8 +462,11 @@ without being a tighter reference than the 2D solver.</p>
 </tbody>
 </table>
 <h3 id="clemens-method-limits">Clemens Method limits</h3>
-<p>The tables cover W/H 0.1–8, T/H 0.01–0.8, εr 2–11 and each topology's gaps
-and heights over a stated range. Outside them, and with solder mask, the tools
+<p>The tables cover W/H 0.1–8, T/H 0.01–2, εr 2–11, a stripline's far plane from
+a twentieth to twenty times the distance of its near one, and each topology's
+gaps over a stated range. Until 2026-12-13 copper stopped at 0.8 × the
+dielectric and the far plane at 4 ×, which left out a plated outer layer on a
+1–2 mil ply and a thin prepreg against a thick centre core. Outside them, and with solder mask, the tools
 fall back to a real solve or the closed form and say so. A table is fingerprinted
 to the solver's source, and a test fails if the solver changes and the tables
 are not regenerated.</p>
