@@ -22,7 +22,7 @@ A desktop tool for PCB engineering, around 50 calculators and wizards across:
 - **Power Integrity** — PDN target impedance, MLCC DC-bias derating, decap-bank Z(f) analyzer, mounting inductance
 - **High-Speed Digital** — DDR length matching
 - **EMC**, **Thermal**, **Mechanical / DFM**, **Filters**, **Power Electronics**, **Reference**
-- A **PCB Design Wizard** that runs a 100+ candidate Pareto sweep to recommend three buildable stackups for your constraints (GND planes only — power routed as wide traces), and a **Bulk Capacitance Wizard** that shows where in each datasheet to find the numbers that size a rail's capacitance
+- A **PCB Design Wizard** that works out the stackup, laminate, vias and trace widths from your BGA, interfaces and power rails, shows three boards one step apart and gives a design plan for the one you pick (GND planes only — power routed as wide traces), and a **Bulk Capacitance Wizard** that shows where in each datasheet to find the numbers that size a rail's capacitance
 
 ## License
 
