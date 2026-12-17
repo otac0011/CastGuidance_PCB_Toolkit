@@ -990,9 +990,13 @@ plane is not; read it as a lower bound.</p>
 <h3 id="not-yet-validated">Not yet validated</h3>
 <p>Material Comparison, Stackup Builder, Stackup Symmetry, BGA Escape, Fusing Current, Min
 Conductor Spacing, Microvia Analyzer, Padstack, DDR Length Matching, MLCC
-DC-Bias, Mounting Inductance, Planar Spiral Inductor and the PCB Design Wizard
+DC-Bias, Mounting Inductance and Planar Spiral Inductor
 have no external check yet. Their numbers are transcribed
 standards, vendor-style data or rules of thumb, as each tool's help says.</p>
+<p>The PCB Design Wizard is checked in part, against six published TI, NXP and ST
+boards. The via type agrees on all six. Its layer count is the least that
+escapes the BGA, and TI uses 10 layers on two boards where it gives 6. Its
+laminate choice, cost ratio and heat estimate have no external check.</p>
 <h2 id="what-engineering-grade-means">What &quot;engineering-grade&quot; means</h2>
 <p>Several tools carry that phrase. It means the answer is good enough to make a
 design decision with, and not good enough to be a specification or a contract.</p>
@@ -1031,9 +1035,11 @@ lumped-resistance networks.</p>
 <p><strong>It does not check DRC or verify a layout.</strong> It tells you what the rules
 should be; it cannot tell you whether your board follows them.</p>
 <p><strong>It does not compare two revisions of anything</strong>, and it has no project or
-document model — inputs reset when you reopen a tool.</p>
+document model. Most tools start again from their defaults when you reopen
+them; the PCB Design Wizard keeps its answers while the app is open and can save
+them to a file.</p>
 <p><strong>It does not price a board.</strong> The PCB Design Wizard weighs relative cost from
-published price structures when it ranks stackups, but it shows no price, is
+published price structures and shows it only as a ratio between its boards. It is
 not connected to any fab and cannot place an order.</p>
 <p><strong>It does not phone home.</strong> No account, no telemetry, no upload of your inputs.</p>
 <h2 id="when-to-distrust-a-result">When to distrust a result</h2>

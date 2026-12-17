@@ -37,78 +37,170 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <body>
 <nav class="sidebar"><div class="brand">CastGuidance<span>PCB Toolkit</span></div><a href="design-wizard.html" class="current">The PCB Design Wizard</a><a href="dfm-thermal-emc.html">DFM, thermal and EMC</a><a href="faq.html">Frequently asked questions</a><a href="files-and-formats.html">Files and exports</a><a href="getting-started.html">Getting started</a><a href="index.html">CastGuidance PCB Toolkit — User Manual</a><a href="openems.html">The 3D field solver</a><a href="power-integrity.html">Power integrity and power electronics</a><a href="reference-calculators.html">Reference calculators</a><a href="rf-microwave.html">RF and microwave</a><a href="signal-integrity.html">Signal integrity</a><a href="stackup-and-materials.html">Stackup and materials</a><a href="trace-and-routing.html">Trace and routing</a><a href="units-and-conventions.html">Units and conventions</a><a href="verification-and-limits.html">Verification and limits</a><a href="vias-and-padstacks.html">Vias and padstacks</a></nav>
 <main><h1 id="the-pcb-design-wizard">The PCB Design Wizard</h1>
-<p>A stepped questionnaire that turns a description of the board you are about to
-build into a starting stackup, a set of trace rules, a via schedule and thermal
-guidance. It is pinned at the top of the tool menu because it is the natural
-entry point for a new project.</p>
-<h2 id="step-1--pick-a-preset">Step 1 — pick a preset</h2>
-<p>Start from a preset that resembles your board — a USB-C charger, an RF
-prototype, a DDR4 motherboard — or choose <strong>Custom</strong> to answer everything from
-scratch. A preset only pre-fills the answers; every one of them is editable in
-step 2.</p>
-<h2 id="step-2--answer-the-questions">Step 2 — answer the questions</h2>
-<p>The wizard asks about the things that actually drive a stackup decision:</p>
+<p>Describe the board and the wizard works out a stackup, the vias, the laminate,
+the trace widths on each layer, and a routing plan for each interface. It is
+pinned at the top of the tool menu because it is the natural place to start a
+new project.</p>
+<h2 id="step-1-pick-a-preset">Step 1: pick a preset</h2>
+<p>Start from the preset nearest your board, or <strong>Custom</strong> for an empty one. A
+preset fills in every answer, and you can change any of them in step 2.</p>
+<p><strong>Save answers</strong> keeps them in a small file, and <strong>Open answers</strong> brings them
+back. The wizard also remembers them while the app is open, so you can look at
+another tool and return.</p>
+<h2 id="step-2-the-questions">Step 2: the questions</h2>
 <ul>
-<li>Board class and reliability target</li>
-<li>Target signalling speeds and which interfaces are on the board</li>
-<li>Intended manufacturer or fab class</li>
-<li>Layer-count budget</li>
-<li>Mechanical constraints — board thickness, size, connector heights</li>
-<li>Whether there is RF content or it is purely digital</li>
-<li>Target production volume</li>
-<li>How sensitive the project is to bill-of-materials cost</li>
+<li><strong>Board.</strong> The fabricator (or your own limits), the laminate if you have
+already chosen one, the most layers you accept, thickness, size, quantity,
+lead-free, IPC Class 3, and strict emission limits.</li>
+<li><strong>Densest BGA.</strong> Ball pitch, ball count, and whether the array is full or
+leaves empty channels for vias. The last one matters most at 0.5 mm: many
+processors leave balls out so that ordinary drilled vias fit. The ball map in
+the datasheet shows it.</li>
+<li><strong>Interfaces.</strong> Tick each one, then give its speed and longest route. The
+grey figures are from the interface's layout guide. Type over one to use your
+controller's own impedance or loss allowance.</li>
+<li><strong>Power rails.</strong> A name, a voltage and a current for each.</li>
+<li><strong>Heat.</strong> Board power, ambient, cooling, and the hottest part.</li>
 </ul>
-<p>Answer what you know and leave the rest at their preset values. The wizard is
-deliberately tolerant of partial information; it will tell you where an
-assumption drove a recommendation.</p>
-<h2 id="step-3--the-report">Step 3 — the report</h2>
-<p>The report summarises:</p>
+<p>With no interface ticked it asks for the fastest edge instead, and uses it with
+the board's size to decide whether two layers are enough.</p>
+<h2 id="step-3-three-boards-and-a-plan">Step 3: three boards and a plan</h2>
+<p><strong>What the board needs</strong> lists each requirement with the answer that caused it.
+<strong>Show reasons</strong> adds the explanation and the source to every number, on the
+page and in the reports.</p>
+<p>The three boards are:</p>
 <ul>
-<li>The <strong>top three recommended stackups</strong> with the rationale for each, so you
-can see why one was ranked above another rather than being handed a single
-answer.</li>
-<li>Recommended <strong>trace and space rules</strong> consistent with that stackup and your
-fab class.</li>
-<li>A suggested <strong>via schedule</strong> — which via types on which layer transitions.</li>
-<li><strong>Thermal guidance</strong> for the power content you described.</li>
+<li><strong>Recommended</strong>: the least board that meets every need.</li>
+<li><strong>Lower cost</strong>: one step cheaper. What it misses is in red.</li>
+<li><strong>More margin</strong>: one step better.</li>
 </ul>
-<h3 id="differential-pair-widths">Differential pair widths</h3>
-<p>The wizard sizes each differential pair's legs for the bus's target Zdiff at
-the 2×-dielectric gap, by the
-<a href="trace-and-routing.html#the-clemens-method">Clemens Method</a> (pre-solved 2D field
-solutions). Before 2026-10-20 it
-sized the legs for a single-ended target and quoted a closed-form Zdiff that
-reads 8–15 % high on surface pairs. The note on each pair rule says which
-model computed it.</p>
+<p>One step is two layers, one class of laminate, one kind of via, or
+back-drilling. The table above the cards shows only what differs. Cost is a
+rough ratio to the recommended board, not a quotation. It includes the prototype
+offers on 6-layer boards at JLCPCB and PCBWay, so 8 layers look dear beside them.</p>
+<p>Each card shows its stack, the trace width for every impedance on every signal
+layer, and its vias. <strong>Plan this board</strong> chooses the one the design plan below
+is for. The plan gives, for each interface:</p>
+<ul>
+<li>the layer and the ground beside it;</li>
+<li>the width, and the gap for a pair;</li>
+<li>the narrower width allowed inside the BGA, its impedance, and how far it may
+run before widening;</li>
+<li>matching limits as time and as length on that layer;</li>
+<li>length and loss against their limits;</li>
+<li>vias, the stub each leaves, and whether to back-drill.</li>
+</ul>
+<p><strong>Report (HTML)</strong> and <strong>Report (text)</strong> save all of it.</p>
+<h3 id="how-it-decides">How it decides</h3>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Rule</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traces between BGA vias</td>
+<td>pitch − pad ≥ (2n + 1) × trace width</td>
+<td>Geometry</td>
+</tr>
+<tr>
+<td>Signal layers</td>
+<td>60 % of the balls, through 4 × (side − 1) channels</td>
+<td>AMD UG1099</td>
+</tr>
+<tr>
+<td>Layers with DDR</td>
+<td>Six or more</td>
+<td>TI SPRACU1A, SPRAD06C</td>
+</tr>
+<tr>
+<td>Trace widths</td>
+<td>The <a href="trace-and-routing.html#the-clemens-method">Clemens Method</a> on the card's stack</td>
+<td>2D field solver</td>
+</tr>
+<tr>
+<td>Laminate</td>
+<td>The cheapest class whose loss is within 80 % of the allowance</td>
+<td>The interface's guide; the 80 % is this tool's</td>
+</tr>
+<tr>
+<td>Via stub</td>
+<td>300 mil (7.6 mm) ÷ symbol rate in GBd</td>
+<td>Bogatin</td>
+</tr>
+<tr>
+<td>Finish</td>
+<td>Flatness, shelf life and assembly</td>
+<td>No finish improves a signal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-to-check-yourself">What to check yourself</h3>
+<ul>
+<li><strong>The layer count is the least that escapes the BGA.</strong> A crowded board needs
+more. TI's AM64x and AM62P boards, with nearly every ball routed, have ten
+layers where the wizard gives six. If yours is dense, look at <strong>More margin</strong>.</li>
+<li><strong>Memory targets belong to the controller.</strong> Guides for the same DDR4 ask for
+data matched to its strobe within anything from 2 ps to 100 ps. Use yours.</li>
+<li><strong>Some interfaces have no published loss limit</strong> for the board, HDMI and
+DisplayPort among them. The plan says so. Type an allowance or simulate.</li>
+<li><strong>Fabricators' stacks change.</strong> Confirm thickness and Dk before you order.</li>
+</ul>
 <h3 id="no-power-planes">No power planes</h3>
-<p>Every plane layer in a recommended stackup is <strong>GND</strong>. A 4-layer board is always
-<strong>SIG / GND / GND / SIG</strong>; 6- and 8-layer boards follow the same rule
-(SIG / GND / SIG / SIG / GND / SIG and SIG / GND / SIG / GND / GND / SIG / GND /
-SIG). Power is routed on the signal layers as <strong>wide traces or local pours</strong>,
-sized for the rail's current with <a href="trace-and-routing.html#conductor-properties">Conductor
-Properties</a>, and kept short from the
-regulator to the load.</p>
+<p>Every plane layer is <strong>GND</strong>. A 4-layer board is always <strong>SIG / GND / GND /
+SIG</strong>, a 6-layer one SIG / GND / SIG / GND / GND / SIG, and an 8-layer one
+SIG / GND / SIG / GND / GND / SIG / GND / SIG. Every signal layer has ground
+beside it. Power is routed on the signal layers as <strong>wide traces or local
+pours</strong>. The plan gives each rail's width for a 10 °C rise, as <a href="trace-and-routing.html#conductor-properties">Conductor
+Properties</a> does, and says when a
+rail needs copper on several layers.</p>
 <p>The reasoning: a power plane used as a signal's reference forces every return
 current that changes layers to detour through a decoupling capacitor, while a
 second GND plane gives it a direct path through a stitching via. The &quot;free&quot;
 capacitance of a power/ground pair is small on a standard 1.6 mm build (the
-L2–L3 core is 1.26 mm, about 20 pF/in²), so it buys nothing the decoupling
-capacitors do not already supply. Stitch the GND planes together with vias at
-every layer change and along the board edge.</p>
-<p><strong>Export to HTML or Markdown</strong> saves the report so it can live with the
-project. This is the intended output: a document you attach to the design so
-that six months later the reasoning behind the stackup is still recoverable.</p>
-<h2 id="how-to-use-the-result">How to use the result</h2>
-<p>Treat the report as a <strong>starting point that survives contact with the fab</strong>,
-not as a specification. The recommended stackup is a well-reasoned default for
-the constraints you described; your fabricator will have their own preferred
-core and prepreg inventory, and the right move is to send them the report and
-let them propose the nearest stackup they actually stock.</p>
-<p>Then take the numbers from their stackup back into the individual tools —
-<a href="trace-and-routing.html#trace-impedance-openems-3d">Trace Impedance</a> for the real
-dielectric heights, <a href="trace-and-routing.html#differential-pair-designer">Differential Pair
-Designer</a> for the pair
-geometry — to confirm the rules still hold on the stackup you can buy.</p>
+L2–L3 core is about 1.1 mm, roughly 25 pF/in²), so it buys nothing the
+decoupling capacitors do not already supply. Stitch the GND planes together with
+vias at every layer change and along the board edge.</p>
+<h2 id="taking-it-further">Taking it further</h2>
+<p>Buttons on the cards and the plan open other tools with the numbers filled in.
+A banner there says what was assumed.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open in Stackup Builder</td>
+<td>The card's stack and impedances, to edit or export</td>
+</tr>
+<tr>
+<td>Trace impedance</td>
+<td>The interface's cross-section</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>The route in the Insertion Loss Budget</td>
+</tr>
+<tr>
+<td>Via stub</td>
+<td>The stub on its layer in Via Stub Impact</td>
+</tr>
+<tr>
+<td>Length matching</td>
+<td>One byte lane in DDR Length Matching</td>
+</tr>
+<tr>
+<td>Bulk capacitance</td>
+<td>The rail in the Bulk Capacitance Wizard</td>
+</tr>
+</tbody>
+</table>
 <h2 id="bulk-capacitance-wizard">Bulk Capacitance Wizard</h2>
 <p>The second wizard in the group, listed under the PCB Design Wizard. It sizes
 the bulk / total capacitance of <strong>one power rail</strong> and, at every step, tells
@@ -213,11 +305,11 @@ set the real cases), the target impedance ΔV/ΔI, and a sweep from the loop
 crossover (below it the regulator holds the rail) to 100 MHz, about where board
 decoupling hands over to the package. A banner there lists what it assumed.</p>
 <h2 id="what-the-wizard-does-not-do">What the wizard does not do</h2>
-<p>It does not generate CAD files, design rules files, or a stackup document in
-any fab's native format. It does not know your fabricator's inventory. And it
-does not replace a conversation with the fab — on any board where impedance
-control matters, that conversation happens anyway, and the report is what makes
-it a short one.</p>
+<p>It does not place parts or route traces, write CAD or design-rule files (the
+Stackup Builder exports the stack), quote a price, or design flex stacks; for
+those see <a href="trace-and-routing.html#flex-hatch-impedance">Flex Hatch
+Impedance</a>. It does not read your ball map. Its checks are
+limits and estimates, not a channel simulation.</p>
 </main>
 </body>
 </html>

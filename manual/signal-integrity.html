@@ -218,13 +218,14 @@ amount once; halving Rj improves it by roughly 6.4 ps per ps at 1e-12, and by
 more at lower BER. If your budget is blown, attack the reference clock and the
 PLL before you attack the routing.</p>
 <h2 id="ddr-length-matching">DDR Length Matching</h2>
-<p>Group skew analysis against JEDEC tolerances, with a per-signal trim
+<p>Group skew against a working limit, with a per-signal trim
 recommendation.</p>
-<p><strong>Inputs.</strong> Pick the standard (DDR3 / DDR4 / DDR5 / LPDDR4 / LPDDR5) to load
-the JEDEC per-byte-lane tolerance, then fill the per-signal length table with
+<p><strong>Inputs.</strong> Pick the standard (DDR3 / DDR4 / DDR5) to load a working
+limit for the group. JEDEC sets no matching limits: makers' layout guides do, and
+they differ from 2 ps to 100 ps, so follow your controller's. Then fill the per-signal length table with
 the as-routed length of every DQ, DM, DQS, ADDR, CMD and CK signal. Set ε_eff
 for the propagation-velocity conversion.</p>
-<p><strong>Outputs.</strong> The JEDEC tolerance for the chosen standard, each signal's
+<p><strong>Outputs.</strong> The working limit for the chosen standard, each signal's
 deviation from its group reference (DQS for DQ within a byte lane, CK for
 address and command), worst-case skew, shortest and longest signal, and a
 colour-coded in-spec / out-of-spec result.</p>

@@ -78,9 +78,9 @@ range or a manufacturability limit has been crossed, and <strong>ERROR</strong> 
 inputs describe something that cannot be built. A tool never silently clamps a
 bad input and shows you a plausible number instead.</p>
 <h3 id="can-i-save-my-work">Can I save my work?</h3>
-<p>Only from the two tools that produce a document: the Design Wizard exports its
-report as HTML or Markdown, and the LC Matching Ladder exports Touchstone, HTML
-or TXT. There is no project file and no document model — tool inputs reset to
+<p>In a few tools. The Design Wizard saves its answers to a file you can reopen and
+exports its report as HTML or text, the Stackup Builder saves its stack, and the
+LC Matching Ladder exports Touchstone, HTML or TXT. Elsewhere inputs reset to
 defaults each time you open a tool.</p>
 <h3 id="can-i-open-my-gerber-altium-or-kicad-files">Can I open my Gerber, Altium or KiCad files?</h3>
 <p>No. There is no CAD import of any kind — no Gerber, ODB++, IPC-2581, netlist,
@@ -542,7 +542,7 @@ That factor is the number of standard deviations of Gaussian jitter you have to
 allow for, which is why demanding a lower error rate costs you eye.</p>
 <h3 id="how-do-i-length-match-a-ddr-bus">How do I length-match a DDR bus?</h3>
 <p>Use <a href="signal-integrity.html#ddr-length-matching">DDR Length Matching</a>: pick your
-standard to load the JEDEC tolerance, then paste in the as-routed length of
+standard to load a working limit (your controller's guide has the real one), then paste in the as-routed length of
 every DQ, DM, DQS, ADDR, CMD and CK signal. It reports each signal's deviation
 from its group reference and flags anything out of spec.</p>
 <h3 id="do-all-my-ddr-byte-lanes-need-to-match-each-other">Do all my DDR byte lanes need to match each other?</h3>
@@ -791,9 +791,9 @@ proto fabs — the estimator warns you about that combination.</p>
 <h2 id="getting-started-on-a-new-board">Getting started on a new board</h2>
 <h3 id="where-do-i-even-start-on-a-brand-new-design">Where do I even start on a brand new design?</h3>
 <p>Open the <a href="design-wizard.html">Design Wizard</a>. Pick the preset closest to your
-board, answer what you know, and read the report — it gives three candidate
-stackups with the reasoning, trace rules, a via schedule and thermal guidance,
-and exports to HTML or Markdown so it can live with the project.</p>
+board, change what differs, and read the result: three boards one step apart, and
+for the one you choose a layer, trace width, matching limit and via rule for each
+interface. It exports to HTML or text so it can live with the project.</p>
 <h3 id="why-doesnt-the-wizard-give-me-a-power-plane">Why doesn't the wizard give me a power plane?</h3>
 <p>Because a power plane is a poor reference and a GND plane is a good one. Every
 plane layer the wizard recommends is GND — a 4-layer board is always SIG / GND /
