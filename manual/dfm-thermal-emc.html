@@ -43,7 +43,7 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <p><strong>Inputs.</strong> Aperture shape (square, rectangular, circular), the relevant
 dimensions, and the stencil thickness — 4 mil (0.10 mm) for general work, 3 mil
 for fine pitch.</p>
-<p><strong>Outputs.</strong> Area ratio, aspect ratio, aperture area, and the IPC-7525B verdict
+<p><strong>Outputs.</strong> Area ratio, aspect ratio, aperture area and perimeter, and the IPC-7525B verdict
 (pass / marginal / fail).</p>
 <p><strong>The two ratios.</strong></p>
 <ul>
@@ -63,7 +63,7 @@ area — is the standard answer.</p>
 <h2 id="thermal-management">Thermal Management</h2>
 <p>Junction temperature with and without a heatsink.</p>
 <p><strong>Inputs.</strong> Ambient T_a, dissipated power P, θJA from the package datasheet,
-and for the heatsinked case θJC (junction-to-case), θCS (case-to-sink, the
+and, with <strong>Add heatsink path</strong> ticked, θJC (junction-to-case), θCS (case-to-sink, the
 thermal interface) and θSA (sink-to-ambient, from the heatsink datasheet). Plus
 Tj_max from the datasheet — typically 105, 125 or 150 °C.</p>
 <p><strong>Outputs.</strong> Tj without a heatsink, Tj with one, and the margin to Tj_max in
@@ -74,12 +74,13 @@ Your board is not that board. Treat θJA as a comparison figure between packages
 and use θJC plus your own board's spreading path when the margin is tight.</p>
 <h2 id="thermal-via-array">Thermal Via Array</h2>
 <p>Total thermal resistance from an SMT exposed pad down to the plane below.</p>
-<p><strong>Inputs.</strong> Via count, hole diameter, plating thickness, via height to the
-plane, exposed-pad width and length, via-fill thermal conductivity (0 for
+<p><strong>Inputs.</strong> Via count, hole diameter, plating thickness, <strong>board thickness</strong> (the
+height the heat travels through the vias), exposed-pad width and length, via-fill thermal conductivity (0 for
 air-filled), and solder void fraction (5–15 % for a well-designed aperture).</p>
-<p><strong>Outputs.</strong> Single-via θ, the array θ including the void penalty, the spreading
-resistance θ of the pad, the spreading fraction, and total θ — which is the
-number your thermal model needs.</p>
+<p><strong>Outputs.</strong> Single-via θ, the array θ including the void penalty (also shown on
+its own), the spreading resistance θ of the pad, the share of the total in the
+array and in the spreading, and total θ — which is the number your thermal model
+needs.</p>
 <p><strong>What the spreading term is.</strong> It is Holm's exact constriction resistance
 1/(4·k·a) of a round contact of the pad's area on a <em>half-space</em> of copper — the
 limit of copper much thicker than the pad. A 1 oz plane is the opposite limit:
@@ -95,12 +96,12 @@ thicker plane, not more holes.</p>
 <h2 id="radiated-emissions--small-loop">Radiated Emissions — Small Loop</h2>
 <p>Predicted E-field from a small current loop, compared against FCC and CISPR
 limits.</p>
-<p><strong>Inputs.</strong> Frequency (the harmonic of interest — n × switching frequency),
-loop length and width, peak loop current at that harmonic, and the reporting
-distance (3 m for FCC/CISPR, 10 m for some standards).</p>
-<p><strong>Outputs.</strong> Loop area, predicted E-field in µV/m and dBµV/m, the applicable
-standard limit (FCC Class A/B, CISPR Class A/B), the margin, and a colour-coded
-pass/fail.</p>
+<p><strong>Inputs.</strong> The emission standard (FCC Part 15 or CISPR 22, Class A or B),
+frequency (the harmonic of interest — n × switching frequency), loop area in
+mm², peak loop current at that harmonic, and the reporting distance. <strong>Scale
+to</strong> gives the field at a second distance too.</p>
+<p><strong>Outputs.</strong> Predicted E-field in µV/m and dBµV/m, the standard's limit and the
+band it applies to, the margin, and a colour-coded pass/fail.</p>
 <p><strong>Insight.</strong> Emission scales with <strong>loop area</strong> and with the <strong>square of
 frequency</strong>. Halving the loop area buys 6 dB; the harmonic content of your edge
 rate is what sets the frequency. This is the quantitative argument for tight

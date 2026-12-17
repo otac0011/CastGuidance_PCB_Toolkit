@@ -46,9 +46,11 @@ see <a href="#microvia-analyzer-hdi">Microvia Analyzer</a>.</p>
 <p><strong>Inputs.</strong> Finished hole diameter, plating thickness (1 mil / 25 µm is
 typical), capture pad diameter D1, antipad diameter D2, board thickness,
 substrate εr, allowed ΔT for the ampacity calculation, the applied DC current,
-and a via count for parallel arrays.</p>
-<p><strong>Outputs.</strong> Barrel cross-section, DC resistance, voltage drop, inductance
-(Howard Johnson form), capacitance, barrel Z₀, resonant frequency, the step
+a via count for parallel arrays, the ambient temperature, and the <strong>inductance
+method</strong>: three published forms of Howard Johnson's formula, of which the one
+without a constant (Saturn's) is the default.</p>
+<p><strong>Outputs.</strong> Barrel cross-section, DC resistance, voltage drop, power, current
+capacity, inductance, capacitance, barrel Z₀, resonant frequency, the step
 rise time the via can pass, aspect ratio, and thermal resistance θ for one via
 and for the array.</p>
 <p><strong>Insight.</strong> Via inductance is dominated by <em>length</em>, not diameter — doubling
@@ -105,9 +107,10 @@ trace's impedance.</p>
 <h3 id="speed">Speed</h3>
 <p>A new geometry takes a few seconds on a desktop, then it is cached: changing
 the frequency of interest is instant. A progress line shows each stage.</p>
-<p>In the browser the card solves the network without the legs, once and then on
-<strong>Solve</strong>. <strong>Solve full wave</strong> runs the full wave with the legs; allow a minute
-or more there.</p>
+<p>The card solves again after every change. Untick <strong>Solve on every change</strong> to
+wait for the <strong>Solve</strong> button. <strong>Full-wave core</strong> picks between the two models.</p>
+<p>In the browser it starts with the network, without the legs. <strong>Solve full wave</strong>
+runs the full wave with them; allow a minute or more there.</p>
 <h3 id="how-far-to-trust-the-via-models">How far to trust the via models</h3>
 <ul>
 <li><strong>Against openEMS</strong>, on a six-layer via with its traces: the full wave puts
@@ -163,8 +166,8 @@ survives electrical test and then opens during thermal cycling or even during
 the first reflow. Stacked microvias concentrate stress at exactly that
 interface, which is why staggering is preferred once you go beyond two levels.</p>
 <h2 id="padstack-calculator">Padstack Calculator</h2>
-<p>Four small sub-tools sharing one page, selected from a dropdown.</p>
-<p><strong>Thru-hole pad.</strong> Inputs: hole diameter, minimum external annular ring,
+<p>Five small sub-tools sharing one page, selected from a dropdown.</p>
+<p><strong>Thru-hole pad.</strong> Inputs: plated or unplated, hole diameter, minimum external annular ring,
 minimum internal annular ring, thermal isolation gap. Outputs: external and
 internal pad diameters, antipad, thermal-relief inner diameter and spoke width,
 per IPC-2221 minimums.</p>
@@ -172,11 +175,12 @@ per IPC-2221 minimums.</p>
 with a fabrication tolerance applied. <strong>For real BGA work use the <a href="#bga-pad-designer-nsmd--smd">BGA Pad
 Designer</a></strong> — this sub-tool has no pitch
 awareness, no mask-opening output and no registration input.</p>
-<p><strong>Conductor clearance (1 or 2 conductors).</strong> Given a pitch and your trace
-width and spacing, returns the largest pad diameter that still lets one or two
+<p><strong>Conductor clearance (1 or 2 conductors).</strong> Given a pitch, hole diameter,
+minimum annular ring and your trace width and spacing, returns the largest pad diameter that still lets one or two
 traces pass between adjacent holes, and the annular ring that leaves.</p>
 <p><strong>Corner-to-corner.</strong> The Pythagorean diagonal of a rectangular pad or lead,
-plus a suggested drill window at 1.05–1.15× that diagonal.</p>
+plus a suggested drill window at 1.05–1.15× that diagonal. Both factors can be
+changed.</p>
 <h2 id="bga-pad-designer-nsmd--smd">BGA Pad Designer (NSMD / SMD)</h2>
 <p>Sizes the complete BGA land — copper, solder mask and stencil aperture — for
 both mask constructions at once, and answers the specific question &quot;what is the
@@ -266,6 +270,9 @@ diameter, keyed on the <strong>ball diameter alone</strong>:</p>
 the lower band's percentage. IPC then applies a ±0.05 mm design tolerance,
 which is where the min and max columns come from.</p>
 <h3 id="supporting-outputs">Supporting outputs</h3>
+<p><strong>Target joint</strong> is the soldered width the land was sized for. <strong>Stencil
+aperture</strong>, <strong>area ratio</strong> and <strong>aspect ratio</strong> check the paste print.
+<strong>Escape channel</strong> is the copper gap left for a trace between two lands.</p>
 <p><strong>Wetted area</strong> quantifies the NSMD-versus-SMD trade instead of asserting it:
 NSMD adds the land's copper sidewall to the joint, SMD does not.</p>
 <p><strong>Collapsed standoff (est.)</strong> comes from a constant-volume truncated-sphere

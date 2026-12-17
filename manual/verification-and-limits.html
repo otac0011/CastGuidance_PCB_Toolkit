@@ -39,7 +39,7 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <main><h1 id="verification-and-limits">Verification and limits</h1>
 <h2 id="how-the-numbers-are-checked">How the numbers are checked</h2>
 <h3 id="the-validation-suite">The validation suite</h3>
-<p>Every calculator is checked against a reference it shares no code with: an
+<p>Calculators are checked against references they share no code with: an
 exact solution, a published solver or measurement, a vendor datasheet, or a
 standard's own equation. Each check has a tolerance fixed before the
 comparison. The results are the <strong><a href="https://otac0011.github.io/CastGuidance_PCB_Toolkit/validation.html">validation
@@ -62,7 +62,7 @@ pinned so it cannot drift silently.</li>
 list say what it would take.</li>
 </ul>
 <h3 id="the-scoreboard-in-numbers">The scoreboard in numbers</h3>
-<p>On 2026-12-13: 78 benchmarks, 716 gated checks, 696 within tolerance and 20
+<p>On 2026-12-16: 79 benchmarks, 728 gated checks, 708 within tolerance and 20
 known failures. Of the 52 tools, 38 pass (15 with a part still unchecked), 3
 have a known failure (Trace Impedance, Differential Pair Designer, Radiated
 Emissions) and 11 have no external check yet.</p>
@@ -594,7 +594,7 @@ does not model.</li>
 <li>Only microstrip lines over one hatched plane are covered.</li>
 </ul>
 <h3 id="flex-the-best-fit">Flex: the best fit</h3>
-<p>The web version has no field solvers. A best fit, trained on the
+<p>The web version does not solve over the hatch. A best fit, trained on the
 3D solve, gives the range of Z over a hatch from the values alone, in about a
 millisecond. It covers square hatches at 0°, 45° and 26.57°, the rhombus at
 ±25.6° and the triangle at 0°, for W/H 0.5–8, S/H 0.5–8, T/H 0.1–1.5 and covers
@@ -771,15 +771,17 @@ topology's defaults and across a range, with a 5 % gate (half of a typical
 </table>
 <p>The Trace Impedance tool shows a red warning when its IPC-2141 row is more than
 5 % off the 2D answer, and marks the broadside form unreliable; the
-Differential Pair Designer carries a standing warning. Use the 2D answer.</p>
+Differential Pair Designer warns where it uses this form: on embedded pairs, and
+outside the Clemens Method's tables. Use the 2D answer.</p>
 <h2 id="the-3d-fdtd-solver">The 3D FDTD solver</h2>
 <p>The openEMS results are recorded from the solver's review (re-running them
 needs the bundled engine). At the Standard preset: Z₀ within −0.58 % of Cohn's
 exact stripline and −0.40 % of the exact coupled pair, −0.48 % of
 Hammerstad–Jensen's microstrip, εeff of a homogeneous line exact, dielectric
-loss +0.03 % of exact, and the presets converge Quick → Standard → High. Every
-other topology lands within 0.63 % of an independent 2D reference in Z₀. Known
-gap: with 1.4 mil copper on an open interface εeff reads 1.2 % high (gate 1 %).
+loss +0.4 % of exact, and the presets converge Quick → Standard → High. Every
+other topology lands within 0.63 % of an independent 2D reference in Z₀. With
+1.4 mil copper on an open interface εeff reads 0.1–0.2 % high; before 2026-10-20
+it read 1.2 % high. Copper thicker than half the dielectric is not validated.
 See <a href="openems.html">The 3D field solver</a>.</p>
 <h2 id="via-models-validation">Via models: validation</h2>
 <p>The via network, the loaded-stub bound and the Goldfarb–Pucel inductance came
@@ -871,7 +873,7 @@ Stub tool's S21 is built on reads the published notches 20–46 % high; only its
 <td>IPC-2152 fit, 3 oz external, 25–400 mil, ΔT 10–45 °C</td>
 <td>Brooks &amp; Adam 2015's independent regression of the same data</td>
 <td>10 %</td>
-<td>+3.5 %</td>
+<td>−4.5 %</td>
 </tr>
 <tr>
 <td>IPC-2152 Fig. 5-2: 10 A at ΔT 20 °C</td>
@@ -988,11 +990,13 @@ conversions all match their definitions exactly. The Thermal Via Array's
 spreading term is exact for copper much thicker than the pad, which a PCB
 plane is not; read it as a lower bound.</p>
 <h3 id="not-yet-validated">Not yet validated</h3>
-<p>Material Comparison, Stackup Builder, Stackup Symmetry, BGA Escape, Fusing Current, Min
+<p>Material Comparison, Stackup Symmetry, BGA Escape, Fusing Current, Min
 Conductor Spacing, Microvia Analyzer, Padstack, DDR Length Matching, MLCC
 DC-Bias, Mounting Inductance and Planar Spiral Inductor
 have no external check yet. Their numbers are transcribed
 standards, vendor-style data or rules of thumb, as each tool's help says.</p>
+<p>The Stackup Builder's impedance is checked; its pressed thickness and warnings are
+not.</p>
 <p>The PCB Design Wizard is checked in part, against six published TI, NXP and ST
 boards. The via type agrees on all six. Its layer count is the least that
 escapes the BGA, and TI uses 10 layers on two boards where it gives 6. Its
@@ -1036,12 +1040,14 @@ lumped-resistance networks.</p>
 should be; it cannot tell you whether your board follows them.</p>
 <p><strong>It does not compare two revisions of anything</strong>, and it has no project or
 document model. Most tools start again from their defaults when you reopen
-them; the PCB Design Wizard keeps its answers while the app is open and can save
-them to a file.</p>
+them. The PCB Design Wizard keeps its answers while the app is open, and it and
+the Stackup Builder can save to a file.</p>
 <p><strong>It does not price a board.</strong> The PCB Design Wizard weighs relative cost from
 published price structures and shows it only as a ratio between its boards. It is
 not connected to any fab and cannot place an order.</p>
-<p><strong>It does not phone home.</strong> No account, no telemetry, no upload of your inputs.</p>
+<p><strong>It does not phone home.</strong> No account, no telemetry, no upload of your inputs.
+The desktop <a href="getting-started.html#the-ai-helper">AI helper</a> downloads its model once,
+after you agree, and then runs on your computer.</p>
 <h2 id="when-to-distrust-a-result">When to distrust a result</h2>
 <ul>
 <li><strong>When the analytic impedance estimates disagree with the 2D field

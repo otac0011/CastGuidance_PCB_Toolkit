@@ -1,820 +1,1075 @@
-<!--
-Copyright (c) 2026 CastGuidance PCB Toolkit Developer. All rights reserved.
-SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
--->
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>CastGuidance PCB Toolkit — Tool Walkthroughs</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tool Walkthrough: CastGuidance PCB Toolkit</title>
   <style>
     :root {
-      --bg: #1a1a1a;
-      --panel: #232323;
-      --panel-2: #2a2a2a;
-      --border: #353535;
-      --text: #e6e6e6;
-      --text-dim: #b0b0b0;
-      --text-mute: #888;
-      --accent: #d9842a;
-      --accent-dim: rgba(217,132,42,0.6);
+      --bg: #1a1a1a; --surface: #252525; --border: #333; --accent: #e8a020;
+      --text: #e0e0e0; --muted: #9a9a9a;
     }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; color: var(--text-dim); }
-    .container { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
-    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
-    h2 { font-size: 22px; margin: 40px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-    h2 .count { color: var(--text-mute); font-weight: 400; font-size: 14px; margin-left: 8px; }
-    h3 { font-size: 16px; margin: 0 0 8px; color: var(--accent); }
-    p { margin: 8px 0; }
-    .lede { color: var(--text-dim); margin: 0 0 22px; }
-    .toc {
-      background: var(--panel);
-      border-left: 3px solid var(--accent);
-      padding: 14px 20px;
-      border-radius: 4px;
-      margin-bottom: 26px;
-    }
-    .toc h3 { color: var(--text); margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .toc ul { list-style: none; padding: 0; margin: 0; column-count: 3; column-gap: 24px; }
-    .toc li { margin: 3px 0; font-size: 13px; break-inside: avoid; }
-    .tool {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 14px 20px;
-      margin: 14px 0;
-      font-size: 14px;
-    }
-    .tool ul { margin: 6px 0 8px; padding-left: 22px; }
-    .tool ul li { margin: 4px 0; color: var(--text-dim); }
-    .tool ul li b { color: var(--text); font-weight: 500; }
-    .layout-cue { color: var(--text-mute); font-style: italic; font-size: 13px; }
-    .insight {
-      background: rgba(217,132,42,0.07);
-      border-left: 3px solid var(--accent-dim);
-      padding: 6px 12px;
-      margin: 8px 0;
-      font-size: 13.5px;
-      color: var(--text-dim);
-    }
-    .footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-mute); font-size: 12px; }
-  
-    /* Tool screenshot — added by embed_screenshots_in_walkthrough.py */
-    .tool .screenshot {
-      display: block;
-      width: 100%;
-      max-width: 900px;
-      margin: 10px 0 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #1a1a1a;
-    }
-    .tool .screenshot-missing {
-      color: var(--text-mute);
-      font-style: italic;
-      font-size: 12px;
-      padding: 6px 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.55; }
+    a { color: var(--accent); }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 24px 16px; }
+    header > div, .page { max-width: 1280px; margin: 0 auto; }
+    header h1 { font-size: 1.6rem; color: var(--accent); }
+    header p { color: var(--muted); margin-top: 6px; max-width: 820px; }
+    .page { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; padding: 24px 16px; }
+    nav { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 0.86rem; }
+    nav input { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; font: inherit; margin-bottom: 10px; }
+    nav a { display: block; color: var(--text); text-decoration: none; padding: 3px 8px; border-radius: 3px; }
+    nav a:hover { background: var(--surface); }
+    nav a.cat { color: var(--accent); margin-top: 10px; font-weight: 600; }
+    h2 { color: var(--accent); font-size: 1.2rem; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h2:first-child { margin-top: 0; }
+    .tool { margin-bottom: 36px; }
+    h3 { font-size: 1.1rem; }
+    .sum { color: var(--muted); margin: 4px 0 10px; max-width: 800px; }
+    .sum a { white-space: nowrap; }
+    img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+    details { margin-top: 10px; max-width: 800px; }
+    summary { cursor: pointer; color: var(--accent); }
+    details p, details ul { margin: 8px 0; }
+    details h4 { margin: 14px 0 4px; font-size: 0.95rem; }
+    details ul { padding-left: 20px; }
+    details li { margin: 4px 0; }
+    #none { color: var(--muted); display: none; }
+    footer { color: var(--muted); font-size: 0.85rem; max-width: 1280px; margin: 0 auto; padding: 8px 16px 32px; }
+    @media (max-width: 860px) {
+      .page { grid-template-columns: minmax(0, 1fr); }
+      nav { position: static; max-height: 320px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     }
   </style>
 </head>
 <body>
-<div class="container">
-
-<h1>CastGuidance PCB Toolkit — Tool Walkthroughs</h1>
-<p class="lede">
-  For each tool, this guide walks down the page top-to-bottom — methodology
-  dropdown (if any), diagram, the input fields you'll fill in (with what
-  each one means in plain English), and the output fields you'll see (with
-  what they actually tell you).  A companion to the <a href="user_manual.html">User Manual</a>
-  reference; this one is the walkthrough.
-</p>
-
-<div class="toc">
-  <h3>Contents</h3>
-  <ul>
-    <li><a href="#cat-reference">Reference (12)</a></li>
-    <li><a href="#cat-core">Core PCB (14)</a></li>
-    <li><a href="#cat-si">Signal Integrity (5)</a></li>
-    <li><a href="#cat-pi">Power Integrity (4)</a></li>
-    <li><a href="#cat-rf">RF / Microwave (5)</a></li>
-    <li><a href="#cat-mech">Mechanical &amp; DFM (4)</a></li>
-    <li><a href="#cat-thermal">Thermal (2)</a></li>
-    <li><a href="#cat-power">Power Electronics (1)</a></li>
-    <li><a href="#cat-emc">EMC / EMI (1)</a></li>
-    <li><a href="#cat-hsd">High-Speed Digital (1)</a></li>
-    <li><a href="#cat-wizard">Wizard (1)</a></li>
-  </ul>
+<header><div>
+  <h1>Tool Walkthrough</h1>
+  <p>Every tool in the CastGuidance PCB Toolkit, as it looks in the Windows app, with the help text from the bottom of its
+  page. The <a href="manual/index.html">manual</a> goes further: how each result is worked out and how far to trust it.
+  <a href="app/">Open the tools in your browser</a>.</p>
+</div></header>
+<div class="page">
+<nav aria-label="Tools">
+<input id="filter" type="search" placeholder="Filter tools" aria-label="Filter tools">
+<div class="group"><a class="cat" href="#cat-pcb-design-wizard">PCB Design Wizard</a>
+<a href="#design_wizard">PCB Design Wizard</a>
+<a href="#bulk_cap_wizard">Bulk Capacitance Wizard</a>
 </div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-reference">Reference <span class="count">(12 tools)</span></h2>
-
-<div class="tool">
-  <h3>Ohm's Law</h3>
-  <img class="screenshot" src="screenshots/ohms_law.png" alt="Ohm's Law tool screenshot" loading="lazy">
-  <p class="layout-cue">No methodology dropdown — the four equations are linked, so any two known inputs give you the other two.</p>
-  <p>The page has four entry fields side-by-side; type whatever you know into any two of them and the other two compute automatically.</p>
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Voltage (V)</b> — the potential across the element. Type your rail voltage here (1.8, 3.3, 5, 12 V, etc.).</li>
-    <li><b>Current (I)</b> — the flow through the element. µA for signals, mA for IO, A for power.</li>
-    <li><b>Resistance (R)</b> — the limit on current for the given voltage.</li>
-    <li><b>Power (P)</b> — the heat dissipated.</li>
-  </ul>
-  <p>The Outputs are the same fields, automatically filled. The tool also rounds R to the nearest E12 / E24 standard value so the answer is something you can actually order.</p>
-  <div class="insight">If the displayed power exceeds 50 % of a typical 0603 resistor's 100 mW rating, you should jump to a 1206 or 2010 package.</div>
+<div class="group"><a class="cat" href="#cat-stackup-and-materials">Stackup &amp; Materials</a>
+<a href="#bga_escape">BGA Escape Routing</a>
+<a href="#dielectric">Dielectric Dk/Df vs Frequency</a>
+<a href="#er_effective">Er Effective</a>
+<a href="#material_compare">Material Comparison</a>
+<a href="#stackup_builder">Stackup Builder</a>
+<a href="#stackup">Stackup Symmetry &amp; Bow</a>
 </div>
-
-<div class="tool">
-  <h3>Conversion Calculator</h3>
-  <img class="screenshot" src="screenshots/conversion.png" alt="Conversion Calculator tool screenshot" loading="lazy">
-  <p class="layout-cue">Tabbed page — one tab per conversion domain.</p>
-  <p>The page is organised into tabs (Distance, Temperature, Power / dBm, Complex / rectangular ↔ polar). Each tab has the source value on the left and the destination on the right; type into either side and the other updates.</p>
-  <p>Common conversions: <code>1 mil = 0.0254 mm</code>, <code>1 inch = 25.4 mm</code>, <code>0 dBm = 1 mW = 224 mVrms @ 50 Ω</code>, <code>10 dB = 10× power = 3.16× voltage</code>.</p>
+<div class="group"><a class="cat" href="#cat-trace-and-routing">Trace &amp; Routing</a>
+<a href="#bandwidth">Bandwidth &amp; Max Length</a>
+<a href="#conductor_properties">Conductor Properties</a>
+<a href="#differential_pair">Differential Pair Designer</a>
+<a href="#flex_hatch_impedance">Flex Hatch Impedance</a>
+<a href="#fusing_current">Fusing Current</a>
+<a href="#min_spacing">Min Conductor Spacing</a>
+<a href="#parallel_jumper_impedance">Parallel Jumper Impedance</a>
+<a href="#openems_trace">Trace Impedance (openEMS 3D)</a>
 </div>
-
-<div class="tool">
-  <h3>SI Prefix Reference</h3>
-  <img class="screenshot" src="screenshots/si_prefix.png" alt="SI Prefix Reference tool screenshot" loading="lazy">
-  <p class="layout-cue">Static reference table, no inputs.</p>
-  <p>The page is a single table covering every SI prefix from quecto (10⁻³⁰) to quetta (10³⁰) — name, symbol, power of ten, and an example. Use it when you can't remember whether "P" is peta or pico.</p>
+<div class="group"><a class="cat" href="#cat-vias-and-padstacks">Vias &amp; Padstacks</a>
+<a href="#bga_pad">BGA Pad Designer (NSMD / SMD)</a>
+<a href="#microvia_analyzer">Microvia Analyzer (HDI)</a>
+<a href="#padstack">Padstack Calculator</a>
+<a href="#via_properties">Via Properties</a>
 </div>
-
-<div class="tool">
-  <h3>dBm Reference Chart</h3>
-  <img class="screenshot" src="screenshots/dbm_chart.png" alt="dBm Reference Chart tool screenshot" loading="lazy">
-  <p class="layout-cue">No methodology dropdown.</p>
-  <p>The Inputs section asks for:</p>
-  <ul>
-    <li><b>System impedance</b> — pick 50 Ω (RF lab default), 75 Ω (video / CATV), 600 Ω (legacy audio), or type a custom value.</li>
-  </ul>
-  <p>The Outputs section is a pre-computed lookup table from −50 dBm to +40 dBm mapping each dBm level to mW and Vrms across your chosen impedance.</p>
+<div class="group"><a class="cat" href="#cat-signal-integrity-and-high-speed">Signal Integrity &amp; High-Speed</a>
+<a href="#insertion_loss">Channel Insertion Loss Budget</a>
+<a href="#conductor_loss">Conductor Loss (Roughness)</a>
+<a href="#ddr_length_match">DDR Length Matching</a>
+<a href="#jitter_budget">Jitter Budget (Tj)</a>
+<a href="#via_stub_impact">Via Stub Impact (S21 + eye + budget)</a>
 </div>
-
-<div class="tool">
-  <h3>Mechanical Reference</h3>
-  <img class="screenshot" src="screenshots/mechanical_tables.png" alt="Mechanical Reference tool screenshot" loading="lazy">
-  <p class="layout-cue">Tabbed page with two reference tables, no calculations.</p>
-  <p>Tab one is <b>Drill Sizes</b>: every ANSI numbered drill (#80 through #1) and lettered drill (A through Z) with diameter in inch and mm. Tab two is <b>Screw Threads</b>: every UNC size (#00-90 up to 1/4-20) with major diameter, threads-per-inch, and tap-drill recommendation. Each tab has a live filter box — type "30" or "M3" to narrow the list.</p>
+<div class="group"><a class="cat" href="#cat-power-integrity-and-power-electronics">Power Integrity &amp; Power Electronics</a>
+<a href="#buck_boost">Buck / Boost Inductor</a>
+<a href="#decap_bank">Cap Bank Analyzer (Z(f))</a>
+<a href="#mlcc_dc_bias">MLCC DC-Bias Derating</a>
+<a href="#mounting_inductance">Mounting Inductance (L_mnt)</a>
+<a href="#pdn">PDN Target &amp; Plane Cap</a>
 </div>
-
-<div class="tool">
-  <h3>Wire Ampacity / Resistance / Thermal</h3>
-  <img class="screenshot" src="screenshots/wire_ampacity.png" alt="Wire Ampacity / Resistance / Thermal tool screenshot" loading="lazy">
-  <p>The page is organised into three input groups followed by three output groups.</p>
-  <p>Wire specification:</p>
-  <ul>
-    <li><b>Gauge</b> — pick from the full AWG dropdown (4/0 down to 40).</li>
-    <li><b>Conductor</b> — solid or stranded copper, aluminum 1350, copper-clad aluminum, nichrome, constantan, manganin, or tinned/silver-plated copper.</li>
-    <li><b>Insulation</b> — 20 classes from PVC 60 °C up to Kapton 260 °C, including the IEC 60317 magnet-wire enamel classes A through R.</li>
-  </ul>
-  <p>Operating conditions:</p>
-  <ul>
-    <li><b>Ambient temperature</b> — the air around the wire (inside enclosures expect 20–40 °C hotter than the room).</li>
-    <li><b>Wire length</b> — one-way; don't double for the return.</li>
-    <li><b>Current</b> — set to 0 to just see the max ampacity; enter a real current to also see voltage drop, dissipation, and predicted wire temperature.</li>
-    <li><b>Source voltage</b> — optional; enables voltage-drop-as-percentage output.</li>
-    <li><b>Frequency</b> — optional; enables skin-depth + AC-resistance bump for RF use.</li>
-  </ul>
-  <p>The Outputs include cross-section, diameter, R/m at ambient, total R at operating temp, max continuous ampacity (colour-coded against the insulation rating), Preece fusing current (catastrophic limit), wire temperature at your current, voltage drop with its % of source, power dissipated, skin depth, AC resistance, mass per metre.</p>
-  <div class="insight">Wire temperature at current is the most important number — if it's above the insulation's continuous rating you'll see an explicit "OVERHEAT" or "THERMAL RUNAWAY" diagnostic.</div>
+<div class="group"><a class="cat" href="#cat-rf-microwave">RF / Microwave</a>
+<a href="#lc_matching_ladder">LC Matching Ladder (value-solver)</a>
+<a href="#pi_pad">Pi-Pad Attenuator</a>
+<a href="#planar_inductor">Planar Spiral Inductor</a>
+<a href="#quarter_wave_match">Quarter-Wave Match (Multi-section)</a>
+<a href="#t_pad">T-Pad Attenuator</a>
 </div>
-
-<div class="tool">
-  <h3>Reactance &amp; LC Resonance</h3>
-  <img class="screenshot" src="screenshots/reactance.png" alt="Reactance &amp; LC Resonance tool screenshot" loading="lazy">
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Frequency</b> — where you want to evaluate the reactance.</li>
-    <li><b>Capacitance</b> and <b>Inductance</b> — fill in either one, both, or neither depending on what you want.</li>
-    <li><b>Series R (for Q)</b> — optional series resistance, used to compute the Q factor of an LC tank.</li>
-  </ul>
-  <p>The Outputs are <b>Xc</b> (capacitive reactance), <b>Xl</b> (inductive reactance), <b>f_resonant</b> (where Xc = Xl), and the <b>Quality factor</b>.</p>
-  <div class="insight">A 100 nF cap presents only 16 mΩ at 100 MHz but 160 Ω at 10 kHz — same part, four orders of magnitude difference. The Q factor sets bandwidth: <code>BW ≈ f₀ / Q</code>.</div>
+<div class="group"><a class="cat" href="#cat-dfm-thermal-and-emc">DFM, Thermal &amp; EMC</a>
+<a href="#paste_aperture">Paste Aperture (IPC-7525)</a>
+<a href="#emc_loop">Radiated Emissions — Small Loop</a>
+<a href="#thermal_management">Thermal Management</a>
+<a href="#thermal_via_array">Thermal Via Array</a>
 </div>
-
-<div class="tool">
-  <h3>LED Series Resistor</h3>
-  <img class="screenshot" src="screenshots/led_resistor.png" alt="LED Series Resistor tool screenshot" loading="lazy">
-  <p>The Inputs section asks for:</p>
-  <ul>
-    <li><b>Supply Vs</b> — the rail you're driving from (3.3, 5, 12 V).</li>
-    <li><b>LED Vf</b> — from the LED's datasheet. Typical: 1.8–2.0 V red, 2.8–3.4 V blue/white, 3.0–3.5 V power LEDs.</li>
-    <li><b>Desired If</b> — typical 10–20 mA for indicators, 350 mA for 1 W power LEDs.</li>
-    <li><b>LED count (series)</b> — multiplies Vf for strings.</li>
-  </ul>
-  <p>The Outputs are the required exact R, both the nearest E12 and E24 standard values, the actual If when using the E24 part, the power dissipated in the resistor, and a recommended resistor package (0603/0805/1206/etc.) based on dissipation.</p>
+<div class="group"><a class="cat" href="#cat-reference">Reference</a>
+<a href="#conversion">Conversion Calculator</a>
+<a href="#led_resistor">LED Series Resistor</a>
+<a href="#mechanical_tables">Mechanical Reference</a>
+<a href="#ohms_law">Ohm&#39;s Law</a>
+<a href="#ppm">PPM Frequency Tolerance</a>
+<a href="#reactance">Reactance &amp; LC Resonance</a>
+<a href="#si_prefix">SI Prefix Reference</a>
+<a href="#series_parallel">Series / Parallel R-L-C</a>
+<a href="#divider">Voltage Divider</a>
+<a href="#wavelength">Wavelength</a>
+<a href="#wire_ampacity">Wire Ampacity / Resistance / Thermal</a>
+<a href="#xtal_load">XTAL Load Capacitor</a>
+<a href="#dbm_chart">dBm Reference Chart</a>
 </div>
-
-<div class="tool">
-  <h3>Voltage Divider</h3>
-  <img class="screenshot" src="screenshots/divider.png" alt="Voltage Divider tool screenshot" loading="lazy">
-  <p class="layout-cue">Four-corner solve mode: enter any two of Vin/Vout/R1/R2 and the other two are derived.</p>
-  <p>The Inputs allow you to fix any two of:</p>
-  <ul>
-    <li><b>Vin</b> — source voltage being divided.</li>
-    <li><b>Vout</b> — target midpoint voltage.</li>
-    <li><b>R1</b> — top resistor (Vin to midpoint).</li>
-    <li><b>R2</b> — bottom resistor (midpoint to ground).</li>
-  </ul>
-  <p>You'll see <b>R_total</b> (loading on the source), <b>Current</b> through the divider, and the power dissipated in each resistor. R1 and R2 outputs are snapped to E12 / E24 standard values.</p>
-  <div class="insight">For an ADC input, keep R1 ∥ R2 ≤ 10 kΩ so the source impedance doesn't load the sampling cap.</div>
+</nav>
+<main>
+<p id="none">No tool matches that filter.</p>
+<h2 id="cat-pcb-design-wizard">PCB Design Wizard</h2>
+<section class="tool" id="design_wizard" data-k="pcb design wizard wizard guided getting started new project stackup planner wizard guided stackup recommendation starter preset report layer count bga escape design plan laminate">
+<h3>PCB Design Wizard</h3>
+<p class="sum">Describe a board and get three stackups one step apart, with the vias, laminate, trace widths, matching limits and via stubs for each interface, and the reason and source for each. <a href="manual/design-wizard.html">In the manual</a></p>
+<a href="screenshots/design_wizard.png"><img src="screenshots/design_wizard.png" width="1000" height="1500" alt="PCB Design Wizard in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Three steps: a preset, the questions, the result.</p>
+<p>Step 1: pick the preset nearest your board, or Custom. It fills in every answer.</p>
+<p>Step 2: the fabricator, board and laminate; the densest BGA (pitch, balls, and whether the array leaves channels for vias); the interfaces with their speed and longest route; power rails; heat. Grey impedance and loss figures come from the interface&#39;s layout guide: type over one to use your own.</p>
+<p>Step 3: what the board needs, then three boards. Recommended is the least board that meets every need, Lower cost is one step cheaper with what it misses in red, and More margin is one step better. Plan this board chooses the one the design plan is for: layer, trace width, neck inside the BGA, matching, loss, vias and stub for each interface, and a width for each rail. Show reasons adds the explanation and source to every number.</p>
+<p>Buttons open the Stackup Builder, Trace Impedance, Insertion Loss, Via Stub Impact, DDR Length Matching and Bulk Capacitance with the numbers filled in. Reports save as HTML or text, and the answers as a file you can reopen.</p>
+<p>The layer count is the least that escapes the BGA: a board with nearly every ball routed can need two to four more.</p>
+<p>Every plane layer is ground (a 4-layer board is always SIG / GND / GND / SIG), and power is routed as wide traces or local pours on the signal layers.</p>
+</details>
+</section>
+<section class="tool" id="bulk_cap_wizard" data-k="bulk capacitance wizard bulk cap bulk capacitance output capacitor decoupling datasheet wizard bulk capacitance output capacitor input capacitor buck boost ldo load step transient ripple datasheet decoupling pdn">
+<h3>Bulk Capacitance Wizard</h3>
+<p class="sum">Walks you through the regulator, load-IC and capacitor datasheets — which section, table or graph holds each number — and sizes a rail&#39;s bulk / total capacitance from ripple, loop bandwidth, load-step droop and hold-up, with DC-bias derating and soft-start inrush checks. <a href="manual/design-wizard.html#bulk-capacitance-wizard">In the manual</a></p>
+<a href="screenshots/bulk_cap_wizard.png"><img src="screenshots/bulk_cap_wizard.png" width="1000" height="939" alt="Bulk Capacitance Wizard in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Five steps, one rail at a time. The cards on the right of every step say which datasheet to open and which section, table or graph holds each number.</p>
+<p>Step 1 — the rail: what feeds it (buck, boost, LDO, off-board supply), its voltage, the dynamic tolerance left for transients, the largest load step and the maximum load.</p>
+<p>Step 2 — the regulator datasheet: switching frequency, inductor, loop crossover and ripple budget for a switcher, or the response time for an LDO / off-board supply; plus the datasheet&#39;s min / max C_OUT, soft-start time and current limit.</p>
+<p>Step 3 — the load datasheets: the bulk and per-pin decoupling each load IC asks for on this rail.</p>
+<p>Step 4 — the capacitor: MLCC dielectric, case size and voltage rating (DC-bias and temperature derating use the same model as the MLCC DC-Bias tool), or polymer / electrolytic; and its ESR (0 = the typical MLCC law; a polymer part needs its datasheet&#39;s).</p>
+<p>Step 5 — result: every criterion (ripple, loop bandwidth, load-step droop, load-release overshoot, hold-up, datasheet minimum) as an effective capacitance, the one that governs, the nominal value and part count to place, max ESR, input-capacitor size and RMS current, and a soft-start inrush check. The chosen part&#39;s ESR, the placed parts in parallel, is checked against the ripple budget&#39;s maximum ESR. Check in Cap Bank Analyzer opens the analyzer with the bulk parts (effective value), the loads&#39; decoupling, the target impedance and a sweep from the loop crossover to 100 MHz. Export as text to keep with the design.</p>
+</details>
+</section>
+<h2 id="cat-stackup-and-materials">Stackup &amp; Materials</h2>
+<section class="tool" id="bga_escape" data-k="bga escape routing bga breakout fanout routing channels bga escape breakout routing fanout hdi microvia via-in-pad vippo">
+<h3>BGA Escape Routing</h3>
+<p class="sum">Routing channels per row between BGA pads and signal-layer count needed for full breakout. <a href="manual/stackup-and-materials.html#bga-escape-routing">In the manual</a></p>
+<a href="screenshots/bga_escape.png"><img src="screenshots/bga_escape.png" width="1000" height="1210" alt="BGA Escape Routing in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Ball pitch — typical 1.27 / 1.0 / 0.8 / 0.5 / 0.4 mm.</li>
+<li>Pad diameter — BGA land size.</li>
+<li>Clearance (pad → trace) — fab DRC minimum.</li>
+<li>Trace width and Trace spacing — your design rules.</li>
+<li>Rows to escape, and Via style — through-hole, blind microvia or via-in-pad.</li>
+</ul>
+<p>Outputs: Channels per row (how many traces fit between adjacent balls), Traces per channel, Signal layers needed to fully break out the BGA, Total signals escapable, the usual fab rules at that pitch, and a table of which rows escape.</p>
+</details>
+</section>
+<section class="tool" id="dielectric" data-k="dielectric dk/df vs frequency djordjevic-sarkar wideband debye dk(f) df(f) dielectric dk df loss tangent djordjevic-sarkar wideband debye causal fr-4 megtron rogers">
+<h3>Dielectric Dk/Df vs Frequency</h3>
+<p class="sum">Frequency-dependent Dk and Df via the Djordjevic-Sarkar causal model — fit from a single datasheet point. <a href="manual/stackup-and-materials.html#dielectric-dkdf-vs-frequency">In the manual</a></p>
+<a href="screenshots/dielectric.png"><img src="screenshots/dielectric.png" width="1000" height="1119" alt="Dielectric Dk/Df vs Frequency in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Moves a laminate&#39;s Dk and Df from the datasheet&#39;s frequency to yours. Material Comparison lists the datasheet values by product.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Spec Dk, Spec Df and Spec frequency — the datasheet point.</li>
+<li>Target frequency — where you want to know Dk and Df.</li>
+<li>Corners m₁ and m₂ (advanced) — the ends of the model&#39;s band; the defaults suit most uses.</li>
+<li>Exact fit (default on) — the model returns the datasheet Dk and Df exactly at the datasheet frequency, whatever the corners m₁/m₂. Untick for the legacy well-separated-corner approximation.</li>
+</ul>
+<p>Outputs: Dk at target frequency, Df at target frequency, plus the fitted ε_∞ and Δε Djordjevic-Sarkar parameters that drive the wideband model, and a line comparing the exact and legacy fits.</p>
+</details>
+</section>
+<section class="tool" id="er_effective" data-k="er effective eps_eff epsilon effective ereff microstrip dielectric dispersion hammerstad kirschning">
+<h3>Er Effective</h3>
+<p class="sum">Microstrip effective dielectric constant (HJ static + KJ dispersion). <a href="manual/stackup-and-materials.html#er-effective">In the manual</a></p>
+<a href="screenshots/er_effective.png"><img src="screenshots/er_effective.png" width="1000" height="854" alt="Er Effective in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Method: Hammerstad-Jensen static with Kirschning-Jansen dispersion (default), or the static value only.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Width W — trace width.</li>
+<li>Height H — distance between the ground plane and the trace.</li>
+<li>Substrate εr — bulk dielectric from the laminate datasheet.</li>
+<li>Frequency — intended frequency of interest.</li>
+</ul>
+<p>Outputs: ε_eff (DC) (low-frequency value, no dispersion correction), ε_eff (f) at your chosen frequency, and the W / H ratio.</p>
+<p>Insight: low W / H means more field lines are in the air, pulling ε_eff toward 1. High W / H means more field lines are inside the substrate, pulling ε_eff toward the bulk Dk.</p>
+</details>
+</section>
+<section class="tool" id="material_compare" data-k="material comparison laminate compare materials dk df tg z-cte material browser fr-4 alternatives laminate material comparison dk df tg z-cte megtron rogers isola panasonic iteq agc fr-4 ptfe rt-duroid">
+<h3>Material Comparison</h3>
+<p class="sum">Sortable table of all bundled laminate materials with checkbox selection and side-by-side comparison view. <a href="manual/stackup-and-materials.html#material-comparison">In the manual</a></p>
+<a href="screenshots/material_compare.png"><img src="screenshots/material_compare.png" width="1000" height="885" alt="Material Comparison in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Every laminate the toolkit knows (Megtron, Isola, AGC, Rogers, ITEQ, EMC, TUC, Shengyi, Ventec, FR-4), one row per product and glass. A material sold in both regular and low-Dk glass has a row for each.</p>
+<h4>Filter row at the top</h4>
+<ul>
+<li>Filter box — matches vendor, product, loss class, glass and weave: MEGTRON6, low-Dk, 1078, embedded.</li>
+<li>Sort by — Vendor, Product, Tg, Dk or Df at 10 GHz, z-CTE, resin content, or thinnest core, lowest first. Rows with no value go last.</li>
+<li>Compare selected only — checkbox; toggles the table to show just the rows you&#39;ve ticked.</li>
+</ul>
+<p>Table columns: per-row Checkbox (for the compare shortlist), Vendor and loss class, Product, Glass, Glass Dk, Tg with its method, z-CTE, Dk, Df, Quoted at, Dk and Df moved to 10 GHz, typical Resin content, and an amber Open link to the datasheet. Hover the link to see where it goes, and the Glass cell for the maker&#39;s own words.</p>
+<p>Under each row: the thinnest core the product can be bought as, with its glass and the document it comes from; the prepreg weaves with their resin contents and ply thicknesses (EMC&#39;s chart gives no ply thicknesses); the core thicknesses, or the thicknesses a product is sold in. They follow the mm/mil switch. A maker&#39;s Dk/Df table lists the cores it measured, so a thinner core in its catalog, product page or stock list wins.</p>
+<p>Insight: a datasheet&#39;s Dk describes one construction, so read the Quoted at column before comparing. Use the Dielectric Dk/Df vs Frequency tool for your design frequency, and the Trace Impedance tool for your own weave and resin content.</p>
+</details>
+</section>
+<section class="tool" id="stackup_builder" data-k="stackup builder layer stack stackup layer stack manager stack-up build-up stackup layer stack core prepreg resin content glass style pressed thickness impedance altium 1080 2116 7628 bondply copper coverage">
+<h3>Stackup Builder</h3>
+<p class="sum">Layer stack from materials as their makers sell them: core, prepreg or film, glass style and resin content, real Dk as pressed, impedance per layer, and warnings for what is not sold. <a href="manual/stackup-and-materials.html#stackup-builder">In the manual</a></p>
+<a href="screenshots/stackup_builder.png"><img src="screenshots/stackup_builder.png" width="1280" height="1500" alt="Stackup Builder in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>A layer stack editor in the manner of a CAD layer stack manager, where the material is picked from the toolkit&#39;s laminate table instead of typed.</p>
+<p>Left, the stack: one row per layer, top to bottom. Copper rows take a type (signal or ground plane), a foil weight and a copper coverage. Dielectric rows show their material, construction, thickness as pressed, Dk and Df. Buttons add, remove, move and mirror rows; New from template starts a 2 to 12 layer foil build.</p>
+<p>Right, the material for the selected dielectric row: filter by text, manufacturer or use, then choose Core, Prepreg or Bondply / film.</p>
+<ul>
+<li>Core: pick from the maker&#39;s own list. A core is sold as a fixed thickness, plies and resin content; several constructions can share a thickness with different Dk.</li>
+<li>Prepreg: glass style, plies and resin content (the maker&#39;s listed values, or typed). Each style shows the Dk one ply has at its usual resin content, and picking a style sets that resin content.</li>
+<li>Film: the thicknesses the product is sold in.</li>
+</ul>
+<p>The dot on each row: green is a construction the maker lists, with its own table Dk and Df; yellow is unusual (between the maker&#39;s resin contents, an alternate construction, one ply between signal layers); red is something the research says does not exist (a style or resin content the maker does not sell, a core thinner than can be bought, a prepreg pressed down to its glass). Hover a row for the reason; each finding names its source.</p>
+<p>Dk and Df are at the design frequency, and are the construction&#39;s, not the datasheet&#39;s one headline value shown under the material&#39;s name: a thin, resin-rich style such as 1037 reads lower. A letter after a Dk says where it came from: c computed from the glass and resin, d the datasheet&#39;s value, t typed, no letter the maker&#39;s own figure for that construction. A prepreg is shown as pressed: it loses copper thickness &#215; (1 − coverage) of resin to each inner copper layer beside it, which makes it thinner and raises its Dk. Coverage defaults: plane 80 %, signal with ground pour 70 % (this tool&#39;s estimate), routed without pour 25 %.</p>
+<p>Impedance: each profile (single-ended, pair, coplanar) is sized on every signal layer, by the Clemens Method or the legacy closed forms, chosen at the top. A row the Clemens tables cannot size says which limit it is past (they cover copper up to 2 &#215; the dielectric under it and a far plane up to 20 &#215; the near one). Both take one Dk, so a stripline between unlike materials uses the two in series and says so.</p>
+<p>Outputs: an HTML report, CSV, a save file to reopen, and an experimental Altium .stackupx.</p>
+</details>
+</section>
+<section class="tool" id="stackup" data-k="stackup symmetry &amp; bow bow and twist ipc-6012 stackup balance stackup symmetry bow twist warp ipc-6012 copper balance thieving">
+<h3>Stackup Symmetry &amp; Bow</h3>
+<p class="sum">Per-layer copper-coverage symmetry score + IPC-6012E bow / twist limit assessment. <a href="manual/stackup-and-materials.html#stackup-symmetry-and-bow">In the manual</a></p>
+<a href="screenshots/stackup.png"><img src="screenshots/stackup.png" width="1000" height="1487" alt="Stackup Symmetry &amp; Bow in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Stackup-editor table where each row is one layer with a copper-coverage percentage.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Per-layer copper coverage (entered in the table).</li>
+<li>Assembly type and Board length — for the IPC-6012E bow limit: 0.75 % with surface-mount parts, 1.5 % for through-hole only.</li>
+</ul>
+<p>Outputs: Layer count, Symmetry score, Warp risk (low / medium / high, colour-coded), the IPC-6012E bow limit for your board size, and the copper balance of each mirrored pair of layers.</p>
+<p>Presets: seven curated stackups (one with 4 layers; best SI and high density with 6, 8 and 10), the first &quot;4-layer SIG/GND/GND/SIG (recommended)&quot;. Every plane is GND — no power planes, as the PCB Design Wizard: power is routed on signal layers as wide traces or pours and the GND planes are stitched with vias. A preset fills 1 oz copper, 90 % coverage on planes and 50 % on signals — edit the coverages to your layout.</p>
+</details>
+</section>
+<h2 id="cat-trace-and-routing">Trace &amp; Routing</h2>
+<section class="tool" id="bandwidth" data-k="bandwidth &amp; max length knee frequency howard johnson max trace length ipc-2251 bandwidth knee frequency rise time max length transmission line termination">
+<h3>Bandwidth &amp; Max Length</h3>
+<p class="sum">Knee-frequency BW + max trace length before termination required. <a href="manual/trace-and-routing.html#bandwidth-and-max-length">In the manual</a></p>
+<a href="screenshots/bandwidth.png"><img src="screenshots/bandwidth.png" width="1000" height="810" alt="Bandwidth &amp; Max Length in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Methodology dropdown: IPC-2251 knee frequency (BW = 0.35 / Tr), Howard Johnson (BW = 0.5 / Tr, conservative), or Direct frequency entry if you already know the frequency.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Rise time Tr — driver rise time, 10–90 % (a 20–80 % time is about 1.5 times shorter).</li>
+<li>Frequency — only used if you picked Direct entry.</li>
+<li>ε_r_eff — for propagation velocity.</li>
+<li>Wavelength fraction — the share of a wavelength that counts as long: λ/4 to λ/20, λ/10 by default.</li>
+</ul>
+<p>Outputs: signal Bandwidth (knee frequency), Wavelength λ at that frequency, and Max trace length, the chosen fraction of that wavelength.</p>
+</details>
+</section>
+<section class="tool" id="conductor_properties" data-k="conductor properties trace current trace width ipc-2152 ipc-2221 conductor trace current ampacity resistance voltage drop power skin depth">
+<h3>Conductor Properties</h3>
+<p class="sum">Trace current vs width per IPC-2152 (modern) or IPC-2221 (legacy). <a href="manual/trace-and-routing.html#conductor-properties">In the manual</a></p>
+<a href="screenshots/conductor_properties.png"><img src="screenshots/conductor_properties.png" width="1000" height="1500" alt="Conductor Properties in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Methodology dropdown picks between IPC-2152 (2009, modern empirical fit) and IPC-2221 (1998, legacy K &#183; ΔT^0.44 &#183; A^0.725). They differ both ways: on an outer layer with no plane IPC-2152 allows about 25 % less current (100 mil of 1 oz at ΔT 10 &#176;C: 3.3 A against 4.7 A); on an inner layer, which IPC-2221 halves, IPC-2152 allows about 1.4–1.5&#215; more. Modern designs use IPC-2152.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Solve — the width for a current, or the current for a width. Layer — external or internal.</li>
+<li>Width W and Thickness T — trace cross-section.</li>
+<li>Length L — for total resistance / voltage drop.</li>
+<li>Current I — the steady-state current to carry.</li>
+<li>ΔT — temperature rise above ambient you&#39;ll tolerate (10 &#176;C conservative, 30 &#176;C aggressive).</li>
+<li>Ambient T_a — base temperature.</li>
+<li>Frequency — for skin depth.</li>
+<li>Ground plane present — with its distance and copper weight (IPC-2152 only).</li>
+<li>Parallel conductors share load — with their count (IPC-2152 only).</li>
+</ul>
+<p>Outputs: Width, Current capacity, Cross-section, the plane and parallel correction factors (CF), DC resistance, Voltage drop, Power dissipated (and dBm), Skin depth, Skin / T ratio, and ΔT virtual (the &quot;virtual&quot; temperature rise the formula was calibrated against).</p>
+</details>
+</section>
+<section class="tool" id="differential_pair" data-k="differential pair designer diff pair zdiff usb pcie hdmi lvds designer surface differential usb pcie hdmi ddr ethernet odd mode even mode crosstalk next">
+<h3>Differential Pair Designer</h3>
+<p class="sum">Pick a target Zdiff (USB 2.0, PCIe, HDMI, …), see a 3D surface of Zdiff(width, spacing) with a green band marking the target &#177;tolerance, and get a recommended trace width and edge spacing. <a href="manual/trace-and-routing.html#differential-pair-designer">In the manual</a></p>
+<a href="screenshots/differential_pair.png"><img src="screenshots/differential_pair.png" width="1000" height="1500" alt="Differential Pair Designer in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>A manufacturability finder, not just a Zdiff calculator. Pick a differential impedance target (90 Ω USB, 85 Ω PCIe, 100 Ω Ethernet / HDMI, 120 Ω CAN, etc.) and the tool sweeps a 2-D grid of trace widths W and edge-to-edge spacings S, highlighting every (W, S) combination that hits your target within tolerance.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Structure — Edge-coupled microstrip or Edge-coupled embedded microstrip.</li>
+<li>Protocol preset — fills in the target and tolerance.</li>
+<li>Target Zdiff and Tolerance — drives the green on-target band on the 3-D surface.</li>
+<li>Substrate εr, Cu thickness T, Substrate H — same as the single-ended impedance tool.</li>
+<li>Cover h_cover and its εr — only for the embedded variant.</li>
+<li>W sweep and S sweep ranges — set the bounds of the search. Grid size is the steps on each axis.</li>
+</ul>
+<h4>Outputs</h4>
+<ul>
+<li>3-D isometric surface plot of Zdiff (W, S) with a green band that fills every cell within &#177;tolerance of your target.</li>
+<li>Recommended W and S — the most manufacturable point in the green band (wider trace + more spacing wins ties, since both are easier to fab).</li>
+<li>Zdiff / Zcommon / Zodd / Zeven and the W / H and S / H ratios at the recommended point.</li>
+<li>Diagnostics covering &quot;no cell hits the band&quot; (expand the sweep) and &quot;recommendation sits at the swept-range boundary&quot;.</li>
+<li>For edge-coupled microstrip the surface is drawn by the Clemens Method (pre-solved 2D field solutions, within 1 % of the 2D field solver); the line under the recommendation names the model. The embedded structure keeps the closed form, with this warning:</li>
+<li>A validation warning: the closed form reads Zdiff 8–15 % high against the 2D field solver on typical microstrip pairs (its coupling term nearly vanishes at ordinary spacings). Confirm the recommended W and S in the Trace Impedance tool&#39;s 2D solver before committing a stackup.</li>
+</ul>
+<p>Insight: USB 2.0 and 3.x are 90 Ω, PCIe and USB4 85 Ω, Ethernet and HDMI 100 Ω, CAN 120 Ω. This tool covers microstrip pairs only; for stripline and CPWG pairs use Trace Impedance or the Stackup Builder.</p>
+<p>Fab-tolerance corners: the recommended (W, S) at the fab&#39;s High Z and Low Z corners — the Zdiff range, each tolerance alone (etch, dielectric height, Dk, copper) so you see which dominates, and whether the corners stay inside the target band. Same fab classes and tolerances as Trace Impedance; for the 2D field solver&#39;s corners use Trace Impedance.</p>
+<p>Glass-weave skew (literature estimate, not a field solve): pair length, routing angle (0&#176;/90&#176;, 10&#176; or more, zig-zag 10–13&#176;, artwork rotated 10&#176; on the panel), data rate (GT/s) and glass style. Worst case = the style&#39;s measured rate &#215; the length along the weave: 1067 6.5, 2116 2.67, 1035 3.0, 1078 6.0, 3313 4.2 ps/in, anything else 7 (Bogatin 2017; Gore/Samtec 2020; Ritchey 2013); or Intel&#39;s conservative 2005–07 mean + 3σ, 16.3 ps/in. Warns (never fails) with ≥ 4 in along the weave above 5 GT/s (Intel; Cadence) or a skew over 20 % of a UI (Bogatin). Mitigations: angle or zig-zag routing, rotated artwork (on the fab drawing), spread glass (1080 ΔDk 0.50 → 0.14 spread; not a guarantee), a lower-rate style.</p>
+</details>
+</section>
+<section class="tool" id="flex_hatch_impedance" data-k="flex hatch impedance flex hatched ground cross-hatch mesh ground fpc impedance coverlay flex fpc hatch cross-hatch mesh grid diamond coverlay polyimide microstrip differential zdiff registration">
+<h3>Flex Hatch Impedance</h3>
+<p class="sum">Flex line over a cross-hatched ground: Z₀ or Zdiff as a range over where the line sits, with the hatch drawn. <a href="manual/trace-and-routing.html#flex-hatch-impedance">In the manual</a></p>
+<a href="screenshots/flex_hatch_impedance.png"><img src="screenshots/flex_hatch_impedance.png" width="1000" height="1500" alt="Flex Hatch Impedance in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Flex circuits often hatch the ground plane: it keeps the circuit flexible, and on a thin film it raises an impedance that would otherwise be too low. This tool gives Z₀ (or Zdiff for an edge-coupled pair) of a line over such a hatch.</p>
+<p>The answer is a range. Z depends on where the line sits over the hatch, and a flex fab cannot place it better than about &#177;50 &#181;m, so the tool gives Z at five positions across half a period of the pattern, from a line centred over a crossing of the bars, with the mean, εeff and the same line over a solid plane.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Line — a single line or an edge-coupled pair; trace width W, spacing s (pair), copper thickness T (the traces&#39; and the hatch&#39;s).</li>
+<li>Base film H and its Dk — the film between the traces and the hatch.</li>
+<li>Coverlay over the traces and under the hatch — adhesive plus film, thickness and Dk; 0 for none. 1.5 mil at Dk 3.3 is 12.5 &#181;m of polyimide over 25 &#181;m of adhesive.</li>
+<li>The hatch — a sourced preset (Polar&#39;s 50 % diamond, the Okayama measured board, fine 1-mil, dense 75 %, coarse shield, the Missouri S&amp;T benchmark, Sierra&#39;s long diamond, Nitto&#39;s triangles) or your own bar width, pitch (centre to centre), angle to the trace and shape. Typing a dimension makes it Custom. The card under it gives the copper share, the opening and the pattern&#39;s repeat along the trace, the preset&#39;s sources, and warnings: under 40 % copper, a repeat over 50 mil along the trace, bars or openings under 2–3 mil.</li>
+</ul>
+<p>Drawings: the top view shows the hatch through the film, to scale, with the trace (or pair), the band of positions the answer covers and the section&#39;s cut; the section below it shows the coverlays, film, traces and the hatch copper the cut passes through, on the same horizontal scale (thicknesses stretched, and labelled so). Line position moves the line from over a crossing to half a period on and gives Z there; Section along the line moves the cut over one repeat of the pattern. The plot shows Z against the line&#39;s position, with the solid plane and the slider&#39;s position marked.</p>
+<p>How it is solved: a best fit, trained on the 3-D solver, answers as you type (square hatches at 0&#176;, 45&#176; and 26.57&#176;, the rhombus at &#177;25.6&#176;, the triangle at 0&#176;; outside those, or its range of proportions, it says why). On the desktop, Solve over the hatch runs the 3-D solve: one period of the pattern for C (electrostatics) and L (magnetostatics, perfect copper), each as a ratio to a solid plane on the same grid, times the 2-D solver&#39;s solid-plane answer; checked against openEMS FDTD and a measured board. The pattern must repeat along the line for the solve: 0&#176;, 45&#176;, 26.57&#176; and 18.43&#176; do, 30&#176; does not. The web version has the best fit only.</p>
+</details>
+</section>
+<section class="tool" id="fusing_current" data-k="fusing current onderdonk trace fuse fusing melt onderdonk fault short pulse">
+<h3>Fusing Current</h3>
+<p class="sum">Predicted melt-current for a PCB trace via Onderdonk&#39;s equation. <a href="manual/trace-and-routing.html#fusing-current">In the manual</a></p>
+<a href="screenshots/fusing_current.png"><img src="screenshots/fusing_current.png" width="1000" height="881" alt="Fusing Current in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Methodology dropdown: Onderdonk 1928 (adiabatic, conservative), Brooks-Adam 2015 (transient, lets the board carry heat away; for faults over about 1 s) or Onderdonk &#215; user multiplier (advisory, lets you apply a derating factor).</p>
+<h4>Inputs</h4>
+<ul>
+<li>Width W and Thickness T — trace cross-section.</li>
+<li>Duration t — fault duration: 10 ms (fast fuse), 100 ms (slow fuse), 1 s (slow-blow).</li>
+<li>Ambient T_a — board temp before the fault.</li>
+<li>Multiplier — derating factor (only when using the advisory method).</li>
+<li>Steady-state I_∞ — the current the trace carries for ever (only for Brooks-Adam; 0 gives the Onderdonk answer).</li>
+</ul>
+<p>Outputs: Fusing current at the chosen duration, the raw Onderdonk number for reference, and the cross-section in both mil&#178; and circular mils.</p>
+<p>Insight: a trace can survive 5–10&#215; its steady-state ampacity for a few milliseconds. The fusing current is where the trace reaches copper&#39;s melting point (1085 &#176;C). Use it to size upstream fuses, or deliberately as a sacrificial fuse trace on cheap consumer boards.</p>
+</details>
+</section>
+<section class="tool" id="min_spacing" data-k="min conductor spacing creepage clearance iec 60664 ipc-2221c spacing creepage clearance voltage isolation high voltage cti pollution degree">
+<h3>Min Conductor Spacing</h3>
+<p class="sum">Minimum spacing per IPC-2221C (simple) or IEC 60664-1 (CTI-aware). <a href="manual/trace-and-routing.html#min-conductor-spacing">In the manual</a></p>
+<a href="screenshots/min_spacing.png"><img src="screenshots/min_spacing.png" width="1000" height="786" alt="Min Conductor Spacing in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Methodology dropdown: IPC-2221C Table 6-1 (single 2-D lookup) for board-level signal work, or IEC 60664-1 Ed.3 (CTI + pollution + insulation) for safety / mains compliance.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Voltage (peak) — DC working voltage or AC peak (230 Vac ≈ 325 V peak).</li>
+<li>Environment class (IPC) or pollution degree + CTI grade + insulation type (IEC) — additional combos appear depending on the methodology you picked.</li>
+</ul>
+<p>Outputs: Minimum spacing (IPC), or separately Creepage (along the surface) and Clearance (through air) for the IEC method.</p>
+<p>Insight: Creepage ≥ Clearance always. For mains-touching boards, milling a slot between high-voltage and low-voltage sections gives effectively infinite creepage.</p>
+</details>
+</section>
+<section class="tool" id="parallel_jumper_impedance" data-k="parallel jumper impedance 0 ohm jumper zero ohm jumper spacing parallel jumpers part pitch resistor pair jumper zero-ohm 0r differential zdiff spacing pitch coupling 0603 0805 1206 mutual inductance peec">
+<h3>Parallel Jumper Impedance</h3>
+<p class="sum">How far apart two zero-ohm jumpers (0603 / 0805 / 1206) must sit for a differential pair to see a target impedance through them, and whether that spacing is buildable at your minimum pad gap. Closed form + PEEC end faces, checked against 3D openEMS. <a href="manual/trace-and-routing.html#parallel-jumper-impedance">In the manual</a></p>
+<a href="screenshots/parallel_jumper_impedance.png"><img src="screenshots/parallel_jumper_impedance.png" width="1000" height="1500" alt="Parallel Jumper Impedance in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>When a differential pair passes through two zero-ohm jumpers side by side, the two parts form a short coupled line. Its impedance depends on how far apart they are. Type the target (90, 95, 100 Ω, anything) and the tool returns the centre-to-centre pitch that gives it.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Target Zdiff and tolerance.</li>
+<li>Part: 0603, 0805 or 1206 zero-ohm jumper (Yageo RC outlines; edit under Show advanced).</li>
+<li>Distance to GND plane under the parts: the input that matters most. With a void cut in the plane under the pads, enter the distance to the deeper plane and tick the void box.</li>
+<li>Dielectric εr, the lands (pad length, width, gap between a part&#39;s two pads).</li>
+<li>Minimum pad-to-pad gap between the parts (default 5 mil).</li>
+</ul>
+<p>Outputs: the pitch, the gaps between the bodies and between the pads, the pitch window for your tolerance, whether it is buildable at your minimum gap, the impedance at that minimum, the reachable range, and Zdiff against pitch.</p>
+<p>How: no field solve. Three coupled-line sections (pad, pad + end cap, film over the body) from Garg &amp; Bahl&#39;s coupled-microstrip formulas, plus the current climbing the end faces from partial-element (PEEC) inductance. Checked against 3D openEMS runs within 1.6 % for 0603 / 0805 / 1206 on solid planes; a plane void carries an 8 % 3D-derived correction.</p>
+<p>Insight: the parts are tightly coupled (the field crosses between the raised films), so other lanes&#39; jumpers at a similar pitch couple strongly too. With the plane close (0.2 mm), 0805 and 1206 cannot reach 100 Ω at any spacing: void the plane under them.</p>
+</details>
+</section>
+<section class="tool" id="openems_trace" data-k="trace impedance (openems 3d) openems fdtd field solver 3d simulation uranus openems fdtd field solver 3d simulation microstrip stripline cpwg differential broadside phase velocity cohn hammerstad csxcad appcsxcad">
+<h3>Trace Impedance (openEMS 3D)</h3>
+<p class="sum">Full 3D FDTD Z₀ extraction (openEMS) plus analytic Cohn / Hammerstad-Jensen / Ghione-Naldi fast-calc. <a href="manual/trace-and-routing.html#trace-impedance-openems-3d">In the manual</a></p>
+<a href="screenshots/openems_trace.png"><img src="screenshots/openems_trace.png" width="1000" height="1462" alt="Trace Impedance (openEMS 3D) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Pick a Topology (Standard / Embedded / Differential Microstrip, CPWG, Differential CPWG, Stripline, Edge-Coupled / Broadside-Coupled Differential Stripline) — the diagram and the field set adapt to the selection so you can confirm the geometry visually.</p>
+<p>Results (right): Z₀ (Zdiff for a pair) by the Clemens Method at the top, with εeff and delay. Under it, every other method — 2D field solver, Hammerstad-Jensen, IPC-2141, Cohn, Ghione &amp; Naldi, and 3D FDTD once run — each with its difference from the headline. With solder mask, or outside the Clemens Method&#39;s tables, the 2D field solver&#39;s answer is the headline and says why. The 2D details, fab corners, width search and yield and the 3D FDTD controls are under Show advanced.</p>
+<p>On the web: the field solvers are desktop-only, so the 2D solver, solder mask and the Solve buttons below are not shown. The Clemens Method answers every line inside its tables; outside them a closed form does, and says so.</p>
+<p>A flex line over a cross-hatched ground plane has its own tool: Flex Hatch Impedance.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Topology — selects the cross-section. Each option shows its own dimensioned diagram.</li>
+<li>Dielectric source — where the Dk comes from; the same Dk drives the closed forms, the 2D solver and the openEMS run:</li>
+</ul>
+<p>– Bundled material library (default): Megtron, Rogers, Isola, AGC, ITEQ, FR-4, etc., or &quot;Custom&quot; for a manual Dk/Df. Dk and Df are the sheet&#39;s, at the frequency it quotes them (Megtron 6: 3.34 / 0.0037 at 13 GHz), the same numbers as Material Comparison; Rogers entries use the design Dk. Open datasheet ⇗ shows that sheet. Resin content % starts at the resin content the sheet states (EM-528 50 %, IT-988GSE 53 %), else where the quoted Dk applies (Megtron 6 56 %, 370HR 55 %); more resin lowers the Dk (Megtron 6: 3.34 → 3.21 at 66 %), less raises it. Rogers and PTFE materials are fixed constructions and have no slider.</p>
+<p>– Laminate builder: family → glass (only the grades its maker sells) → glass style (106, 1078, 2116, 7628…) → resin content % (defaults to the style&#39;s typical; or tick &quot;Fit the resin content to a pressed thickness&quot;) → plies. Shows thickness in mil, glass fraction, and Dk/Df at the family&#39;s fit frequency, 1 GHz and 10 GHz.</p>
+<p>– RF laminate catalog: Rogers / Taconic design Dk with the maker&#39;s thickness menu.</p>
+<p>– Custom Dk / Df.</p>
+<ul>
+<li>Design frequency — the builder&#39;s and catalog&#39;s Dk/Df are moved here (Djordjevic–Sarkar); the 2D dielectric loss is reported here.</li>
+<li>Use this dielectric&#39;s thickness as H — builder and catalog modes.</li>
+<li>Trace width W, Cu thickness T, Substrate H — always shown.</li>
+<li>Cover h_cover — appears for Embedded Microstrip.</li>
+<li>Top substrate h_top — appears for any Stripline variant (broadside included).</li>
+<li>Edge spacing s — appears for any differential variant (not broadside).</li>
+<li>Broadside spacing s_b — appears for Broadside-Coupled Diff Stripline.</li>
+<li>Coplanar gap g — appears for CPWG and Diff CPWG.</li>
+<li>Solder mask — open microstrips and CPWGs; Dk, C1 on laminate, C2 over copper. 2D solver only.</li>
+</ul>
+<p>2D field solver (the reference): a fast in-process quasi-static solve of the cross-section, run when you press Solve 2D (under the results table, or Solve 2D now on its card) — never on its own; after a change its row reads &quot;press Solve 2D&quot;. Z₀ (Zdiff for pairs), εeff, Zodd/Zeven/Zcommon for pairs, delay and dielectric loss, and each closed form&#39;s Δ % from it. Validated within 0.3 % of Cohn&#39;s exact stripline.</p>
+<p>Closed forms: Cohn 1955 / Hammerstad-Jensen / IPC-2141 / Ghione-Naldi — only the methods relevant to the chosen topology produce numbers; the others show &quot;—&quot;.</p>
+<p>IPC-2141 reads low on thin modern dielectrics: 11 % on the default microstrip, 4–9 % across w/h 0.5–2 (the validation suite&#39;s closed-forms-vs-2d benchmark). When it is more than 5 % off the 2D answer, a red warning under the 2D card says by how much. Hammerstad-Jensen stays within 0.1 % of the 2D solver on the same lines.</p>
+<p>Broadside-Coupled Differential Stripline: the 2D result is the reference answer (press Solve 2D). The Cohn-type broadside closed form ignores the planes and H/h_top — ~48 % high on the default geometry (99.2 Ω vs 66.9 Ω) — and is marked unreliable.</p>
+<p>3D FDTD section: pick a Sim quality and hit Run 3D Simulation. The full-wave openEMS solver writes Z₀ from the FDTD field, the extraction method, the solver&#39;s own analytic cross-check, and the mesh resolution that was used.</p>
+<p>Before you run: the card shows the selected quality&#39;s cell count and expected run time (and the other qualities&#39; times), from the run&#39;s own mesh rules and a fit to measured runs on the development PC. Over about 2 minutes it warns and names the quicker preset; over the solver&#39;s 12 M-cell limit Run is disabled and it names the finest preset that fits.</p>
+<p>Insight: converge on a geometry with the Clemens Method — it answers while you type — confirm with Solve 2D, and spend 30 s to several minutes on the 3D simulation only for what a cross-section cannot show (launches, discontinuities, dispersion).</p>
+<p>Fab-tolerance corners: the 2D solver runs again at the High Z corner (Dk low, dielectrics thick, traces narrow and thin) and the Low Z corner (the reverse) and shows the Z₀ / Zdiff range beside the nominal. Pick the fab class (standard, impedance-controlled — the default — or RF-grade); every dielectric is taken as prepreg (the wider tolerance) unless &quot;Dielectrics are cores&quot; is ticked. Widths &#177;1.0 / 0.5 / 0.3 mil outer, &#177;0.75 / 0.4 / 0.25 mil inner; prepreg &#177;15 / 10 / 10 %, cores &#177;10 / 5 / 3 %, each with a floor; Dk &#177;0.20 / 0.10 / 0.05; inner foil −10/+5 %. A pair&#39;s gap loses what the trace gains. Every tolerance at its limit at once: a worst case, not a statistic. Solved when you press Solve the corners.</p>
+<p>Width for a target, and yield: enter a target Z₀ (or Zdiff for a pair) and press Find the width — the width is searched by the Clemens Method (pre-solved 2D field solutions, within 0.25 % of the solver), confirmed on the real 2D solver and set. The yield is 2,000 simulated builds at the selected fab class (each tolerance &#177;3σ): the share within &#177;10 % (editable) of the target, the mean, σ and 1st–99th percentile.</p>
+<p>Z₀ — Clemens Method: the line&#39;s impedance from pre-solved 2D field solutions (the air impedance and filling factor, tabulated from the 2D field solver and interpolated), shown beside the closed forms and in the 2D card&#39;s comparison. Instant, and within 0.25 % of the 2D solver inside its tables; &quot;—&quot; outside them or with solder mask.</p>
+<p>Glass-weave skew (differential topologies): a literature-based estimate of the intra-pair skew from the glass weave — the builder&#39;s glass style, or the one picked on the card — with the warning rule (≥ 4 in along the weave above 5 GT/s, or over 20 % of a UI) and the mitigations. See the Differential Pair Designer&#39;s help.</p>
+</details>
+</section>
+<h2 id="cat-vias-and-padstacks">Vias &amp; Padstacks</h2>
+<section class="tool" id="bga_pad" data-k="bga pad designer (nsmd / smd) bga pad size bga land size nsmd smd solder mask defined mask opening ball diameter solder mask registration bga pad land nsmd smd solder mask mask opening mask dam registration ball pitch ipc-7351 ipc-7095 ipc-7525 stencil area ratio standoff collapse fine pitch 0.5 mm 0.4 mm wlcsp mm mil">
+<h3>BGA Pad Designer (NSMD / SMD)</h3>
+<p class="sum">Copper land, solder-mask opening and stencil aperture for a BGA — min / typical / max for both NSMD and SMD, with the smallest pad that still meets your fab&#39;s solder-mask registration. mm or mil throughout. <a href="manual/vias-and-padstacks.html#bga-pad-designer-nsmd--smd">In the manual</a></p>
+<a href="screenshots/bga_pad.png"><img src="screenshots/bga_pad.png" width="1000" height="1500" alt="BGA Pad Designer (NSMD / SMD) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Sizes the whole BGA land: copper, solder mask, and stencil, for both mask constructions at once. Everything on the page — every input and every output — is in whichever unit you pick with the app&#39;s &quot;Units&quot; switch in the header bar, so you can work entirely in mm or entirely in mils.</p>
+<p>The Ball geometry preset dropdown is a shortcut, not a parts library — it lists the standard pitch and nominal-ball combinations a BGA comes in, each tagged with the IPC-7351B density level that ball diameter falls into. Picking one fills in the ball and pitch; &quot;Custom&quot; leaves whatever you already typed alone. Whatever your package drawing&#39;s &quot;b&quot; typical dimension actually says, type that in.</p>
+<h4>Package inputs</h4>
+<ul>
+<li>Ball diameter, nominal — the &quot;b&quot; typical dimension from the package drawing, not the min or max. This is the single number the IPC land size is derived from.</li>
+<li>Ball pitch — the finest pitch on the part. Pitch does not change the IPC target land; it sets the ceilings (how much copper and how much mask dam physically fit).</li>
+<li>Package-side pad &#216; — optional. If the vendor publishes the pad or mask opening on the package itself, enter it and the tool compares it against the board-side target. Leave at 0 to skip.</li>
+</ul>
+<h4>Fabricator capability inputs</h4>
+<ul>
+<li>Mask registration &#177; per side — how far the solder mask can shift relative to copper at your fab. This is the number that drives the two headline answers. 1 mil is the default and a reasonable modern assumption; use 2 mil for a low-cost fab, 25 &#181;m or better if your fab uses LDI. Type a new value and the minimum pad recomputes immediately.</li>
+<li>Land design tolerance &#177; — IPC-7351B&#39;s &#177;0.05 mm design window around the computed land. It is what makes the min and max columns. On very fine pitch that flat &#177;0.05 mm is a large fraction of the land, and the tool says so.</li>
+<li>Min solder-mask dam — the thinnest mask web your fab will image between two adjacent openings. 3 mil is the usual floor; below about 75 &#181;m the dam washes off in develop and stops preventing bridging.</li>
+<li>Min copper-to-copper gap — your etch spacing rule.</li>
+<li>Finished copper thickness — only affects the NSMD wetted-area figure (the sidewall the solder grabs).</li>
+<li>Stencil thickness — for the IPC-7525B paste-release check on a 1:1 round aperture.</li>
+</ul>
+<h4>Outputs — the green headline card first</h4>
+<ul>
+<li>Smallest SMD copper pad — mask opening + 2 &#215; registration. Below this the mask can slip off the copper edge and you get a partially mask-defined joint with an unpredictable diameter. This is the answer to &quot;how small can I make this pad and still be safe at my fab&quot;.</li>
+<li>Smallest NSMD mask opening — land + 2 &#215; registration, the mirror image: below this the mask can creep onto the land and shrink the joint.</li>
+</ul>
+<p>NSMD card — copper land smaller than the mask opening. Solder anchors the land&#39;s face and its sidewall, which is why IPC-7095 makes it the default recommendation. The typical land is the IPC-7351B reduction from the ball diameter; min and max are that &#177; the land tolerance, with max clamped down if the pitch will not physically allow it.</p>
+<p>SMD card — copper larger than the mask opening, so the mask sets the joint diameter. The min copper pad is highlighted green because it is the registration-driven answer; the typical column follows the industry convention of drawing the copper at the ball diameter.</p>
+<p>Both cards also give mask dam and copper gap at the typical size (compare against your fab minimums), wetted area (how much copper the solder actually grabs), and an estimated collapsed standoff height from a constant-volume truncated-sphere model — useful for seeing how standoff falls as the land grows, not as an absolute prediction.</p>
+<p>Basis &amp; checks card: which IPC-7351B density band the ball fell into and the reduction percentage it implies, the target joint diameter, the stencil aperture with its area and aspect ratios, the surface routing channel left between adjacent lands, and how much more copper NSMD wets than SMD at the same joint diameter.</p>
+<p>Insight: at 0.5 mm pitch and below, the decision between NSMD and SMD is usually made by your fab&#39;s mask registration, not by reliability theory. Enter the number they actually quote you, look at whether the SMD minimum still leaves a workable copper gap, and pick from that.</p>
+</details>
+</section>
+<section class="tool" id="microvia_analyzer" data-k="microvia analyzer (hdi) microvia hdi via laser via stacked via staggered via wmi microvia hdi laser-drilled stacked staggered wmi weak microvia interface ipc-wp-023 ipc-2226 ipc-6012e aspect ratio gunston return path">
+<h3>Microvia Analyzer (HDI)</h3>
+<p class="sum">HDI microvia electrical + reliability analyzer: return-path-aware L, Gunston C, regime check, WMI / IPC-WP-023 advisories. <a href="manual/vias-and-padstacks.html#microvia-analyzer-hdi">In the manual</a></p>
+<a href="screenshots/microvia_analyzer.png"><img src="screenshots/microvia_analyzer.png" width="1000" height="1500" alt="Microvia Analyzer (HDI) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Inputs are split into three groups beneath the diagram.</p>
+<h4>Microvia geometry</h4>
+<ul>
+<li>Drill &#216; (top of pocket) — laser-drilled hole at the top. Typical 75–100 &#181;m.</li>
+<li>Depth — one dielectric layer, typically 50–100 &#181;m.</li>
+<li>Side-wall plating thickness — typical 8–15 &#181;m.</li>
+<li>Bottom-pocket plating — set to 0 for auto (70 % of side-wall, a typical conical-pocket ratio).</li>
+<li>Capture pad &#216; and Antipad &#216; — same as a through-via.</li>
+<li>Return-via spacing (s) — centre-to-centre to the nearest stitching via. Drives the inductance more than any other input.</li>
+</ul>
+<p>Beside the return-aware inductance the tool shows Goldfarb–Pucel&#39;s via-to-plane inductance (a via landing on a solid plane), which a 3-D field solver confirmed within 2 % for depths of 100–631 &#181;m.</p>
+<h4>Topology</h4>
+<ul>
+<li>Connection target — Plane (lands on GND / PWR) or Trace (lands on a signal stub — emits an inductance-uncertainty warning).</li>
+<li>Stack height — 1, 2, or higher.</li>
+<li>Stack topology — Single, Staggered (preferred above 2), or Stacked (risky above 2).</li>
+</ul>
+<p>Operating conditions: substrate εr, ambient, applied current, ΔT for ampacity, frequency (for skin effect), signal rise time (for the lumped-vs-distributed regime check).</p>
+<p>Outputs split into Electrical, Regime, and Thermal / Ampacity groups, with the inductance using the return-path-aware Howard Johnson form and capacitance via the Gunston elliptic-coaxial formula. Reliability advisories (AR limit, WMI / first-reflow warning) appear in the diagnostics strip at the bottom.</p>
+</details>
+</section>
+<section class="tool" id="padstack" data-k="padstack calculator pad sizing bga land annular ring tap drill padstack pad bga annular ring clearance thermal relief ipc-7351 ipc-2221">
+<h3>Padstack Calculator</h3>
+<p class="sum">Thru-hole pad / BGA land / pad-clearance / corner-to-corner sub-tools. <a href="manual/vias-and-padstacks.html#padstack-calculator">In the manual</a></p>
+<a href="screenshots/padstack.png"><img src="screenshots/padstack.png" width="1000" height="952" alt="Padstack Calculator in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Five sub-tools, picked from the dropdown at the top.</p>
+<p>Thru-hole pad — Inputs: Pad type (plated or not), Hole diameter, Min annular (ext), Min annular (int), Thermal isolation. Outputs: external / internal pad diameters and the thermal-relief geometry.</p>
+<p>BGA land — Inputs: Ball diameter, Land style (NSMD or SMD), Fab tolerance. Outputs: nominal land &#216; with min/max tolerances.</p>
+<p>1- and 2-conductor clearance — Inputs: Pitch, Hole diameter, Min annular ring, Conductor width, Conductor spacing. Outputs: max pad &#216; that still lets one or two traces pass, and the annular ring that leaves.</p>
+<p>Corner-to-corner — Inputs: Side a, Side b, Oversize min and max. Outputs: the diagonal of a rectangular lead and the drill range for it.</p>
+<p>For real BGA work use the BGA Pad Designer instead — this sub-tool is only the 0.8&#215;ball rule of thumb.</p>
+</details>
+</section>
+<section class="tool" id="via_properties" data-k="via properties via r via l via z thermal via via barrel annular inductance capacitance thermal current capacity antipad howard johnson">
+<h3>Via Properties</h3>
+<p class="sum">Via R, L (Howard Johnson), C, Z₀, I_max, thermal θ (single + array). <a href="manual/vias-and-padstacks.html#via-properties">In the manual</a></p>
+<a href="screenshots/via_properties.png"><img src="screenshots/via_properties.png" width="1000" height="1500" alt="Via Properties in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Via type dropdown picks Two-layer vs Multi-layer. Microvia analysis lives in its own dedicated tool — there&#39;s a pointer to it next to the dropdown.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Hole &#216; (finished) — plated drill diameter.</li>
+<li>Plating thickness — typical 1 mil (25 &#181;m).</li>
+<li>Pad &#216; D1 — capture pad outer diameter.</li>
+<li>Antipad &#216; D2 — clearance hole in surrounding plane layers.</li>
+<li>Board thickness — top-to-bottom dielectric span.</li>
+<li>Substrate εr — for capacitance and barrel Z₀.</li>
+<li>ΔT (current) — allowed temperature rise for the ampacity calc.</li>
+<li>Applied current — actual DC current for voltage-drop output.</li>
+<li>Via count (array) — number of vias in parallel.</li>
+<li>Inductance method — three published forms of Howard Johnson&#39;s formula; the one without a constant (Saturn&#39;s) is the default.</li>
+<li>Ambient — for the copper&#39;s resistance.</li>
+</ul>
+<p>Outputs cover Cross-section, DC resistance, Voltage drop, Power, Current capacity, Inductance (Howard Johnson), Capacitance, Impedance (Z₀ of the barrel), Resonant freq, Step rise time, Aspect ratio, and the θ (thermal resistance) for one via and for the parallel array.</p>
+<p>Via network (the card under the outputs): the physics-based via network, checked against HFSS (within 0.15 dB to 40 GHz on Li et al.&#39;s published via) and openEMS. It uses this via&#39;s drill, pad, antipad, board thickness and εr, plus its own inputs — copper layer count, exit layer, Df, trace impedance, ground vias round the via and their distance, an optional back-drill — and reports the via&#39;s L, C, Z = √(L/C), delay, |S21| / |S11| at your frequency, an |S21| plot to 40 GHz, and for a stub the frequency it may resonate from and the network&#39;s notch bracket. Every copper layer other than the entry and exit is taken as a GND plane.</p>
+<p>Two cores. Full wave (the default on a desktop): the barrel, pads, antipads, planes and stub solved round the via&#39;s axis as one field — within 3 % of openEMS&#39;s stub notch and −1 to −7 % of a 3-D FEM&#39;s on five vias, where the network reads them 8–17 % high. The network: a hundred times faster, and its with/without-evanescent-modes notch bracket is shown beside the full wave. Legs: each trace&#39;s approach over its plane&#39;s antipad and across its pad, solved by the 2-D field solver; the trace widths default to the ones that give the trace impedance on their layers (a microstrip on the top dielectric for the entry) — untick to enter them. A new geometry takes a few seconds on a desktop (cached after); in the browser the card solves the network without legs, and Solve full wave runs the full wave with the legs (a minute or more there).</p>
+<p>S-param quality: the via network&#39;s swept 2-port is screened for passivity (largest singular value of S ≤ 1), reciprocity, sampling and causality; a failing check is listed as a message.</p>
+</details>
+</section>
+<h2 id="cat-signal-integrity-and-high-speed">Signal Integrity &amp; High-Speed</h2>
+<section class="tool" id="insertion_loss" data-k="channel insertion loss budget channel loss db budget il budget insertion loss channel dielectric loss conductor loss stub bogatin pcie ethernet serdes">
+<h3>Channel Insertion Loss Budget</h3>
+<p class="sum">Total dB per channel from dielectric + conductor (with roughness) + stub + connector. <a href="manual/signal-integrity.html#channel-insertion-loss-budget">In the manual</a></p>
+<a href="screenshots/insertion_loss.png"><img src="screenshots/insertion_loss.png" width="1000" height="1500" alt="Channel Insertion Loss Budget in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Single-page tool that tallies dielectric, conductor, stub, and connector loss into one channel IL number.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Line from — Cross-section (default: the 2D field solver finds Z, εeff, R and G from the geometry, with the laminate&#39;s Dk/Df moved causally from the frequency they are quoted at) or Per-inch inputs (Z₀, ε_eff, tan δ typed, held flat; R = ρ/(δ&#183;2(w+t))).</li>
+<li>Frequency — Nyquist of the link; trace length.</li>
+<li>Cross-section: topology, W, T, H (h_top, s, s_b, g, h_cover as needed), laminate Dk, Df and their quoted frequency.</li>
+<li>Per-inch: width W, thickness T, Z₀, ε_eff, tan δ.</li>
+<li>Roughness — Rz (Cannonball-Huray) or RMS Δ (Hammerstad-Jensen); in cross-section mode, &quot;Planes as rough as the trace&quot;.</li>
+<li>Via stub length — from the via-stub tool.</li>
+<li>Connector loss — per-pair connector contribution in dB.</li>
+</ul>
+<p>Outputs: Total IL and a per-component breakdown — Dielectric, Conductor, Via stub, Connector. Also reports α_d and α_c in dB/inch and the Roughness K multiplier.</p>
+</details>
+</section>
+<section class="tool" id="conductor_loss" data-k="conductor loss (roughness) surface roughness cannonball-huray hammerstad-jensen copper loss conductor loss surface roughness cannonball huray simonovich std foil hvlp vlp rtf skin depth">
+<h3>Conductor Loss (Roughness)</h3>
+<p class="sum">Conductor-loss multiplier vs smooth copper via Hammerstad-Jensen / Cannonball-Huray roughness models. <a href="manual/signal-integrity.html#conductor-loss-roughness">In the manual</a></p>
+<a href="screenshots/conductor_loss.png"><img src="screenshots/conductor_loss.png" width="1000" height="1420" alt="Conductor Loss (Roughness) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Methodology dropdown picks the roughness model — Hammerstad-Jensen / Hemispherical / Cannonball-Huray (default).</p>
+<h4>Inputs</h4>
+<ul>
+<li>Frequency — where you want the multiplier evaluated.</li>
+<li>RMS roughness Δ — for Hammerstad and Hemispherical models.</li>
+<li>Datasheet Rz — for Cannonball-Huray. Typical: STD 5.7 &#181;m, RTF 4.4 &#181;m, VLP 3.5 &#181;m, HVLP 2.0 &#181;m.</li>
+</ul>
+<p>Outputs: Loss multiplier K (vs smooth copper), Δ vs smooth in dB, and the Skin depth δ.</p>
+<p>On a line (2D field solver): pick a topology, W, T, H (h_top, s, s_b, g as needed) and the laminate Dk/Df as quoted and at which frequency. Shows Z, R at DC, R smooth and rough per inch, the multiplier K gives on this line, and αc = R/(2Z) smooth and rough in dB/in. &quot;Planes as rough as the trace&quot; applies K to the planes too.</p>
+</details>
+</section>
+<section class="tool" id="ddr_length_match" data-k="ddr length matching ddr3 ddr4 ddr5 length matching serpentine byte lane dq dqs ddr ddr3 ddr4 ddr5 jedec length matching skew byte lane dq dqs address command intra-pair serpentine">
+<h3>DDR Length Matching</h3>
+<p class="sum">Group skew against working limits for DDR3 / DDR4 / DDR5; per-signal trim recommendation. <a href="manual/signal-integrity.html#ddr-length-matching">In the manual</a></p>
+<a href="screenshots/ddr_length_match.png"><img src="screenshots/ddr_length_match.png" width="1000" height="1202" alt="DDR Length Matching in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>DDR length matching against working limits. The pickers at the top (DDR3 / DDR4 / DDR5, and the signal group) load the limit. JEDEC sets no matching limits: they come from makers&#39; layout guides, which differ widely, so use your controller&#39;s guide where you have it.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Signal group — address and command to clock, DQ to DQS in one byte lane, DQS to clock, or P to N inside a pair.</li>
+<li>Per-signal length table — the as-routed lengths of that one group, its strobe or clock included. A length of 0 skips the row.</li>
+<li>ε_eff (substrate) — for the propagation-velocity calculation.</li>
+</ul>
+<p>Outputs: the working limit, Shortest and Longest signal, the skew between them, Trim (the length to add to each signal to reach the longest) and the Result.</p>
+</details>
+</section>
+<section class="tool" id="jitter_budget" data-k="jitter budget (tj) tj dj rj dual-dirac ber jitter tj ber oif dual-dirac serdes pcie usb ethernet">
+<h3>Jitter Budget (Tj)</h3>
+<p class="sum">Total peak-to-peak jitter at a target BER via the Dual-Dirac model. <a href="manual/signal-integrity.html#jitter-budget-tj">In the manual</a></p>
+<a href="screenshots/jitter_budget.png"><img src="screenshots/jitter_budget.png" width="1000" height="896" alt="Jitter Budget (Tj) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Dual-Dirac jitter budget for a high-speed link.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Deterministic Dj (pp) — peak-to-peak deterministic jitter from clock recovery / ISI sources, in picoseconds.</li>
+<li>Random Rj (rms) — Gaussian jitter standard deviation, in ps.</li>
+<li>Baud rate — line rate.</li>
+<li>Target BER (1e-6 / 1e-9 / 1e-12 / 1e-15) — sets the Q factor: Tj = Dj + 2 &#215; Q &#215; Rj, with Q = 7.03 at 1e-12.</li>
+</ul>
+<p>Outputs: Tj (peak-to-peak) at your target BER, UI (one bit), Tj as % of UI, and the Q factor applied.</p>
+</details>
+</section>
+<section class="tool" id="via_stub_impact" data-k="via stub impact (s21 + eye + budget) via stub stub resonance back-drill stub il quarter-wave stub stub notch via stub back-drill resonance quarter wave insertion loss eye pam4 nrz pcie ddr usb ethernet bogatin">
+<h3>Via Stub Impact (S21 + eye + budget)</h3>
+<p class="sum">Frequency-domain S21, eye closure, and channel-budget consumption from a via stub for any major SerDes protocol — with back-drill recommendation. <a href="manual/signal-integrity.html#via-stub-impact-s21-eye-and-budget">In the manual</a></p>
+<a href="screenshots/via_stub_impact.png"><img src="screenshots/via_stub_impact.png" width="1000" height="1500" alt="Via Stub Impact (S21 + eye + budget) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Quantifies how much of a high-speed channel&#39;s IL budget is consumed by an open via stub.</p>
+<p>Protocol preset — pick PCIe Gen3/4/5/6, USB 2.0 / 3.2 Gen2 / USB4 Gen3 / USB4 v2, 10G/25G-KR, 400GBASE-KR4, OIF CEI-56G / 112G, DisplayPort HBR3 / UHBR20, HDMI FRL, DDR4-3200, DDR5-6400/8400, LPDDR5-6400, SATA III, MIPI D-PHY 3.0, or Custom. Selecting one auto-fills data rate, modulation, rise time, IL budget, and FEC margin from the spec. All fields stay editable afterward.</p>
+<p>Stub geometry: stub length, drill / antipad / pad diameters, plating thickness, used via length, differential via spacing, εr substrate, loss tangent tan δ, and a via-fill picker (Air / Epoxy / Conductive). The diagram on the page labels every dimension.</p>
+<h4>Channel context (auto-filled from preset, always editable)</h4>
+<ul>
+<li>Main trace Z₀ — usually 50 Ω per leg.</li>
+<li>Differential — checkbox for two-via differential analysis.</li>
+<li>Data rate (Gbps), Modulation (NRZ / PAM4 / PAM3), Rise time (ps).</li>
+<li>IL budget @ Nyq, FEC margin (dB).</li>
+</ul>
+<p>Analysis: Method picker chooses between Coaxial open-stub (Pozar &#167;3.5) and Johnson lumped-L + stub (HSSP ch.7, more accurate above 20 GHz).</p>
+<p>Outputs section is led by a live channel S21 plot — amber Δ|S21| curve over log frequency, dashed-blue marker at Nyquist, dotted-red marker at the quarter-wave resonance, and a darker dotted marker where the stub may really resonate from (&#188;λ &#247; 1.75 — the planes a stub passes load it; the quarter wave read 21–47 % high on measured stubs and up to 72 % high on dense GND-only stacks). The numerical readouts cover Z₀ via, Used barrel L, &#188;λ resonance (with the loaded bound under it), Stub Q, Nyquist, IL adder @ Nyq, IL adder @ 2 &#215; Nyq, Notch depth, Budget consumed (raw and after FEC credit), eye closure (horizontal + vertical), PAM4 sub-eye, UI, and a colour-coded Recommendation badge (&quot;OK&quot; / &quot;Watch&quot; / &quot;Back-drill recommended&quot; / &quot;Back-drill required&quot;).</p>
+<p>S-param quality: the swept stub network (the stub at a tee, Z₀ at both ports) is screened for passivity, reciprocity, sampling and causality; a failing check is listed as a message.</p>
+</details>
+</section>
+<h2 id="cat-power-integrity-and-power-electronics">Power Integrity &amp; Power Electronics</h2>
+<section class="tool" id="buck_boost" data-k="buck / boost inductor dc-dc converter step-down step-up switching regulator buck boost dc-dc inductor switching regulator ripple ccm dcm">
+<h3>Buck / Boost Inductor</h3>
+<p class="sum">Inductor + output-cap sizing for buck and boost CCM converters. <a href="manual/power-integrity.html#buck--boost-inductor">In the manual</a></p>
+<a href="screenshots/buck_boost.png"><img src="screenshots/buck_boost.png" width="1000" height="1050" alt="Buck / Boost Inductor in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Buck / boost inductor sizing.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Topology — buck or boost.</li>
+<li>V_in and V_out — converter rail voltages.</li>
+<li>Load current — steady-state output current.</li>
+<li>Switching freq — fs (typ. 500 kHz – 2 MHz for silicon, &gt; 3 MHz for GaN).</li>
+<li>Inductor ripple — fraction of Iout (typ. 25–40 %).</li>
+<li>Target ΔV_ripple — allowed output ripple voltage peak-to-peak.</li>
+</ul>
+<p>Outputs: Duty cycle, Required L (the inductor value to size), Inductor ripple ΔI_L, Peak current and RMS current (used to pick the saturation rating), plus C_out min (output cap) and ESR max for the ripple-voltage budget.</p>
+</details>
+</section>
+<section class="tool" id="decap_bank" data-k="cap bank analyzer (z(f)) decoupling capacitors decap bank pdn z(f) anti-resonance nism pdn decoupling capacitor bank z(f) anti-resonance nism sandler smith bogatin">
+<h3>Cap Bank Analyzer (Z(f))</h3>
+<p class="sum">Plot |Z(f)| for a parallel cap bank; mark anti-resonance peaks; report Sandler NISM flatness. <a href="manual/power-integrity.html#cap-bank-analyzer-zf">In the manual</a></p>
+<a href="screenshots/decap_bank.png"><img src="screenshots/decap_bank.png" width="1000" height="1500" alt="Cap Bank Analyzer (Z(f)) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Cap-bank table at the top (type the parts or start from a preset; a count of 0 turns a row off), followed by the sweep controls.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Each row: C, case size, ESL and ESR per part, count, and its x, y on the plane pair. Tick &#39;m&#39; to take ESL from the model (AVX body ESL by case + the mounting below) and ESR from the typical X5R/X7R law 11 mΩ&#183;(C/1 &#181;F)^−0.36; untick to type the datasheet&#39;s.</li>
+<li>Mounting — via depth to the planes, power-to-GND via spacing, drill, pad trace: AN 958&#39;s via pair plus the traces as microstrips.</li>
+<li>Sweep f_min and f_max — frequency range (typ. 10 kHz to 1 GHz).</li>
+<li>Target Z — the target-impedance line drawn on the plot.</li>
+<li>Regulator (optional) — series R–L at a point (Intel&#39;s example: 1 mΩ, 20 nH per phase).</li>
+<li>Plane pair — none (lumped bank), a power plane over GND, or a power pour over a GND plane (the wizard&#39;s GND-only stackups): size, dielectric height, Dk/Df, the load&#39;s position and via pairs.</li>
+</ul>
+<p>Outputs: a |Z(f)| log-log plot with the target line overlaid (through the plane pair when one is chosen, the lumped bank dashed beside it), plus numerical readouts of the Worst-case |Z|, the NISM flatness Z_max / Z_min ratio, the count and locations of Anti-resonance peaks, and an overall pass/fail Result against the target. With a plane pair: each row&#39;s spreading inductance to the load, the pair&#39;s own capacitance and its bare-cavity resonances.</p>
+<p>A peak over the target but under 1.57&#215; of it is flagged as possibly fine in the time domain (it rings to ≈ 0.64&#183;ΔI&#183;Z_peak — Smith, Sandler &amp; Bogatin 2019); above 1.57&#215; it is a warning.</p>
+</details>
+</section>
+<section class="tool" id="mlcc_dc_bias" data-k="mlcc dc-bias derating dc bias x7r derating x5r derating effective capacitance mlcc ceramic capacitor x7r x5r c0g y5v dc bias derating murata tdk package">
+<h3>MLCC DC-Bias Derating</h3>
+<p class="sum">Effective MLCC capacitance under DC bias and temperature. <a href="manual/power-integrity.html#mlcc-dc-bias-derating">In the manual</a></p>
+<a href="screenshots/mlcc_dc_bias.png"><img src="screenshots/mlcc_dc_bias.png" width="1000" height="952" alt="MLCC DC-Bias Derating in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>MLCC voltage and temperature derating.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Dielectric class (C0G, X7R, X6S, X5R, Y5V) and Package.</li>
+<li>Nominal C — sticker value on the part.</li>
+<li>Rated voltage — the cap&#39;s max-rated voltage (10 V, 16 V, 25 V, etc.).</li>
+<li>Applied voltage — the bias you&#39;ll actually run it at.</li>
+<li>Operating temperature — for the thermal derating curve.</li>
+</ul>
+<p>Outputs: Effective C (what the cap actually delivers under bias), V_applied / V_rated (% of rated voltage used), and a Combined retention percentage broken into voltage and temperature retention factors.</p>
+<p>Insight: a &quot;10 &#181;F 10 V X7R 0603&quot; datasheet&#39;d at 0 V often delivers 4 &#181;F at 5 V bias — 40 % retention. Headroom matters: a 10 V part at 10 % bias keeps ~95 %, while a 6.3 V part at 80 % bias often drops to 20–30 %.</p>
+</details>
+</section>
+<section class="tool" id="mounting_inductance" data-k="mounting inductance (l_mnt) l_mnt loop inductance via inductance mounting inductance l_mnt via loop decap mounting pdn howard johnson">
+<h3>Mounting Inductance (L_mnt)</h3>
+<p class="sum">Pad-via-plane loop inductance for a discrete decoupling cap. <a href="manual/power-integrity.html#mounting-inductance-l_mnt">In the manual</a></p>
+<a href="screenshots/mounting_inductance.png"><img src="screenshots/mounting_inductance.png" width="1000" height="1139" alt="Mounting Inductance (L_mnt) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Via height (to plane) — depth from cap pad down to the reference plane.</li>
+<li>Via diameter — typical 8–12 mil.</li>
+<li>Pad length — capture pad dimension along the trace.</li>
+<li>Pad-to-via separation — surface routing length between pad and via.</li>
+<li>Power-to-GND via spacing — centre to centre, for Intel AN 958&#39;s via-pair loop.</li>
+<li>Capacitor case — for the body ESL (AVX&#39;s measured table; 0201 / 0402 from AVX&#39;s own curve fit, labelled).</li>
+</ul>
+<p>Outputs: Total L_mnt (parasitic loop inductance), broken into L_vias and L_pad/trace contributions, plus the Single-via inductance for reference.</p>
+<p>AN 958 route, beside it: the via pair&#39;s loop 10&#183;h&#183;ln(2s/D) pH (h, s, D in mils — Johnson&#39;s (μ0/π)&#183;H&#183;ln(2S/D)), which counts the two vias&#39; mutual inductance through their spacing; the body ESL by case; and the mounted ESL the plane pair sees, body + via pair + pads — the number the Cap Bank Analyzer&#39;s model ESL uses.</p>
+<p>Insight: above ~100 MHz the mounting inductance dominates the cap&#39;s effective impedance — much more than the cap&#39;s own ESL. A 0.6 nH 0402 mounted with two through-board vias easily picks up 2 nH of mounting L, tripling the high-frequency impedance the rail sees.</p>
+</details>
+</section>
+<section class="tool" id="pdn" data-k="pdn target &amp; plane cap power delivery target impedance decoupling plane pdn power integrity target impedance plane capacitance decoupling ripple">
+<h3>PDN Target &amp; Plane Cap</h3>
+<p class="sum">Target Z (Smith / Bogatin), plane capacitance, Xc gap diagnosis. <a href="manual/power-integrity.html#pdn-target-and-plane-cap">In the manual</a></p>
+<a href="screenshots/pdn.png"><img src="screenshots/pdn.png" width="1000" height="1061" alt="PDN Target &amp; Plane Cap in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Single-page tool combining target-impedance and plane-capacitance calculation.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Rail voltage.</li>
+<li>Ripple — allowed ripple as % of the rail.</li>
+<li>Max current — the rail&#39;s highest current.</li>
+<li>Transient fraction — fraction of max-I that&#39;s the actual transient step.</li>
+<li>Plane area, Plane separation, Dielectric εr, Analysis frequency — for the plane-capacitance computation.</li>
+</ul>
+<p>Outputs: Z_target (from V_ripple / I_transient), Plane capacitance (parallel-plate, plane area / spacing &#215; Dk), Xc at frequency (plane impedance at that point), and the Xc / Z_target ratio — the frequency where the planes alone become insufficient and you need discrete decoupling caps.</p>
+</details>
+</section>
+<h2 id="cat-rf-microwave">RF / Microwave</h2>
+<section class="tool" id="lc_matching_ladder" data-k="lc matching ladder (value-solver) matching ladder lc ladder multi-section match touchstone s-parameters matching ladder lc alternating series shunt s11 vswr touchstone s2p s1p abcd parasitic esl pad q rf complex conjugate reflectionless bode-fano">
+<h3>LC Matching Ladder (value-solver)</h3>
+<p class="sum">Solve component values for a user-specified alternating LC ladder (1–12 legs) matching complex Zs↔Zl; ideal / purchasable / parasitic-aware modes, S11 plot, Touchstone export. <a href="manual/rf-microwave.html#lc-matching-ladder-value-solver">In the manual</a></p>
+<a href="screenshots/lc_matching_ladder.png"><img src="screenshots/lc_matching_ladder.png" width="1000" height="1500" alt="LC Matching Ladder (value-solver) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>A value-solver for a strictly-alternating LC matching ladder. The engine only solves the component values and reports feasibility — it never changes your topology.</p>
+<p>You choose the element scheme — Series-L / Shunt-C (low-pass; series legs are inductors, shunt legs are capacitors) or Series-C / Shunt-L (high-pass) — the source-side first element (series element first or shunt element first), and the number of legs (1–12). The first element sets which end the shunt element sits on, which flips the direction of the impedance transformation: series-first puts the shunt toward the load (for a load above the Z₀/source resistance), shunt-first puts it on the source side (for a load below it). The tool raises an advisory if the chosen orientation is the opposite of what the terminations call for (the shunt belongs across the higher-resistance side).</p>
+<p>Inputs: complex source Zs and load Zl (R + jX), a real Z₀ reference, the target f₀, a sweep band for the plot, the matching objective (reflectionless to Z₀, or conjugate to source), and the pass target |S11|.</p>
+<p>Three calculation modes: (1) Raw ideal exact values; (2) Ideal snapped to the purchasable RF grid; (3) Purchasable values re-solved so the real network — including body ESL, mounting/solder inductance, pad capacitance and ESR — meets the target at f₀.</p>
+<p>Component values are bounded to the typical RF window even for the theoretical answer (Coilcraft 0402DC inductors 0.8–120 nH; Murata GJM1555 C0G caps 1–100 pF — sub-pF/femtofarad caps are excluded). The capacitor and inductor packages are chosen independently (e.g. a 0201 cap with an 0402 inductor), and each type&#39;s bounds and parasitics are tracked separately off its own package. The value-dependent parasitics scale with the chosen value — a larger inductor has higher DCR and a lower SRF — so each design is evaluated with its own SRF / series-loss / Q, in addition to the fixed pad / package / solder parasitics.</p>
+<p>The Component-value spread slider sweeps the family of solutions from the smallest L/C that still matches to the largest. Only positions that actually meet the pass |S11| target in the selected mode are shown — positions that can&#39;t meet it are dropped — so every slider stop is a valid design. A real spread only exists for 3+ legs; a 1–2-element match is determined, so the slider is disabled.</p>
+<p>Outputs: the per-leg component values + node Q + value-dependent SRF/Rs/Q at f₀, |S11|/return loss/VSWR at f₀, network and minimum Q, the numerically-measured matched bandwidth, an S11-vs-frequency plot with the target line, and (for 3+ legs) the smallest→largest component-value family. Export the result as a 2-port Touchstone .s2p (or .s1p), HTML, or TXT.</p>
+<p>S-param quality: the exported .s2p (the network alone, Z₀ at both ports; the .s1p is the input reflection with the load) is screened for passivity (largest singular value of S ≤ 1), reciprocity, sampling and causality. The verdict is shown under Performance, written into every Touchstone file as a comment line, and a failing check is a diagnostic.</p>
+<p>Real-part build (an added path; the three modes are unchanged): starting from the ideal values on screen, With part parasitics (default on) gives each part its package&#39;s parasitics — capacitor ESL falling with value, √f ESR, C0G loss; wirewound RF inductors with DC resistance, k&#183;√f loss and self-capacitance (FishLadder&#39;s generic models, checked against Johanson&#39;s measured parts) — and re-tunes the values with them. The values are then snapped to the chosen IEC 60063 series (Nearest; Chosen = best combination of each leg&#39;s two neighbouring values). An optional shunt ground-via inductance is included. A fixed-seed Monte Carlo (2000 builds, uniform within tolerance; small parts use the &#177;0.1 pF / &#177;0.1 nH bin) gives the yield against the pass target, with the exact worst &#177; corner and the parts to tighten first.</p>
+</details>
+</section>
+<section class="tool" id="pi_pad" data-k="pi-pad attenuator attenuator pi network rf pad attenuator pi pad rf 50 ohm matched">
+<h3>Pi-Pad Attenuator</h3>
+<p class="sum">Symmetric / asymmetric Pi-network resistive attenuator with E24 rounding. <a href="manual/rf-microwave.html#pi-pad-attenuator">In the manual</a></p>
+<a href="screenshots/pi_pad.png"><img src="screenshots/pi_pad.png" width="1000" height="1114" alt="Pi-Pad Attenuator in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Attenuation — in dB (typical 3, 6, 10, 20, 30 dB).</li>
+<li>Zin and Zout — source and load impedances. Equal for symmetric pads, unequal for matching pads.</li>
+</ul>
+<p>Outputs: the three exact resistor values (R series, R shunt input, R shunt output) plus each one snapped to the nearest E24 standard value.</p>
+</details>
+</section>
+<section class="tool" id="planar_inductor" data-k="planar spiral inductor spiral inductor modified wheeler mohan inductor spiral planar rf modified wheeler mohan square hexagonal octagonal circular">
+<h3>Planar Spiral Inductor</h3>
+<p class="sum">Planar spiral inductance via Modified Wheeler (Mohan et al. 1999). <a href="manual/rf-microwave.html#planar-spiral-inductor">In the manual</a></p>
+<a href="screenshots/planar_inductor.png"><img src="screenshots/planar_inductor.png" width="1000" height="935" alt="Planar Spiral Inductor in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Pick the shape (square, hexagonal, octagonal, circular) from the selector at the top of the inputs.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Turns N — total number of turns.</li>
+<li>Conductor W — trace width.</li>
+<li>Spacing S — gap between adjacent turns.</li>
+<li>Outer &#216; dout — outermost coil diameter.</li>
+</ul>
+<p>Outputs: Inductance (via Modified-Wheeler 1999), Inner diameter (back-calculated), Average diameter davg, Fill factor ρ, and the shape constants K₁ and K₂ used in the formula.</p>
+</details>
+</section>
+<section class="tool" id="quarter_wave_match" data-k="quarter-wave match (multi-section) λ/4 transformer quarter-wave transformer multi-section binomial quarter-wave binomial multi-section transformer matching rf vswr bandwidth pozar">
+<h3>Quarter-Wave Match (Multi-section)</h3>
+<p class="sum">Binomial multi-section λ/4 transformer for real-impedance matching with VSWR bandwidth analysis. <a href="manual/rf-microwave.html#quarter-wave-match-multi-section">In the manual</a></p>
+<a href="screenshots/quarter_wave_match.png"><img src="screenshots/quarter_wave_match.png" width="1000" height="1500" alt="Quarter-Wave Match (Multi-section) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Methodology dropdown: Binomial (maximally flat, monotonic VSWR) for clean in-band response, or Chebyshev (equal-ripple, wider bandwidth) for broader frequency coverage at the cost of in-band ripple.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Source Z and Load Z — must both be real.</li>
+<li>Design frequency.</li>
+<li>εr effective — sets the length of each section.</li>
+<li>Solve microstrip widths — with the substrate&#39;s εr and height and the copper thickness, gives each section&#39;s width.</li>
+<li>Sections — number of cascaded λ/4 sections (1–9). More sections = wider bandwidth.</li>
+<li>VSWR target — the worst VSWR you accept; it sets the band edges.</li>
+</ul>
+<p>Outputs: Fractional and absolute bandwidth, the band&#39;s lower and upper edge, the worst VSWR, and a table with each section&#39;s impedance, length and width. Monte Carlo gives the yield with tolerances on the two impedances, the frequency and εr.</p>
+</details>
+</section>
+<section class="tool" id="t_pad" data-k="t-pad attenuator attenuator t network rf pad attenuator t pad rf 50 ohm matched">
+<h3>T-Pad Attenuator</h3>
+<p class="sum">Symmetric / asymmetric T-network resistive attenuator with E24 rounding. <a href="manual/rf-microwave.html#t-pad-attenuator">In the manual</a></p>
+<a href="screenshots/t_pad.png"><img src="screenshots/t_pad.png" width="1000" height="1114" alt="T-Pad Attenuator in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Same Inputs as Pi-Pad — attenuation, Zin, Zout.</p>
+<p>Outputs: R series (input, exact), R series (output, exact), R shunt (exact) plus E24-snapped versions of each.</p>
+<p>T-pads use the dual topology (series → shunt → series) — sometimes a cleaner layout fit than Pi.</p>
+</details>
+</section>
+<h2 id="cat-dfm-thermal-and-emc">DFM, Thermal &amp; EMC</h2>
+<section class="tool" id="paste_aperture" data-k="paste aperture (ipc-7525) solder paste stencil area ratio aspect ratio paste stencil aperture ipc-7525 area ratio aspect ratio bga qfn 0201 01005">
+<h3>Paste Aperture (IPC-7525)</h3>
+<p class="sum">IPC-7525B area-ratio + aspect-ratio paste-release check for stencil aperture design. <a href="manual/dfm-thermal-emc.html#paste-aperture-ipc-7525">In the manual</a></p>
+<a href="screenshots/paste_aperture.png"><img src="screenshots/paste_aperture.png" width="1000" height="900" alt="Paste Aperture (IPC-7525) in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>IPC-7525B paste aperture sizing.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Length and Width — for rectangular apertures.</li>
+<li>Diameter — for circular apertures.</li>
+<li>Stencil thickness — typical 4 mil (0.10 mm) for general work, 3 mil for fine-pitch.</li>
+</ul>
+<p>Outputs: Area ratio, Aspect ratio, Aperture area, and the IPC-7525B result (pass / fail / marginal). Both ratios should be ≥ 0.66 / ≥ 1.5 for clean paste release.</p>
+</details>
+</section>
+<section class="tool" id="emc_loop" data-k="radiated emissions — small loop emi radiated emissions loop antenna fcc cispr emc emi radiated emissions loop fcc part 15 cispr 22 class b class a">
+<h3>Radiated Emissions — Small Loop</h3>
+<p class="sum">Predicted E-field from a small current loop; compare against FCC / CISPR Class A or B limits. <a href="manual/dfm-thermal-emc.html#radiated-emissions--small-loop">In the manual</a></p>
+<a href="screenshots/emc_loop.png"><img src="screenshots/emc_loop.png" width="1000" height="1038" alt="Radiated Emissions — Small Loop in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Radiated emissions from a small current loop.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Emission standard — FCC Part 15 or CISPR 22, Class A or B.</li>
+<li>Frequency — the harmonic of interest (n &#215; switching freq).</li>
+<li>Loop area — in mm&#178;.</li>
+<li>Peak loop current — for that harmonic.</li>
+<li>Reporting distance — 3 m (FCC / CISPR) or 10 m for some standards.</li>
+<li>Scale to — a second distance to give the field at.</li>
+</ul>
+<p>Outputs: Predicted E-field in both &#181;V/m and dB&#181;V/m, the Standard limit and the band it applies to, and the Margin to that limit with a colour-coded pass/fail Result.</p>
+<p>Validation notes, shown as diagnostics: the FCC limits are those of 47 CFR 15.109; versions before 2026-10-20 used a Class A table about 10 dB too high. The field is the loop&#39;s far-field term only — close in (3 m at 30 MHz) the exact field is up to 1.1 dB higher. A test site&#39;s ground reflection can add up to 6 dB more.</p>
+</details>
+</section>
+<section class="tool" id="thermal_management" data-k="thermal management junction temperature theta ja heatsink thermal junction temperature theta ja theta jc heatsink tj ambient">
+<h3>Thermal Management</h3>
+<p class="sum">Junction temperature with / without heatsink, plus margin to Tj_max. <a href="manual/dfm-thermal-emc.html#thermal-management">In the manual</a></p>
+<a href="screenshots/thermal_management.png"><img src="screenshots/thermal_management.png" width="1000" height="912" alt="Thermal Management in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Ambient T_a — air temp around the part.</li>
+<li>Power P — dissipation in watts.</li>
+<li>θJA (&#176;C/W) — junction-to-ambient from the package datasheet.</li>
+<li>θJC (&#176;C/W) — junction-to-case (for heatsinked use).</li>
+<li>θCS (&#176;C/W) — case-to-sink (thermal interface).</li>
+<li>θSA (&#176;C/W) — sink-to-ambient (heatsink datasheet).</li>
+<li>Tj_max — datasheet maximum (typically 105 / 125 / 150 &#176;C).</li>
+</ul>
+<p>Outputs: Tj (no heatsink), Tj (with heatsink), and the Margin to Tj_max in each case.</p>
+</details>
+</section>
+<section class="tool" id="thermal_via_array" data-k="thermal via array thermal vias qfn exposed pad dfn thermal via array thermal via array exposed pad qfn dfn spreading resistance lee solder voiding">
+<h3>Thermal Via Array</h3>
+<p class="sum">Total θ from a SMT exposed pad to plane: parallel-via + Lee spreading resistance + solder-voiding penalty. <a href="manual/dfm-thermal-emc.html#thermal-via-array">In the manual</a></p>
+<a href="screenshots/thermal_via_array.png"><img src="screenshots/thermal_via_array.png" width="1000" height="1094" alt="Thermal Via Array in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Via count — number of vias under the exposed pad.</li>
+<li>Hole diameter and Plating thickness — barrel geometry.</li>
+<li>Board thickness — the height the heat travels through the vias.</li>
+<li>Pad width and Pad length — IC exposed-pad footprint.</li>
+<li>Via-fill k — thermal conductivity of any fill material (0 = air-filled).</li>
+<li>Solder void fraction — typical 5–15 % for well-designed apertures.</li>
+</ul>
+<p>Outputs: θ per via, θ via array (parallel + void), θ spreading, the Void penalty, the share of the total in the array and in the spreading, and θ total. θ total is what your thermal model needs.</p>
+<p>θ spread is Holm&#39;s 1/(4&#183;k&#183;a) for the pad on a half-space of copper — the limit of copper much thicker than the pad. A 1 oz plane spreads far worse (about 27 &#176;C/W from a 2 mm-radius pad to a 20 mm rim, against 0.3 &#176;C/W here), so read it as a lower bound.</p>
+</details>
+</section>
+<h2 id="cat-reference">Reference</h2>
+<section class="tool" id="conversion" data-k="conversion calculator  convert units mil mm inch db dbm polar radian">
+<h3>Conversion Calculator</h3>
+<p class="sum">Distance, temperature, dB/dBm, rect↔polar, deg↔rad conversions. <a href="manual/reference-calculators.html#conversion-calculator">In the manual</a></p>
+<a href="screenshots/conversion.png"><img src="screenshots/conversion.png" width="1000" height="1231" alt="Conversion Calculator in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Six converters on one page: distance, temperature, gain (dB ↔ voltage and power ratio), dBm ↔ power ↔ voltage at a reference impedance you set, rectangular ↔ polar, and degrees ↔ radians. Type into any field and the others in its group update.</p>
+<p>Common conversions: 1 mil = 0.0254 mm, 1 inch = 25.4 mm, 0 dBm = 1 mW = 224 mVrms @ 50 Ω, 10 dB = 10&#215; power = 3.16&#215; voltage.</p>
+</details>
+</section>
+<section class="tool" id="led_resistor" data-k="led series resistor led current limiting resistor led resistor current limiting forward voltage">
+<h3>LED Series Resistor</h3>
+<p class="sum">Current-limiting series resistor for LEDs with E12/E24 rounding. <a href="manual/reference-calculators.html#led-series-resistor">In the manual</a></p>
+<a href="screenshots/led_resistor.png"><img src="screenshots/led_resistor.png" width="1000" height="918" alt="LED Series Resistor in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Supply Vs — the rail you&#39;re driving from (3.3, 5, 12 V).</li>
+<li>LED Vf — from the LED&#39;s datasheet. Typical: 1.8–2.0 V red, 2.8–3.4 V blue / white, 3.0–3.5 V power LEDs.</li>
+<li>Desired If — typical 10–20 mA for indicators, 350 mA for 1 W power LEDs.</li>
+<li>LED count (series) — multiplies Vf for strings.</li>
+</ul>
+<p>Outputs: the required exact R, both the nearest E12 and E24 standard values, the actual If when using the E24 part, the power dissipated in the resistor, a recommended power rating for it, and the headroom (the voltage left across the resistor).</p>
+</details>
+</section>
+<section class="tool" id="mechanical_tables" data-k="mechanical reference drill tap drill screw thread drill tap screw ansi unc">
+<h3>Mechanical Reference</h3>
+<p class="sum">ANSI drill-size and UNC screw-thread reference tables. <a href="manual/reference-calculators.html#mechanical-reference">In the manual</a></p>
+<a href="screenshots/mechanical_tables.png"><img src="screenshots/mechanical_tables.png" width="1000" height="1473" alt="Mechanical Reference in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Two reference tables — no calculations.</p>
+<p>Drill Sizes: every ANSI numbered drill (#80 through #1) and lettered drill (A through Z) with diameter in inch and mm.</p>
+<p>Screw Threads: imperial sizes from #0-80 to 1/2-20, coarse (UNC) and fine (UNF), with major diameter, threads-per-inch, and tap-drill recommendation.</p>
+<p>Each table has a live filter box — type &quot;#30&quot; or &quot;10-32&quot; to narrow the list.</p>
+</details>
+</section>
+<section class="tool" id="ohms_law" data-k="ohm&#39;s law v=ir v/i/r/p voltage current resistance power ohm">
+<h3>Ohm&#39;s Law</h3>
+<p class="sum">Solve V/I/R/P given any two known values. <a href="manual/reference-calculators.html#ohms-law">In the manual</a></p>
+<a href="screenshots/ohms_law.png"><img src="screenshots/ohms_law.png" width="1000" height="793" alt="Ohm&#39;s Law in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Pick the two quantities you know under Solve mode, type them, and the other two compute automatically.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Voltage (V) — the potential across the element. Type your rail voltage here (1.8, 3.3, 5, 12 V, etc.).</li>
+<li>Current (I) — the flow through the element. &#181;A for signals, mA for IO, A for power.</li>
+<li>Resistance (R) — the limit on current for the given voltage.</li>
+<li>Power (P) — the heat dissipated.</li>
+</ul>
+<p>Outputs are all four quantities.</p>
+<p>Insight: if the displayed power exceeds 50 % of a typical 0603 resistor&#39;s 100 mW rating, jump to a 1206 or 2010 package.</p>
+</details>
+</section>
+<section class="tool" id="ppm" data-k="ppm frequency tolerance crystal tolerance frequency deviation ppm crystal tolerance frequency drift">
+<h3>PPM Frequency Tolerance</h3>
+<p class="sum">Bidirectional ppm ↔ frequency deviation for crystals / oscillators. <a href="manual/reference-calculators.html#ppm-frequency-tolerance">In the manual</a></p>
+<a href="screenshots/ppm.png"><img src="screenshots/ppm.png" width="1000" height="793" alt="PPM Frequency Tolerance in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Bidirectional — enter PPM or Δf, get the other.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Nominal frequency — what the crystal is supposed to oscillate at.</li>
+<li>PPM — datasheet tolerance figure.</li>
+<li>Frequency deviation — Δf, the actual Hz spread.</li>
+</ul>
+<p>Outputs: f_min and f_max (worst-case excursions), plus the reciprocal Δf / PPM number — type either side, read the other.</p>
+<p>Insight: USB and CAN allow &#177;500 ppm; Ethernet 1G is &#177;100 ppm; GPS / disciplined OCXO is &#177;0.001 ppm. The datasheet &quot;tolerance&quot; combines initial frequency at 25 &#176;C, temperature stability over operating range, and ageing per year — check the breakdown.</p>
+</details>
+</section>
+<section class="tool" id="reactance" data-k="reactance &amp; lc resonance xc xl resonance q factor reactance capacitor inductor resonance q">
+<h3>Reactance &amp; LC Resonance</h3>
+<p class="sum">Xc, Xl, LC resonant frequency, and Q at a given frequency. <a href="manual/reference-calculators.html#reactance-and-lc-resonance">In the manual</a></p>
+<a href="screenshots/reactance.png"><img src="screenshots/reactance.png" width="1000" height="837" alt="Reactance &amp; LC Resonance in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Frequency — where you want to evaluate the reactance.</li>
+<li>Capacitance and Inductance — fill in either one, both, or neither depending on what you want.</li>
+<li>Series R (for Q) — optional series resistance, used to compute the Q factor of an LC tank.</li>
+</ul>
+<p>Outputs: Xc (capacitive reactance), Xl (inductive reactance), f_resonant (where Xc = Xl), and the Quality factor.</p>
+<p>Insight: a 100 nF cap presents only 16 mΩ at 100 MHz but 160 Ω at 10 kHz — same part, four orders of magnitude difference. Q sets bandwidth: BW ≈ f₀ / Q.</p>
+</details>
+</section>
+<section class="tool" id="si_prefix" data-k="si prefix reference  kilo mega giga milli micro nano pico">
+<h3>SI Prefix Reference</h3>
+<p class="sum">Reference table of SI prefixes and their powers of ten. <a href="manual/reference-calculators.html#si-prefix-reference">In the manual</a></p>
+<a href="screenshots/si_prefix.png"><img src="screenshots/si_prefix.png" width="1000" height="699" alt="SI Prefix Reference in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Static reference table — no inputs. Single table covering every SI prefix from quecto (10⁻&#179;⁰) to quetta (10&#179;⁰): name, symbol, power of ten, and an example. Use it when you can&#39;t remember whether &quot;P&quot; is peta or pico.</p>
+</details>
+</section>
+<section class="tool" id="series_parallel" data-k="series / parallel r-l-c combine network resistors capacitors inductors series parallel resistor capacitor inductor combine">
+<h3>Series / Parallel R-L-C</h3>
+<p class="sum">Combine up to 8 resistors, capacitors, or inductors in series or parallel. <a href="manual/reference-calculators.html#series--parallel-r-l-c">In the manual</a></p>
+<a href="screenshots/series_parallel.png"><img src="screenshots/series_parallel.png" width="1000" height="1115" alt="Series / Parallel R-L-C in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Up to 8 parts of one kind. Pick the component (R, L or C), series or parallel, and the unit, then enter the values. A blank or zero field is skipped.</p>
+<p>Outputs: the combined total and how many parts it used. In series R and L add and C combines by reciprocals; in parallel it is the opposite.</p>
+<p>Useful when you need an odd value (23.7 kΩ from your stock of standard parts) or want to parallel several resistors to spread power dissipation.</p>
+</details>
+</section>
+<section class="tool" id="divider" data-k="voltage divider resistor divider vout voltage divider resistor r1 r2 vout">
+<h3>Voltage Divider</h3>
+<p class="sum">Two-resistor voltage divider with 4 solve modes. <a href="manual/reference-calculators.html#voltage-divider">In the manual</a></p>
+<a href="screenshots/divider.png"><img src="screenshots/divider.png" width="1000" height="918" alt="Voltage Divider in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Mode picks what to solve: Vout, R1, R2, or both resistors from Vin, Vout and a total resistance.</p>
+<h4>Inputs (the mode shows the ones it needs)</h4>
+<ul>
+<li>Vin — source voltage being divided.</li>
+<li>Vout — target midpoint voltage.</li>
+<li>R1 — top resistor (Vin to midpoint).</li>
+<li>R2 — bottom resistor (midpoint to ground).</li>
+<li>R total — R1 + R2, when solving both.</li>
+</ul>
+<p>Outputs: R_total (loading on the source), Current through the divider, and the power dissipated in each resistor. The resistors are exact values — round them to stock ones, then check Vout.</p>
+<p>Insight: for an ADC input, keep R1 ∥ R2 ≤ 10 kΩ so the source impedance doesn&#39;t load the sampling cap.</p>
+</details>
+</section>
+<section class="tool" id="wavelength" data-k="wavelength  wavelength lambda rf frequency period phase">
+<h3>Wavelength</h3>
+<p class="sum">λ = c/(f&#183;√ε_eff) with selectable fractional output. <a href="manual/reference-calculators.html#wavelength">In the manual</a></p>
+<a href="screenshots/wavelength.png"><img src="screenshots/wavelength.png" width="1000" height="766" alt="Wavelength in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>Frequency — what wavelength you want.</li>
+<li>ε_eff — effective dielectric constant. Use 1 for vacuum / air, ≈0.65 &#215; Dk for microstrip, Dk for stripline.</li>
+<li>Fraction — full λ, λ/2, λ/4 (default), λ/8, λ/10, λ/16 or λ/20.</li>
+</ul>
+<p>Outputs: Full λ, the chosen fraction, and the Period. λ/20 is the standard &quot;lumped vs distributed&quot; boundary — anything longer than that on the board needs controlled-impedance treatment.</p>
+</details>
+</section>
+<section class="tool" id="wire_ampacity" data-k="wire ampacity / resistance / thermal awg wire gauge ampacity wire resistance voltage drop fusing current magnet wire wire awg ampacity resistance fuse voltage drop thermal magnet wire insulation">
+<h3>Wire Ampacity / Resistance / Thermal</h3>
+<p class="sum">Wire-gauge / conductor / insulation analyzer: max ampacity, R, V drop, power, wire temperature, fusing current. <a href="manual/reference-calculators.html#wire-ampacity--resistance--thermal">In the manual</a></p>
+<a href="screenshots/wire_ampacity.png"><img src="screenshots/wire_ampacity.png" width="1000" height="1233" alt="Wire Ampacity / Resistance / Thermal in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>The page is organised into three input groups followed by three output groups.</p>
+<h4>Wire specification</h4>
+<ul>
+<li>Gauge — pick from the full AWG dropdown (4/0 down to 40).</li>
+<li>Conductor — solid or stranded copper, aluminum 1350, copper-clad aluminum, nichrome, constantan, manganin, or tinned / silver-plated copper.</li>
+<li>Insulation — 20 classes from PVC 60 &#176;C up to Kapton 260 &#176;C, including the IEC 60317 magnet-wire enamel classes A through R.</li>
+</ul>
+<h4>Operating conditions</h4>
+<ul>
+<li>Ambient temperature — the air around the wire (inside enclosures expect 20–40 &#176;C hotter than the room).</li>
+<li>Wire length — one-way; don&#39;t double for the return.</li>
+<li>Current — set to 0 to just see the max ampacity; enter a real current to also see voltage drop, dissipation, and predicted wire temperature.</li>
+<li>Source voltage — optional; enables voltage-drop-as-percentage output.</li>
+<li>Frequency — optional; enables skin-depth + AC-resistance bump for RF use.</li>
+</ul>
+<p>Outputs include cross-section, diameter, R/m at ambient, total R at operating temp, max continuous ampacity (colour-coded against the insulation rating), Preece fusing current (catastrophic limit), wire temperature at your current, voltage drop with its % of source, power dissipated, skin depth, AC resistance, mass per metre.</p>
+<p>Insight: wire temperature at current is the most important number — if it&#39;s above the insulation&#39;s continuous rating you&#39;ll see an explicit &quot;OVERHEAT&quot; or &quot;THERMAL RUNAWAY&quot; diagnostic.</p>
+</details>
+</section>
+<section class="tool" id="xtal_load" data-k="xtal load capacitor crystal load capacitor c1 c2 crystal oscillator load capacitance c1 c2 stray">
+<h3>XTAL Load Capacitor</h3>
+<p class="sum">Discrete C1/C2 load capacitors for a crystal oscillator network. <a href="manual/reference-calculators.html#xtal-load-capacitor">In the manual</a></p>
+<a href="screenshots/xtal_load.png"><img src="screenshots/xtal_load.png" width="1000" height="766" alt="XTAL Load Capacitor in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<p>Sizes the two load caps for a Pierce oscillator around a parallel-resonant crystal.</p>
+<h4>Inputs</h4>
+<ul>
+<li>Load capacitance CL — from the crystal datasheet (8, 10, 12, 18, 20, 32 pF are typical).</li>
+<li>Stray capacitance — pin + PCB. Typical 8–14 pF total (5–6 pF per oscillator pin &#215; 2 + 1–3 pF PCB).</li>
+<li>C1 — optional, lets you specify C1 asymmetrically.</li>
+</ul>
+<p>Outputs: C1 and C2 (the two load caps, normally equal), plus a third line giving the symmetric &quot;rule of thumb&quot; value for reference.</p>
+<p>Insight: use NP0 / C0G caps for the load caps — X7R drifts several percent over temperature and detunes the crystal.</p>
+</details>
+</section>
+<section class="tool" id="dbm_chart" data-k="dbm reference chart  dbm power vrms 50 ohm rf">
+<h3>dBm Reference Chart</h3>
+<p class="sum">dBm ↔ mW/W ↔ Vrms reference chart with selectable impedance. <a href="manual/reference-calculators.html#dbm-reference-chart">In the manual</a></p>
+<a href="screenshots/dbm_chart.png"><img src="screenshots/dbm_chart.png" width="1000" height="816" alt="dBm Reference Chart in the app" loading="lazy"></a>
+<details><summary>What every input and output means</summary>
+<h4>Inputs</h4>
+<ul>
+<li>System impedance — pick 50 Ω (RF lab default), 75 Ω (video / CATV), 600 Ω (legacy audio), or type a custom value.</li>
+</ul>
+<p>Outputs: a lookup table from −60 dBm to +60 dBm in 1 dBm steps, giving each level in mW, W and Vrms across your chosen impedance.</p>
+</details>
+</section>
+</main>
 </div>
-
-<div class="tool">
-  <h3>Series / Parallel R-L-C</h3>
-  <img class="screenshot" src="screenshots/series_parallel.png" alt="Series / Parallel R-L-C tool screenshot" loading="lazy">
-  <p>The page is a table where each row is one element. Pick R, L, or C, then enter values one per row up to 8 elements. The Outputs are <b>Series total</b> (values add for R/L, reciprocals for C) and <b>Parallel total</b> (the opposite). Useful when you need an odd value (23.7 kΩ from your stock of standard parts) or want to parallel several resistors to spread power dissipation.</p>
-</div>
-
-<div class="tool">
-  <h3>PPM Frequency Tolerance</h3>
-  <img class="screenshot" src="screenshots/ppm.png" alt="PPM Frequency Tolerance tool screenshot" loading="lazy">
-  <p>Bidirectional — enter PPM or Δf, get the other.</p>
-  <ul>
-    <li><b>Nominal frequency</b> — what the crystal is supposed to oscillate at.</li>
-    <li><b>PPM</b> — datasheet tolerance figure.</li>
-    <li><b>Frequency deviation</b> — Δf, the actual Hz spread.</li>
-  </ul>
-  <p>The Outputs include f_min and f_max (worst-case excursions), plus the reciprocal Δf/PPM number — type either side, read the other.</p>
-  <div class="insight">USB and CAN allow ±500 ppm; Ethernet 1G is ±100 ppm; GPS / disciplined OCXO is ±0.001 ppm. The datasheet "tolerance" combines initial frequency at 25 °C, temperature stability over operating range, and ageing per year — check the breakdown.</div>
-</div>
-
-<div class="tool">
-  <h3>XTAL Load Capacitor</h3>
-  <img class="screenshot" src="screenshots/xtal_load.png" alt="XTAL Load Capacitor tool screenshot" loading="lazy">
-  <p>Sizes the two load caps for a Pierce oscillator around a parallel-resonant crystal.</p>
-  <ul>
-    <li><b>Load capacitance CL</b> — from the crystal datasheet (8, 10, 12, 18, 20, 32 pF are typical).</li>
-    <li><b>Stray capacitance</b> — pin + PCB. Typical 8–14 pF total (5–6 pF per oscillator pin × 2 + 1–3 pF PCB).</li>
-    <li><b>C1</b> — optional, lets you specify C1 asymmetrically.</li>
-  </ul>
-  <p>The Outputs are <b>C1</b> and <b>C2</b> (the two load caps, normally equal), plus a third line giving the symmetric "rule of thumb" value for reference.</p>
-  <div class="insight">Use NP0 / C0G caps for the load caps — X7R drifts several percent over temperature and detunes the crystal.</div>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-core">Core PCB <span class="count">(14 tools)</span></h2>
-
-<div class="tool">
-  <h3>Conductor Impedance (analytic)</h3>
-  <img class="screenshot" src="screenshots/impedance.png" alt="Conductor Impedance (analytic) tool screenshot" loading="lazy">
-  <p>At the top of the page is the <b>Methodology</b> dropdown for picking the topology — Standard Microstrip, Embedded Microstrip, Symmetric / Asymmetric / Dual Stripline, Coplanar Waveguide (with and without backside ground). Each option swaps which input fields are visible.</p>
-  <p>Below that is the diagram, which changes based on the topology you've picked so you can confirm the geometry visually.</p>
-  <p>The Inputs section asks for:</p>
-  <ul>
-    <li><b>Substrate εr</b> — dielectric constant from the laminate datasheet.</li>
-    <li><b>Frequency</b> — for the Kirschning-Jansen dispersion correction.</li>
-    <li><b>Width W</b> — trace width.</li>
-    <li><b>Height H</b> — distance from trace to ground reference plane.</li>
-    <li><b>Thickness T</b> — copper thickness (0.5 oz = 0.7 mil, 1 oz = 1.4 mil, 2 oz = 2.8 mil).</li>
-    <li><b>H above / H below / Layer spacing</b> — appear only for stripline / asymmetric stripline.</li>
-    <li><b>Cover thickness / Cover εr</b> — appear for embedded microstrip.</li>
-    <li><b>Gap G</b> — appears for coplanar topologies.</li>
-    <li><b>Target Z₀</b> — optional; entering this gives you a "Match to target" go/no-go and lets you tune W to hit a number.</li>
-  </ul>
-  <p>The Outputs include <b>Z₀</b> (characteristic impedance — the answer), <b>ε_eff</b> (the effective dielectric the line "sees"), <b>Tpd</b> (propagation delay in ps/in and ps/mm), and <b>L</b> and <b>C</b> per inch.</p>
-  <div class="insight">Match-to-target shows green if the line is within ±10 % of your target (the typical fab spec), amber within ±15 %, red beyond. ε_eff is between 1 (all air) and εr (all substrate); microstrip values typically run 60–70 % of εr.</div>
-</div>
-
-<div class="tool">
-  <h3>Trace Impedance (openEMS 3D)</h3>
-  <img class="screenshot" src="screenshots/openems_trace.png" alt="Trace Impedance (openEMS 3D) tool screenshot" loading="lazy">
-  <p>At the top of the page is the <b>Methodology</b> dropdown — currently the only entry is "3D FDTD (openEMS)" — and three large action buttons: <b>Preview 3D Geometry</b>, <b>Analytic Fast Calc</b>, and <b>Run 3D Simulation</b>.</p>
-  <p>The Inputs are similar to the analytic impedance tool — material (pick from the dropdown of bundled laminates), topology, geometry — but four extra sim-quality controls live in their own group: trace length, convergence target, mesh fineness, and worker thread count.</p>
-  <p>The Outputs panel shows the analytic answer side-by-side with the 3D FDTD result so you can see the discrepancy. Below the result panel is a status strip that tells you whether openEMS is installed and where.</p>
-  <div class="insight">Click Analytic Fast Calc first — it's instant and validates your inputs. Only run the full 3D simulation (30 s to several minutes) once you've confirmed the analytic answer is in the right ballpark.</div>
-</div>
-
-<div class="tool">
-  <h3>Differential Pairs</h3>
-  <img class="screenshot" src="screenshots/differential_pair.png" alt="Differential Pairs tool screenshot" loading="lazy">
-  <p>At the top of the page is a <b>topology</b> selector (edge-coupled microstrip / stripline / coplanar, or broadside-coupled stripline). Below is the diagram.</p>
-  <p>The Inputs cover:</p>
-  <ul>
-    <li><b>Substrate εr</b>, <b>Frequency</b>, <b>Width W</b>, <b>Thickness T</b>, <b>Height H</b> — same as the single-ended impedance tool.</li>
-    <li><b>Spacing S</b> — edge-to-edge spacing between the two traces.</li>
-    <li><b>H above / H below / Cover thickness / Cover εr</b> — visible when the topology needs them.</li>
-    <li><b>Target Z_diff</b> and <b>Tolerance</b> — drives the green/amber/red match indicator.</li>
-    <li><b>Signal Vpp</b> / <b>Rise time</b> / <b>Coupled length</b> — used for the near-end crosstalk (NEXT) calculation.</li>
-  </ul>
-  <p>The Outputs are <b>Z_diff</b>, <b>Z_common</b>, <b>Z_odd</b>, <b>Z_even</b>, <b>Coupling Kb</b> (and Coupling in dB), <b>NEXT voltage</b>, the saturation length <b>Lsat</b>, and the <b>W/H</b> / <b>S/H</b> ratios.</p>
-  <div class="insight">USB is 90 Ω, Ethernet / PCIe Gen3+ / HDMI are 100 Ω, CAN-FD is 120 Ω. Coupling above −10 dB means the traces interact strongly — good for EMC, but more sensitive to spacing tolerance.</div>
-</div>
-
-<div class="tool">
-  <h3>Conductor Properties</h3>
-  <img class="screenshot" src="screenshots/conductor_properties.png" alt="Conductor Properties tool screenshot" loading="lazy">
-  <p>At the top of the page is the <b>Methodology</b> dropdown — "IPC-2152 (2009, modern empirical fit)" or "IPC-2221 (1998, legacy K·ΔT^0.44·A^0.725)". IPC-2152 gives ampacities about 2× higher than IPC-2221 for the same temperature rise; modern designs use IPC-2152.</p>
-  <p>Below the dropdown is the diagram and then the Inputs:</p>
-  <ul>
-    <li><b>Width W</b> and <b>Thickness T</b> — trace cross-section.</li>
-    <li><b>Length L</b> — for total resistance / voltage drop.</li>
-    <li><b>Current I</b> — the steady-state current to carry.</li>
-    <li><b>ΔT</b> — temperature rise above ambient you'll tolerate (10 °C is conservative, 30 °C aggressive).</li>
-    <li><b>Ambient T_a</b> — base temperature.</li>
-    <li><b>Frequency</b> — for skin depth.</li>
-    <li><b>Plane distance</b> — distance to the nearest ground plane (IPC-2152 only).</li>
-    <li><b>Parallel count</b> — for paralleled-trace power feeds.</li>
-  </ul>
-  <p>The Outputs show <b>Cross-section</b>, the recommended <b>Width</b> for your current, <b>DC resistance</b>, <b>Voltage drop</b>, <b>Power</b> dissipated (and dBm), <b>Skin depth</b>, the ratio <b>Skin / T</b>, and <b>ΔT virtual</b> (the "virtual" temperature rise the formula was calibrated against).</p>
-</div>
-
-<div class="tool">
-  <h3>Fusing Current (Onderdonk)</h3>
-  <img class="screenshot" src="screenshots/fusing_current.png" alt="Fusing Current (Onderdonk) tool screenshot" loading="lazy">
-  <p>At the top is the <b>Methodology</b> dropdown — "Onderdonk 1928 (adiabatic, conservative)" or "Onderdonk × user multiplier (advisory)" if you want to apply a derating factor.</p>
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Width W</b> and <b>Thickness T</b> — trace cross-section (or use AWG / mil dimensions).</li>
-    <li><b>Duration t</b> — fault duration: 10 ms (fast fuse), 100 ms (slow fuse), 1 s (slow-blow).</li>
-    <li><b>Ambient T_a</b> — board temp before the fault.</li>
-    <li><b>Multiplier</b> — derating factor (only when using the advisory method).</li>
-    <li><b>Steady-state I_∞</b> — optional cross-check against the ampacity tool.</li>
-  </ul>
-  <p>The Outputs are <b>Fusing current</b> at the chosen duration, the raw <b>Onderdonk (raw)</b> number for reference, and the cross-section in both mil² and circular mils.</p>
-  <div class="insight">A trace can survive 5–10× its steady-state ampacity for a few milliseconds. The fusing current is the current at which the trace reaches copper's melting point (1085 °C). Use it to size upstream fuses, or deliberately as a sacrificial fuse trace on cheap consumer boards.</div>
-</div>
-
-<div class="tool">
-  <h3>Minimum Conductor Spacing</h3>
-  <img class="screenshot" src="screenshots/min_spacing.png" alt="Minimum Conductor Spacing tool screenshot" loading="lazy">
-  <p>At the top is the <b>Methodology</b> dropdown — "IPC-2221C Table 6-1 (single 2-D lookup)" for board-level signal work, or "IEC 60664-1 Ed.3 (CTI + pollution + insulation)" for safety / mains compliance.</p>
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Voltage (peak)</b> — DC working voltage or AC peak (230 Vac ≈ 325 V peak).</li>
-    <li>Environment class (IPC) or pollution degree + CTI grade + insulation type (IEC) — additional combos appear depending on the methodology you picked.</li>
-  </ul>
-  <p>The Outputs are <b>Minimum spacing</b> (IPC), or separately <b>Creepage</b> (along the surface) and <b>Clearance</b> (through air) for the IEC method.</p>
-  <div class="insight">Creepage ≥ Clearance always. For mains-touching boards, milling a slot between the high-voltage and low-voltage sections gives effectively infinite creepage.</div>
-</div>
-
-<div class="tool">
-  <h3>Wavelength</h3>
-  <img class="screenshot" src="screenshots/wavelength.png" alt="Wavelength tool screenshot" loading="lazy">
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Frequency</b> — what wavelength you want.</li>
-    <li><b>ε_eff</b> — effective dielectric constant. Use 1 for vacuum / air, ≈0.65×Dk for microstrip, Dk for stripline.</li>
-  </ul>
-  <p>The Outputs are <b>Full λ</b>, a list of <b>Fractional λ</b> (λ/2, λ/4, λ/8, λ/10, λ/20), and the <b>Period</b> in nanoseconds. λ/20 is the standard "lumped vs distributed" boundary — anything longer than that on the board needs controlled-impedance treatment.</p>
-</div>
-
-<div class="tool">
-  <h3>εr Effective</h3>
-  <img class="screenshot" src="screenshots/er_effective.png" alt="εr Effective tool screenshot" loading="lazy">
-  <p>At the top of the page there is no methodology dropdown — only one model (Hammerstad-Jensen static plus Kirschning-Jansen dispersion) is used.</p>
-  <p>Below the diagram, the Inputs are:</p>
-  <ul>
-    <li><b>Width W</b> — how wide the PCB trace is.</li>
-    <li><b>Height H</b> — distance between the ground plane and the trace.</li>
-    <li><b>Substrate εr</b> — the bulk dielectric constant of the laminate as found on its datasheet.</li>
-    <li><b>Frequency</b> — the intended frequency of interest.</li>
-  </ul>
-  <p>The Outputs show <b>ε_eff (DC)</b> (the low-frequency value, no dispersion correction), <b>ε_eff (f)</b> at your chosen frequency, and the <b>W/H</b> ratio.</p>
-  <div class="insight">A low W/H means more field lines are in the air, pulling ε_eff toward 1 (air). A high W/H means more field lines are inside the substrate, pulling ε_eff toward the bulk Dk value.</div>
-</div>
-
-<div class="tool">
-  <h3>Bandwidth / Max Length</h3>
-  <img class="screenshot" src="screenshots/bandwidth.png" alt="Bandwidth / Max Length tool screenshot" loading="lazy">
-  <p>At the top is the <b>Methodology</b> dropdown — "IPC-2251 knee frequency (BW = 0.35 / Tr)", "Howard Johnson (BW = 0.5 / Tr, conservative)", or "Direct frequency entry" if you already know the frequency.</p>
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Rise time Tr</b> — driver rise time (20–80 %).</li>
-    <li><b>Frequency</b> — only used if you picked Direct entry.</li>
-    <li><b>ε_r_eff</b> — for propagation velocity.</li>
-  </ul>
-  <p>The Outputs are the signal's <b>Bandwidth</b> (knee frequency), the <b>Wavelength λ</b> at that frequency, and the <b>Max conductor length</b> before reflections matter (typically λ/6 of the knee).</p>
-</div>
-
-<div class="tool">
-  <h3>Via Properties</h3>
-  <img class="screenshot" src="screenshots/via_properties.png" alt="Via Properties tool screenshot" loading="lazy">
-  <p>The page starts with a <b>Via type</b> dropdown (Two-layer vs Multi-layer). Microvia analysis lives in its own dedicated tool — there's a pointer to it next to the dropdown.</p>
-  <p>The Inputs section asks for:</p>
-  <ul>
-    <li><b>Hole Ø (finished)</b> — plated drill diameter.</li>
-    <li><b>Plating thickness</b> — typical 1 mil (25 µm).</li>
-    <li><b>Pad Ø D1</b> — capture pad outer diameter.</li>
-    <li><b>Antipad Ø D2</b> — clearance hole in surrounding plane layers.</li>
-    <li><b>Board thickness</b> — top-to-bottom dielectric span.</li>
-    <li><b>Substrate εr</b> — for capacitance and barrel Z₀.</li>
-    <li><b>ΔT (current)</b> — allowed temperature rise for the ampacity calc.</li>
-    <li><b>Applied current</b> — actual DC current for voltage-drop output.</li>
-    <li><b>Via count (array)</b> — number of vias in parallel.</li>
-  </ul>
-  <p>The Outputs cover <b>Cross-section</b>, <b>DC resistance</b>, <b>Voltage drop</b>, <b>Inductance</b> (Howard Johnson), <b>Capacitance</b>, <b>Impedance</b> (Z₀ of the barrel), <b>Resonant freq</b>, <b>Step rise time</b>, <b>Aspect ratio</b>, and the <b>θ</b> (thermal resistance) for one via and for the parallel array.</p>
-</div>
-
-<div class="tool">
-  <h3>Microvia Analyzer (HDI)</h3>
-  <img class="screenshot" src="screenshots/microvia_analyzer.png" alt="Microvia Analyzer (HDI) tool screenshot" loading="lazy">
-  <p>Below the diagram (labelled with d / h / t / s and the WMI interface callout), the Inputs are split into three groups.</p>
-  <p>Microvia geometry:</p>
-  <ul>
-    <li><b>Drill Ø (top of pocket)</b> — laser-drilled hole diameter at the top. Typical 75–100 µm.</li>
-    <li><b>Depth</b> — one dielectric layer, typically 50–100 µm.</li>
-    <li><b>Side-wall plating thickness</b> — typical 8–15 µm.</li>
-    <li><b>Bottom-pocket plating</b> — set to 0 for auto (70 % of side-wall, a typical conical-pocket ratio).</li>
-    <li><b>Capture pad Ø</b> and <b>Antipad Ø</b> — same as a through-via.</li>
-    <li><b>Return-via spacing (s)</b> — centre-to-centre to the nearest stitching via. Drives the inductance more than any other input.</li>
-  </ul>
-  <p>Topology:</p>
-  <ul>
-    <li><b>Connection target</b> — Plane (lands on GND/PWR) or Trace (lands on a signal stub — emits an inductance-uncertainty warning).</li>
-    <li><b>Stack height</b> — 1, 2, or higher.</li>
-    <li><b>Stack topology</b> — Single, Staggered (preferred above 2), or Stacked (risky above 2).</li>
-  </ul>
-  <p>Operating conditions: substrate εr, ambient, applied current, ΔT for ampacity, frequency (for skin effect), signal rise time (for the lumped-vs-distributed regime check).</p>
-  <p>The Outputs are split into Electrical, Regime, and Thermal/Ampacity groups, with the inductance using the return-path-aware Howard Johnson form and capacitance via the Gunston elliptic-coaxial formula. Reliability advisories (AR limit, WMI / first-reflow warning) appear in the diagnostics strip at the bottom.</p>
-</div>
-
-<div class="tool">
-  <h3>Differential Via Stub</h3>
-  <img class="screenshot" src="screenshots/differential_via.png" alt="Differential Via Stub tool screenshot" loading="lazy">
-  <p>A simple back-of-envelope tool for the max acceptable stub length on a high-speed differential through-via. The Inputs are:</p>
-  <ul>
-    <li><b>Baud rate (Gbps)</b> — protocol data rate (or symbol rate for PAM4).</li>
-    <li><b>ε_r_eff</b> — effective dielectric the via traverses.</li>
-    <li><b>Anisotropy factor</b> — for substrates where z-axis Dk differs from x/y.</li>
-  </ul>
-  <p>The Outputs are the <b>Nyquist freq</b> (baud / 2 for NRZ) and the <b>Max stub length</b> before the quarter-wave resonance lands inside the Nyquist band.</p>
-  <p class="layout-cue">For a more detailed analysis with S21, eye-closure and budget consumption, use Via Stub Impact in the Signal Integrity category instead.</p>
-</div>
-
-<div class="tool">
-  <h3>Planar Spiral Inductor</h3>
-  <img class="screenshot" src="screenshots/planar_inductor.png" alt="Planar Spiral Inductor tool screenshot" loading="lazy">
-  <p>The page picks the shape (square, hexagonal, octagonal, circular) from a selector at the top of the inputs.</p>
-  <ul>
-    <li><b>Turns N</b> — total number of turns.</li>
-    <li><b>Conductor W</b> — trace width.</li>
-    <li><b>Spacing S</b> — gap between adjacent turns.</li>
-    <li><b>Outer Ø dout</b> — outermost coil diameter.</li>
-  </ul>
-  <p>The Outputs are <b>Inductance</b> (via Modified-Wheeler 1999), the <b>Inner diameter</b> (back-calculated), the <b>Average diameter davg</b>, the <b>Fill factor ρ</b>, and the shape constants <b>K₁, K₂</b> used in the formula.</p>
-</div>
-
-<div class="tool">
-  <h3>Embedded Resistor</h3>
-  <img class="screenshot" src="screenshots/embedded_resistor.png" alt="Embedded Resistor tool screenshot" loading="lazy">
-  <p>Single-screen tool with three inputs:</p>
-  <ul>
-    <li><b>Sheet R (Ω/□)</b> — from the embedded-resistor foil vendor (typ. 25, 50, 100, 250, 1000 Ω/sq).</li>
-    <li><b>Length L</b> and <b>Width W</b> — the rectangle you're patterning.</li>
-  </ul>
-  <p>The Outputs are <b># of squares (L/W)</b> and <b>Total R</b>. A 2:1 rectangle on a 50 Ω/sq foil makes a 100 Ω resistor; a 0.5:1 rectangle makes 25 Ω.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-si">Signal Integrity <span class="count">(5 tools)</span></h2>
-
-<div class="tool">
-  <h3>Via Stub Impact (S21, eye, budget)</h3>
-  <img class="screenshot" src="screenshots/via_stub_impact.png" alt="Via Stub Impact (S21, eye, budget) tool screenshot" loading="lazy">
-  <p>At the top is a <b>Protocol</b> dropdown — pick PCIe Gen3/4/5/6, USB SuperSpeed, 25/50/100 GbE NRZ or PAM4, 112G PAM4, HBM, DDR5, MIPI C-PHY, CXL — and the data rate / modulation / rise time / IL-budget fields auto-populate from the spec.</p>
-  <p>Below the protocol picker is a <b>Modulation</b> dropdown (NRZ / PAM4 / PAM3) and a <b>Differential</b> checkbox.</p>
-  <p>The Channel inputs (auto-filled from preset but always editable):</p>
-  <ul>
-    <li><b>Data rate</b> — bits per second (NRZ) or symbol rate × 2 (PAM4).</li>
-    <li><b>Channel Z (per-leg)</b> — usually 50 Ω.</li>
-    <li><b>IL budget @ Nyq</b> — total channel budget per the protocol spec.</li>
-    <li><b>Rise time</b> — 20–80 % edge rate from the driver datasheet.</li>
-    <li><b>FEC margin</b> — protocol-specific forward-error-correction credit.</li>
-  </ul>
-  <p>The Via geometry inputs are stub length, used via length, drill / pad / antipad diameters, plating, and (for differential) the via spacing. A <b>Substrate</b> dropdown picks Dk and tan δ from the bundled materials library.</p>
-  <p>The Outputs include a colour-coded <b>Recommendation</b> ("OK" / "Watch" / "Back-drill recommended" / "Back-drill required"), the <b>Stub resonance</b> frequency, <b>Stub Q factor</b>, <b>Via barrel Z₀</b>, <b>Used via inductance</b>, <b>IL adder @ Nyquist</b> and <b>@ 2× Nyquist</b>, <b>Notch depth</b>, <b>Budget consumed</b> (raw and after FEC), and a plotted <b>|S21|</b> curve.</p>
-</div>
-
-<div class="tool">
-  <h3>Dielectric Dk/Df vs Frequency</h3>
-  <img class="screenshot" src="screenshots/dielectric.png" alt="Dielectric Dk/Df vs Frequency tool screenshot" loading="lazy">
-  <p>At the top of the page is a <b>Material</b> dropdown — pick Megtron 6/7/8, Rogers RO4350B / RO4003C / RT-duroid, Isola family, AGC family, ITEQ, FR-4 generic, etc. — or "Custom" to enter your own datasheet point. There's also an <b>Open Datasheet</b> button.</p>
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Datasheet Dk</b> — auto-filled by the dropdown.</li>
-    <li><b>Datasheet Df</b> — auto-filled.</li>
-    <li><b>Datasheet frequency</b> — usually 10 GHz; ITEQ IT-988GSE is at 28 GHz.</li>
-    <li><b>Target frequency</b> — where you want to know Dk and Df.</li>
-  </ul>
-  <p>The Outputs are <b>Dk at target frequency</b>, <b>Df at target frequency</b>, <b>ΔDk vs datasheet</b>, plus the fitted <b>ε_∞</b> and <b>Δε</b> Djordjevic-Sarkar parameters that drive the wideband model.</p>
-</div>
-
-<div class="tool">
-  <h3>Conductor Loss &amp; Surface Roughness</h3>
-  <img class="screenshot" src="screenshots/conductor_loss.png" alt="Conductor Loss &amp; Surface Roughness tool screenshot" loading="lazy">
-  <p>At the top is the <b>Methodology</b> dropdown for the roughness model — Hammerstad-Jensen / Hemispherical / Cannonball-Huray (default).</p>
-  <p>The Inputs are:</p>
-  <ul>
-    <li><b>Frequency</b> — where you want the multiplier evaluated.</li>
-    <li><b>RMS roughness Δ</b> — for Hammerstad and Hemispherical models.</li>
-    <li><b>Datasheet Rz</b> — for Cannonball-Huray. Typical: STD 5.7 µm, RTF 4.4 µm, VLP 3.5 µm, HVLP 2.0 µm.</li>
-  </ul>
-  <p>The Outputs are <b>Loss multiplier K</b> (vs smooth copper), <b>Δ vs smooth</b> in dB, and the <b>Skin depth δ</b>.</p>
-</div>
-
-<div class="tool">
-  <h3>Channel Insertion Loss Budget</h3>
-  <img class="screenshot" src="screenshots/insertion_loss.png" alt="Channel Insertion Loss Budget tool screenshot" loading="lazy">
-  <p>Single-page tool that tallies up dielectric, conductor, stub, and connector loss into one channel IL number.</p>
-  <ul>
-    <li><b>Frequency</b> — Nyquist of the link.</li>
-    <li><b>Trace length</b>, <b>width W</b>, <b>thickness T</b>, <b>Z₀</b>, <b>ε_eff</b>, <b>tan δ</b> — trace parameters.</li>
-    <li><b>Copper Rz</b> — foil roughness.</li>
-    <li><b>Via stub length</b> — from the via-stub tool.</li>
-    <li><b>Connector loss</b> — per-pair connector contribution in dB.</li>
-  </ul>
-  <p>The Outputs include the <b>Total IL</b> and a per-component breakdown: <b>Dielectric</b>, <b>Conductor</b>, <b>Via stub</b>, <b>Connector</b>. It also reports <b>α_d</b> and <b>α_c</b> in dB/inch and the <b>Roughness K</b> multiplier.</p>
-</div>
-
-<div class="tool">
-  <h3>Jitter Budget (Dual-Dirac)</h3>
-  <img class="screenshot" src="screenshots/jitter_budget.png" alt="Jitter Budget (Dual-Dirac) tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Deterministic Dj (pp)</b> — peak-to-peak deterministic jitter from clock recovery / ISI sources, in picoseconds.</li>
-    <li><b>Random Rj (rms)</b> — Gaussian jitter standard deviation, also in ps.</li>
-    <li><b>Baud rate</b> — line rate.</li>
-  </ul>
-  <p>Also picks a target BER (1e-9, 1e-12, 1e-15) which sets the Q factor used in the dual-Dirac math.</p>
-  <p>The Outputs are <b>Tj (peak-to-peak)</b> — the total jitter at your target BER, <b>UI (one bit)</b>, <b>Tj as % of UI</b>, and the <b>Q factor</b> applied.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-pi">Power Integrity <span class="count">(4 tools)</span></h2>
-
-<div class="tool">
-  <h3>PDN Target &amp; Plane Cap</h3>
-  <img class="screenshot" src="screenshots/pdn.png" alt="PDN Target &amp; Plane Cap tool screenshot" loading="lazy">
-  <p>Single-page tool combining target-impedance and plane-capacitance calculation.</p>
-  <ul>
-    <li><b>Voltage rail</b> — 0.85 V, 1.0 V (CPU core), 1.8 V, 3.3 V, 5 V, etc.</li>
-    <li><b>Ripple</b> — allowed ripple as % of rail or as mV.</li>
-    <li><b>Max current</b> — peak transient current.</li>
-    <li><b>Transient fraction</b> — fraction of max-I that's the actual transient step.</li>
-    <li><b>Plane width</b>, <b>Plane length</b>, <b>Plane separation</b>, <b>Dielectric εr</b>, <b>Frequency</b> — for the plane-capacitance computation.</li>
-  </ul>
-  <p>The Outputs are <b>Z_target</b> (from V_ripple / I_transient), <b>Plane capacitance</b> (parallel-plate, plane area / spacing × Dk), <b>Xc at frequency</b> (plane impedance at that point), and the <b>Xc / Z_target</b> ratio — the frequency where the planes alone become insufficient and you need discrete decoupling caps.</p>
-</div>
-
-<div class="tool">
-  <h3>MLCC DC-Bias Derating</h3>
-  <img class="screenshot" src="screenshots/mlcc_dc_bias.png" alt="MLCC DC-Bias Derating tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Nominal C</b> — sticker value on the part.</li>
-    <li><b>Rated voltage</b> — the cap's max-rated voltage (10 V, 16 V, 25 V, etc.).</li>
-    <li><b>Applied voltage</b> — the bias you'll actually run it at.</li>
-    <li><b>Operating temperature</b> — for the thermal derating curve.</li>
-  </ul>
-  <p>The Outputs are <b>Effective C</b> (what the cap actually delivers under bias), <b>V_applied / V_rated</b> (the % of rated voltage being used), and a <b>Combined retention</b> percentage broken into voltage and temperature retention factors.</p>
-  <div class="insight">A "10 µF 10 V X7R 0603" datasheet'd at 0 V often delivers 4 µF at 5 V bias — 40 % retention. The headroom matters: a 10 V part at 10 % bias keeps ~95 % of its capacitance, while a 6.3 V part at 80 % bias often drops to 20–30 %.</div>
-</div>
-
-<div class="tool">
-  <h3>Mounting Inductance (L_mnt)</h3>
-  <img class="screenshot" src="screenshots/mounting_inductance.png" alt="Mounting Inductance (L_mnt) tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Via height (to plane)</b> — depth from cap pad down to the reference plane.</li>
-    <li><b>Via diameter</b> — typical 8–12 mil.</li>
-    <li><b>Pad length</b> — capture pad dimension along the trace.</li>
-    <li><b>Pad-to-via separation</b> — surface routing length between pad and via.</li>
-  </ul>
-  <p>The Outputs include <b>Total L_mnt</b> (the parasitic loop inductance), broken into <b>L_vias</b> and <b>L_pad/trace</b> contributions, plus the <b>Single-via inductance</b> for reference.</p>
-  <div class="insight">Above ~100 MHz the mounting inductance dominates the cap's effective impedance — much more than the cap's own ESL. A 0.6 nH 0402 mounted with two through-board vias easily picks up 2 nH of mounting L, tripling the high-frequency impedance the rail sees.</div>
-</div>
-
-<div class="tool">
-  <h3>PDN Cap Bank Analyzer (Z(f))</h3>
-  <img class="screenshot" src="screenshots/decap_bank.png" alt="PDN Cap Bank Analyzer (Z(f)) tool screenshot" loading="lazy">
-  <p>The page has a cap-bank table at the top — add caps from the MLCC library or by hand — followed by the sweep controls.</p>
-  <ul>
-    <li><b>Sweep f_min</b> and <b>Sweep f_max</b> — frequency range (typ. 10 kHz to 1 GHz).</li>
-    <li><b>Target Z</b> — the target-impedance line drawn on the plot.</li>
-  </ul>
-  <p>The Outputs are a |Z(f)| log-log plot with the target line overlaid, plus numerical readouts of the <b>Worst-case |Z|</b>, the <b>NISM flatness Z_max / Z_min</b> ratio, the count and locations of <b>Anti-resonance peaks</b>, and an overall pass/fail <b>Result</b> against the target.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-rf">RF / Microwave <span class="count">(5 tools)</span></h2>
-
-<div class="tool">
-  <h3>Pi-Pad Attenuator</h3>
-  <img class="screenshot" src="screenshots/pi_pad.png" alt="Pi-Pad Attenuator tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Attenuation</b> — in dB (typical 3, 6, 10, 20, 30 dB).</li>
-    <li><b>Zin</b> and <b>Zout</b> — source and load impedances. Equal for symmetric, unequal for matching pads.</li>
-  </ul>
-  <p>The Outputs are the three exact resistor values (<b>R series</b>, <b>R shunt (input)</b>, <b>R shunt (output)</b>) plus each one snapped to the nearest <b>E24 standard value</b>.</p>
-</div>
-
-<div class="tool">
-  <h3>T-Pad Attenuator</h3>
-  <img class="screenshot" src="screenshots/t_pad.png" alt="T-Pad Attenuator tool screenshot" loading="lazy">
-  <p>Same Inputs as Pi-Pad — attenuation, Zin, Zout. The Outputs are <b>R series (input, exact)</b>, <b>R series (output, exact)</b>, <b>R shunt (exact)</b> plus E24-snapped versions of each. T-pads use the dual topology (series → shunt → series) — sometimes a cleaner layout fit than Pi.</p>
-</div>
-
-<div class="tool">
-  <h3>L-Match (Impedance Matching)</h3>
-  <img class="screenshot" src="screenshots/l_match.png" alt="L-Match (Impedance Matching) tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Frequency</b> — the design frequency.</li>
-    <li><b>Load R</b> — real part of the load impedance.</li>
-    <li><b>Load X (j)</b> — imaginary part (positive = inductive, negative = capacitive).</li>
-    <li><b>Source Z₀</b> — usually 50 Ω.</li>
-  </ul>
-  <p>The Outputs are the <b>Topology</b> (which of the four valid L arrangements solves your match), the specific L and C values, the <b>Loaded Q</b>, and the <b>Bandwidth (3 dB)</b>.</p>
-</div>
-
-<div class="tool">
-  <h3>Quarter-Wave (λ/4) Impedance Match</h3>
-  <img class="screenshot" src="screenshots/quarter_wave_match.png" alt="Quarter-Wave (λ/4) Impedance Match tool screenshot" loading="lazy">
-  <p>At the top of the page is the <b>Methodology</b> dropdown — "Binomial (maximally flat, monotonic VSWR)" for clean in-band response, or "Chebyshev (equal-ripple, wider bandwidth)" for broader frequency coverage at the cost of in-band ripple.</p>
-  <ul>
-    <li><b>Source Z</b> and <b>Load Z</b> — must both be real.</li>
-    <li><b>Design frequency</b>.</li>
-    <li><b>Substrate h</b> and <b>Copper t</b> — for the microstrip width solver.</li>
-    <li><b>Sections</b> spinner — number of cascaded λ/4 sections (1–9). More sections = wider bandwidth.</li>
-    <li><b>VSWR criterion</b> — picks the bandwidth target (1.5:1, 2:1, 3:1).</li>
-  </ul>
-  <p>The Outputs are <b>Fractional bandwidth</b>, the <b>BW frequency range</b>, the <b>Total transformer length</b>, plus a per-section table showing impedance / width / length for every section, and a plot of VSWR vs frequency.</p>
-</div>
-
-<div class="tool">
-  <h3>Lumped LC Match (L / Pi / T)</h3>
-  <img class="screenshot" src="screenshots/lumped_match.png" alt="Lumped LC Match (L / Pi / T) tool screenshot" loading="lazy">
-  <p>At the top is the <b>Methodology</b> dropdown — "Lowpass (series L · shunt C)" or "Highpass (series C · shunt L)".</p>
-  <ul>
-    <li><b>Source Z</b> and <b>Load Z</b>.</li>
-    <li><b>Frequency</b> — centre frequency.</li>
-    <li>Network topology (L / Pi / T) and target Q.</li>
-  </ul>
-  <p>The Outputs are the component values, <b>Loaded Q</b>, <b>3 dB bandwidth</b>, <b>S11 @ f₀ (ideal)</b>, and <b>S11 @ f₀ (snapped + parasitic)</b> showing what the real implementation hits after E-series rounding and package parasitics.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-mech">Mechanical &amp; DFM <span class="count">(4 tools)</span></h2>
-
-<div class="tool">
-  <h3>Padstack</h3>
-  <img class="screenshot" src="screenshots/padstack.png" alt="Padstack tool screenshot" loading="lazy">
-  <p>Tabbed page with four sub-tools: thru-hole pad, BGA land, pad clearance, and corner-to-corner pitch. Each tab has its own input set:</p>
-  <ul>
-    <li>Thru-hole pad: <b>Hole diameter</b>, <b>Min annular (ext)</b>, <b>Min annular (int)</b>, <b>Thermal isolation</b> — gives the external/internal pad diameters and the thermal-relief geometry.</li>
-    <li>BGA land: <b>Ball diameter</b>, <b>Pad pitch (c-c)</b>, <b>Conductor width</b>, <b>Conductor spacing</b> — gives the nominal land Ø with min/max tolerances.</li>
-    <li>Pad clearance: <b>Hole diameter</b>, <b>Min annular ring</b> — gives the max pad Ø and the achieved annular ring.</li>
-    <li>Corner-to-corner: <b>Side a</b>, <b>Side b</b> — diagonal pitch lookup.</li>
-  </ul>
-</div>
-
-<div class="tool">
-  <h3>Solder Paste Aperture (IPC-7525B)</h3>
-  <img class="screenshot" src="screenshots/paste_aperture.png" alt="Solder Paste Aperture (IPC-7525B) tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Length</b> and <b>Width</b> — for rectangular apertures.</li>
-    <li><b>Diameter</b> — for circular apertures.</li>
-    <li><b>Stencil thickness</b> — typical 4 mil (0.10 mm) for general work, 3 mil for fine-pitch.</li>
-  </ul>
-  <p>The Outputs are <b>Area ratio</b>, <b>Aspect ratio</b>, <b>Aperture area</b>, and the <b>IPC-7525B result</b> (pass/fail/marginal). Both ratios should be ≥ 0.66 / ≥ 1.5 for clean paste release.</p>
-</div>
-
-<div class="tool">
-  <h3>BGA Escape Routing</h3>
-  <img class="screenshot" src="screenshots/bga_escape.png" alt="BGA Escape Routing tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Ball pitch</b> — typical 1.27 / 1.0 / 0.8 / 0.5 / 0.4 mm.</li>
-    <li><b>Pad diameter</b> — BGA land size.</li>
-    <li><b>Clearance (pad → trace)</b> — fab DRC minimum.</li>
-    <li><b>Trace width</b> and <b>Trace spacing</b> — your design rules.</li>
-  </ul>
-  <p>The Outputs are <b>Channels per row</b> (how many traces fit between adjacent balls), <b>Free space between pads</b>, <b>Trace+space pitch</b>, and <b>Layers needed</b> (how many signal layers it takes to fully break out the BGA).</p>
-</div>
-
-<div class="tool">
-  <h3>Stackup Symmetry &amp; Bow/Twist</h3>
-  <img class="screenshot" src="screenshots/stackup.png" alt="Stackup Symmetry &amp; Bow/Twist tool screenshot" loading="lazy">
-  <p>The page is a stackup-editor table where each row is one layer with a copper-coverage percentage. The single non-table Input is:</p>
-  <ul>
-    <li><b>Board length</b> — for the IPC-6012E bow limit calculation.</li>
-  </ul>
-  <p>The Outputs are <b>Layer count</b>, <b>Symmetry score</b>, <b>Warp risk</b> (low/medium/high colour-coded), and the <b>IPC-6012E bow limit</b> for your board size.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-thermal">Thermal <span class="count">(2 tools)</span></h2>
-
-<div class="tool">
-  <h3>Thermal Management</h3>
-  <img class="screenshot" src="screenshots/thermal_management.png" alt="Thermal Management tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Ambient T_a</b> — air temp around the part.</li>
-    <li><b>Power P</b> — dissipation in watts.</li>
-    <li><b>θJA (°C/W)</b> — junction-to-ambient from the package datasheet.</li>
-    <li><b>θJC (°C/W)</b> — junction-to-case (for heatsinked use).</li>
-    <li><b>θCS (°C/W)</b> — case-to-sink (thermal interface).</li>
-    <li><b>θSA (°C/W)</b> — sink-to-ambient (heatsink datasheet).</li>
-    <li><b>Tj_max</b> — datasheet maximum (typically 105 / 125 / 150 °C).</li>
-  </ul>
-  <p>The Outputs are <b>Tj (no heatsink)</b>, <b>Tj (with heatsink)</b>, and the <b>Margin</b> to Tj_max in each case.</p>
-</div>
-
-<div class="tool">
-  <h3>Thermal Via Array</h3>
-  <img class="screenshot" src="screenshots/thermal_via_array.png" alt="Thermal Via Array tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Via count</b> — number of vias under the exposed pad.</li>
-    <li><b>Hole diameter</b> and <b>Plating thickness</b> — barrel geometry.</li>
-    <li><b>Via height (to plane)</b> — depth from exposed pad to the conducting plane below.</li>
-    <li><b>Pad width</b> and <b>Pad length</b> — IC exposed-pad footprint.</li>
-    <li><b>Via-fill k</b> — thermal conductivity of any fill material (0 = air-filled).</li>
-    <li><b>Solder void fraction</b> — typical 5–15 % for well-designed apertures.</li>
-  </ul>
-  <p>The Outputs include the <b>Single-via θ</b>, the <b>θ array (parallel + void)</b>, the <b>θ spread (Lee plane)</b>, the <b>Spreading fraction</b>, and the <b>Total θ</b>. Total θ is what your thermal model needs.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-power">Power Electronics <span class="count">(1 tool)</span></h2>
-
-<div class="tool">
-  <h3>Buck / Boost Inductor Sizing</h3>
-  <img class="screenshot" src="screenshots/buck_boost.png" alt="Buck / Boost Inductor Sizing tool screenshot" loading="lazy">
-  <ul>
-    <li><b>V_in</b> and <b>V_out</b> — converter rail voltages.</li>
-    <li><b>Load current</b> — steady-state output current.</li>
-    <li><b>Switching freq</b> — fs (typ. 500 kHz – 2 MHz for silicon, &gt; 3 MHz for GaN).</li>
-    <li><b>Inductor ripple</b> — fraction of Iout (typ. 25–40 %).</li>
-    <li><b>Target ΔV_ripple</b> — allowed output ripple voltage peak-to-peak.</li>
-  </ul>
-  <p>The Outputs include <b>Duty cycle</b>, <b>Required L</b> (the inductor value to size), <b>Inductor ripple ΔI_L</b>, <b>Peak current</b> and <b>RMS current</b> (used to pick the saturation rating), <b>Avg input current</b>, plus the <b>C_out min</b> (output cap) and <b>ESR max</b> for the ripple-voltage budget.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-emc">EMC / EMI <span class="count">(1 tool)</span></h2>
-
-<div class="tool">
-  <h3>Radiated Emissions — Small Loop</h3>
-  <img class="screenshot" src="screenshots/emc_loop.png" alt="Radiated Emissions — Small Loop tool screenshot" loading="lazy">
-  <ul>
-    <li><b>Frequency</b> — the harmonic of interest (n × switching freq).</li>
-    <li><b>Loop length</b> and <b>Loop width</b> — defines the loop area.</li>
-    <li><b>Peak loop current</b> — for that harmonic.</li>
-    <li><b>Reporting distance</b> — 3 m (FCC / CISPR) or 10 m for some standards.</li>
-  </ul>
-  <p>The Outputs are the computed <b>Loop area</b>, the <b>Predicted E-field</b> in both µV/m and dBµV/m, the relevant <b>Standard limit</b> (FCC Class A / B, CISPR Class A / B), and the <b>Margin</b> to that limit with a colour-coded pass/fail <b>Result</b>.</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-hsd">High-Speed Digital <span class="count">(1 tool)</span></h2>
-
-<div class="tool">
-  <h3>DDR Length Matching</h3>
-  <img class="screenshot" src="screenshots/ddr_length_match.png" alt="DDR Length Matching tool screenshot" loading="lazy">
-  <p>The page has a stackup / standard picker at the top (DDR3 / DDR4 / DDR5 / LPDDR4 / LPDDR5) which auto-loads the JEDEC per-byte-lane tolerance.</p>
-  <p>The main Input is a per-signal length table — paste in or type the as-routed length of every DQ, DM, DQS, ADDR, CMD, and CK signal. The only standalone input is:</p>
-  <ul>
-    <li><b>ε_eff (substrate)</b> — for the propagation-velocity calculation.</li>
-  </ul>
-  <p>The Outputs are the <b>JEDEC tolerance</b> for the chosen standard, the per-signal deviation from each byte's reference (DQS for DQ, CK for ADDR / CMD), the <b>Worst-case skew</b>, the <b>Shortest</b> and <b>Longest signal</b>, and the colour-coded <b>Result</b> (within / out of spec).</p>
-</div>
-
-
-<!-- ============================================================ -->
-<h2 id="cat-wizard">Wizard <span class="count">(1 tool)</span></h2>
-
-<div class="tool">
-  <h3>PCB Design Wizard</h3>
-  <img class="screenshot" src="screenshots/design_wizard.png" alt="PCB Design Wizard tool screenshot" loading="lazy">
-  <p>Multi-step questionnaire — there's no single input page. Step 1 picks a preset (e.g. "USB-C charger", "RF prototype", "DDR4 motherboard") or "Custom". Step 2 asks targeted questions about your design (board class, target speeds, manufacturer, layer-count budget, mechanical constraints, RF or pure digital, target volume, BoM-cost sensitivity).</p>
-  <p>The final step is a Report page summarising the top-3 recommended stackups with rationale, recommended trace / space rules, suggested via schedule, and an export-to-HTML / Markdown button so you can save the report with the project.</p>
-</div>
-
-
-<div class="footer">
-  <p>This walkthrough complements the <a href="user_manual.html">User Manual</a> (reference-style)
-  and the <a href="verification_guide.html">Verification Guide</a> (math-validation methodology).
-  Source: <a href="https://github.com/otac0011/CastGuidance_PCB_Toolkit">github.com/otac0011/CastGuidance_PCB_Toolkit</a>.</p>
-</div>
-
-</div><!-- /container -->
+<footer><a href="index.html">CastGuidance PCB Toolkit</a> · <a href="manual/index.html">Manual</a> · <a href="validation.html">Validation scoreboard</a></footer>
+<script>
+(function () {
+  const input = document.getElementById('filter'), none = document.getElementById('none');
+  const tools = [...document.querySelectorAll('.tool')];
+  input.addEventListener('input', function () {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const t of tools) {
+      const hit = words.every(w => t.dataset.k.includes(w));
+      t.hidden = !hit;
+      document.querySelector('nav a[href="#' + t.id + '"]').hidden = !hit;
+      if (hit) shown++;
+    }
+    for (const g of document.querySelectorAll('nav .group')) {
+      const any = [...g.querySelectorAll('a:not(.cat)')].some(a => !a.hidden);
+      g.hidden = !any;
+      document.getElementById(g.querySelector('.cat').getAttribute('href').slice(1)).hidden = !any;
+    }
+    none.style.display = shown ? 'none' : 'block';
+  });
+})();
+</script>
 </body>
 </html>

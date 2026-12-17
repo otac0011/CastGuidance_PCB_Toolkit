@@ -80,9 +80,9 @@
 <body>
 <header>
   <h1>CastGuidance PCB Toolkit — Third-Party Validation Reference</h1>
-  <p>For each calculator in the toolkit, this lists a trusted <b>free</b> third-party tool you can use to
-  cross-check that CastGuidance is producing the right answer. Enter the same inputs in both and compare.</p>
-  <p style="font-size:12px">Generated 2026-05-26 · all URLs verified to resolve to live, free calculator pages at time of compilation.</p>
+  <p>For each calculator in the toolkit, this lists a <b>free</b> third-party tool you can check it against, or a
+  hand check where there is none. Enter the same inputs in both and compare.</p>
+  <p style="font-size:12px">Updated 2026-12-17 · links checked the same day. For results already compared against exact solutions and published data, see the <a href="validation.html">validation scoreboard</a>.</p>
 </header>
 
 <div class="wrap">
@@ -128,10 +128,16 @@
         <td class="compare">Set impedance (e.g. 50 Ω); compare dBm ↔ mW/W ↔ Vrms/Vpp.</td>
       </tr>
       <tr>
-        <td class="tool">Mechanical Reference <span class="pill partial">PARTIAL</span></td>
-        <td class="party">Digikey — Wire AWG Size Conversion <span class="pill bot">BOT-BLOCK</span>
-          <a class="url" href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-wire-size" target="_blank" rel="noopener">digikey.com/…/conversion-calculator-wire-size</a></td>
-        <td class="compare">Covers <b>AWG ↔ diameter/area</b> only. No single free tool combines AWG + ANSI drill + UNC tap-drill — check the drill/screw tables by hand against PowerStream/ANSI charts.</td>
+        <td class="tool">Mechanical Reference <span class="pill none">NO FREE TOOL</span></td>
+        <td class="party">— (hand-check)</td>
+        <td class="compare">Two lookup tables. Check the drill sizes and the UNC / UNF tap drills against a printed ANSI chart.</td>
+      </tr>
+      <tr>
+        <td class="tool">Wire Ampacity / Resistance / Thermal <span class="pill partial">PARTIAL</span></td>
+        <td class="party">PowerStream — Wire Gauge Chart
+          <a class="url" href="https://www.powerstream.com/Wire_Size.htm" target="_blank" rel="noopener">powerstream.com/Wire_Size.htm</a>
+          <span class="note">Digikey — <a href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-wire-size" target="_blank" rel="noopener">wire size conversion</a> <span class="pill bot">BOT-BLOCK</span></span></td>
+        <td class="compare">Compare diameter, area and resistance per length. Its current limits are rules of thumb, not a heat balance, so they differ from the insulation-rated ampacity here.</td>
       </tr>
       <tr>
         <td class="tool">Reactance &amp; LC Resonance</td>
@@ -190,23 +196,17 @@
         <td class="compare">Enter dB + Z₀; compare series/shunt T resistors (also gives VSWR / return loss).</td>
       </tr>
       <tr>
-        <td class="tool">L-Match (Impedance)</td>
-        <td class="party">Analog Devices — RF Impedance Matching Calculator <span class="pill bot">BOT-BLOCK</span>
-          <a class="url" href="https://www.analog.com/en/resources/interactive-design-tools/rf-impedance-matching-calculator.html" target="_blank" rel="noopener">analog.com/…/rf-impedance-matching-calculator</a>
-          <span class="note">Mirror: Qorvo — <a href="https://www.qorvo.com/design-hub/design-tools/interactive/rf-impedance-matching-calculator" target="_blank" rel="noopener">qorvo.com/…/rf-impedance-matching-calculator</a></span></td>
-        <td class="compare">Enter Z₀, complex load R<sub>L</sub>+jX<sub>L</sub>, frequency; compare both L-network solutions + Smith-chart path.</td>
-      </tr>
-      <tr>
         <td class="tool">Quarter-Wave Match (Multi-section)</td>
         <td class="party">everythingRF — Quarter Wave Transformer Impedance <span class="pill bot">BOT-BLOCK</span>
           <a class="url" href="https://www.everythingrf.com/rf-calculators/quarter-wave-transformer-impedance-calculator" target="_blank" rel="noopener">everythingrf.com/rf-calculators/quarter-wave-transformer-impedance-calculator</a></td>
-        <td class="compare">Cross-check each section's Z = √(Z1·Z2) against your binomial transformer's per-section impedances.</td>
+        <td class="compare">Set one section and compare Z = √(Z1·Z2). For more sections, check the impedances against the binomial and Chebyshev tables in a microwave text such as Pozar.</td>
       </tr>
       <tr>
-        <td class="tool">Lumped LC Match (L / Pi / T)</td>
+        <td class="tool">LC Matching Ladder (value-solver) <span class="pill partial">PARTIAL</span></td>
         <td class="party">leleivre — LC Impedance Matching Network Designer
-          <a class="url" href="https://leleivre.com/rf_lcmatch.html" target="_blank" rel="noopener">leleivre.com/rf_lcmatch.html</a></td>
-        <td class="compare">Enter complex Zs/Zl + frequency; compare L and C values across its topologies (L and Pi/T variants).</td>
+          <a class="url" href="https://leleivre.com/rf_lcmatch.html" target="_blank" rel="noopener">leleivre.com/rf_lcmatch.html</a>
+          <span class="note">Analog Devices — <a href="https://www.analog.com/en/resources/interactive-design-tools/rf-impedance-matching-calculator.html" target="_blank" rel="noopener">RF Impedance Matching Calculator</a> <span class="pill bot">BOT-BLOCK</span></span></td>
+        <td class="compare">Set two legs and <b>Raw (ideal, exact)</b>, and compare L and C with its L-networks for the same Zs, Zl and frequency. Three legs compare with its Pi and T. The real-part build has no free equivalent.</td>
       </tr>
       <tr>
         <td class="tool">Wavelength</td>
@@ -229,22 +229,28 @@
     <thead><tr><th>CastGuidance tool</th><th>Free third-party validator</th><th>What to compare</th></tr></thead>
     <tbody>
       <tr>
-        <td class="tool">Conductor Impedance</td>
+        <td class="tool">Stackup Builder <span class="pill partial">PARTIAL</span></td>
         <td class="party">Sierra Circuits — PCB Impedance Calculator
           <a class="url" href="https://www.protoexpress.com/tools/pcb-impedance-calculator/" target="_blank" rel="noopener">protoexpress.com/tools/pcb-impedance-calculator</a></td>
-        <td class="compare">2-D solver for microstrip, stripline, coplanar/GCPW — compare Z₀ per geometry vs CastGuidance's Hammerstad/Wadell.</td>
+        <td class="compare">Compare Z₀ for one layer: enter the <b>pressed</b> thicknesses and Dk that the Stackup Builder shows for it. Pressed thickness itself has no free calculator.</td>
+      </tr>
+      <tr>
+        <td class="tool">Material Comparison</td>
+        <td class="party">The makers' datasheets
+          <a class="url" href="datasheets.html" target="_blank" rel="noopener">All laminates with their datasheet links</a></td>
+        <td class="compare">Open the datasheet for a row and compare Dk, Df, Tg and z-CTE at the frequency and resin content the row gives.</td>
       </tr>
       <tr>
         <td class="tool">Trace Impedance (openEMS 3D)</td>
         <td class="party">openEMS reference example — MSL.m
           <a class="url" href="https://github.com/thliebig/openEMS/blob/master/matlab/examples/transmission_lines/MSL.m" target="_blank" rel="noopener">github.com/thliebig/openEMS — MSL.m</a></td>
-        <td class="compare">Same free 3-D FDTD engine CastGuidance wraps — run the reference script, compare extracted Z₀. Analytic cross-check: KiCad PCB Calculator / Keysight TXLine.</td>
+        <td class="compare">The same free 3-D FDTD engine the desktop app uses — run the reference script and compare Z₀. For a quick 2-D check, use <a href="https://www.protoexpress.com/tools/pcb-impedance-calculator/" target="_blank" rel="noopener">Sierra Circuits</a>.</td>
       </tr>
       <tr>
-        <td class="tool">Differential Pairs</td>
+        <td class="tool">Differential Pair Designer</td>
         <td class="party">Saturn PCB Toolkit (free desktop download)
           <a class="url" href="https://saturnpcb.com/saturn-pcb-toolkit/" target="_blank" rel="noopener">saturnpcb.com/saturn-pcb-toolkit</a></td>
-        <td class="compare">Edge- and broadside-coupled diff-pair calc — compare Zdiff, odd/even-mode, coupling. (Sierra's web tool also does broadside.)</td>
+        <td class="compare">Compare Zdiff of an edge-coupled microstrip pair. Closed forms read several percent high on tight pairs; the 2-D solvers agree better.</td>
       </tr>
       <tr>
         <td class="tool">Via Properties <span class="pill partial">PARTIAL</span></td>
@@ -255,15 +261,24 @@
       </tr>
       <tr>
         <td class="tool">Planar Spiral Inductor</td>
-        <td class="party">CircuitsLab — Planar Inductor Calculator
-          <a class="url" href="https://circuitslab.wiki/planar-inductor/" target="_blank" rel="noopener">circuitslab.wiki/planar-inductor</a></td>
-        <td class="compare">Implements Modified Wheeler / Mohan for square/hex/oct/circular — compare inductance directly.</td>
+        <td class="party">circuits.dk — Planar Spiral Coil Inductor Calculator
+          <a class="url" href="https://www.circuits.dk/calculator_planar_coil_inductor.htm" target="_blank" rel="noopener">circuits.dk/calculator_planar_coil_inductor.htm</a></td>
+        <td class="compare">Compare inductance for the same turns, width, spacing and diameter.</td>
       </tr>
       <tr>
-        <td class="tool">Embedded Resistor</td>
-        <td class="party">codingace — Sheet Resistance Calculator
-          <a class="url" href="https://codingace.net/eng/sheet_resistance.html" target="_blank" rel="noopener">codingace.net/eng/sheet_resistance.html</a></td>
-        <td class="compare">R = R<sub>s</sub> × (L/W) with explicit length/width — mirrors CastGuidance's squares method.</td>
+        <td class="tool">Flex Hatch Impedance <span class="pill none">NO FREE TOOL</span></td>
+        <td class="party">— (hand-check)</td>
+        <td class="compare">No free calculator solves a trace over a hatched plane. The <a href="validation.html">scoreboard</a> compares it with 3D field solutions.</td>
+      </tr>
+      <tr>
+        <td class="tool">Parallel Jumper Impedance <span class="pill none">NO FREE TOOL</span></td>
+        <td class="party">— (hand-check)</td>
+        <td class="compare">No free calculator covers it. The <a href="validation.html">scoreboard</a> compares it with openEMS.</td>
+      </tr>
+      <tr>
+        <td class="tool">Microvia Analyzer (HDI) <span class="pill none">NO FREE TOOL</span></td>
+        <td class="party">— (hand-check)</td>
+        <td class="compare">Check the aspect ratio (depth ÷ drill) against your fab's limit, and the DC resistance as ρ·length ÷ plated area.</td>
       </tr>
     </tbody>
   </table>
@@ -279,12 +294,6 @@
           <a class="url" href="https://www.protoexpress.com/tools/maximum-via-stub-length-calculator/" target="_blank" rel="noopener">protoexpress.com/tools/maximum-via-stub-length-calculator</a>
           <span class="note">S21 notch shape reference (PDF): Simberian app note — <a href="https://www.simberian.com/AppNotes/HIW-Discontinuities-2022-01-10.pdf" target="_blank" rel="noopener">simberian.com/…/HIW-Discontinuities</a></span></td>
         <td class="compare">Compare the quarter-wave stub resonance frequency vs stub length / Dk, and the back-drill threshold.</td>
-      </tr>
-      <tr>
-        <td class="tool">Differential Via Stub</td>
-        <td class="party">Sierra Circuits — Maximum Via Stub Length Calculator (reverse)
-          <a class="url" href="https://www.protoexpress.com/tools/maximum-via-stub-length-calculator/" target="_blank" rel="noopener">protoexpress.com/tools/maximum-via-stub-length-calculator</a></td>
-        <td class="compare">Feed Nyquist (= 0.5 × data rate) as max frequency content; compare returned max stub length vs CastGuidance's result.</td>
       </tr>
       <tr>
         <td class="tool">Dielectric Dk/Df vs Frequency <span class="pill none">NO FREE TOOL</span></td>
@@ -309,13 +318,13 @@
         <td class="tool">Jitter Budget (Tj) <span class="pill none">NO FREE TOOL</span></td>
         <td class="party">Keysight — Dual-Dirac Model whitepaper (PDF)
           <a class="url" href="https://www.keysight.com/us/en/assets/7018-01309/white-papers/5989-3206.pdf" target="_blank" rel="noopener">keysight.com/…/5989-3206.pdf</a></td>
-        <td class="compare">No free online calc. Confirm your Q (α) per BER (14.069 @ 1e-12) and Tj = Dj + α·Rj extrapolation against the reference.</td>
+        <td class="compare">No free online calc. Confirm Tj = Dj + 2·Q·Rj, with 2·Q = 14.069 at a BER of 1e-12, against the reference.</td>
       </tr>
       <tr>
         <td class="tool">Bandwidth &amp; Max Length</td>
-        <td class="party">EDN / Howard Johnson — Rule of Thumb #1
+        <td class="party">EDN / Eric Bogatin — Rule of Thumb #1
           <a class="url" href="https://www.edn.com/rule-of-thumb-1-bandwidth-of-a-signal-from-its-rise-time/" target="_blank" rel="noopener">edn.com/rule-of-thumb-1-bandwidth-of-a-signal-from-its-rise-time</a></td>
-        <td class="compare">Verify F<sub>knee</sub> = 0.5/Tr (10–90%). For max-length, pair with everythingRF Frequency→Wavelength.</td>
+        <td class="compare">Verify BW = 0.35/Tr (10–90 %), the default method. The Howard Johnson method uses 0.5/Tr. For max length, pair with everythingRF Frequency→Wavelength.</td>
       </tr>
     </tbody>
   </table>
@@ -348,7 +357,12 @@
         <td class="party">pdntool.com — Capacitor Impedance Plot (EE-Training.dk)
           <a class="url" href="https://www.pdntool.com/" target="_blank" rel="noopener">pdntool.com</a>
           <span class="note">Alternates: Northwest Engineering <a href="https://www.nwengineeringllc.com/pdn-impedance-calculator/" target="_blank" rel="noopener">PDN Impedance Calculator</a> · rftools.io <span class="pill bot">BOT-BLOCK</span></span></td>
-        <td class="compare">Compare |Z(f)|, self-resonant frequencies, and anti-resonance peaks of the parallel cap bank. Programmatic verification against closed-form textbook math (<code>Z = ESR + jωL + 1/(jωC)</code>, parallel = <code>1/Σ(1/Z<sub>i</sub>)</code>) is in <code>scripts/verify_cap_bank.py</code> — 0.00% error to floating-point precision.</td>
+        <td class="compare">Compare |Z(f)|, self-resonant frequencies, and anti-resonance peaks of the parallel cap bank. Compare the lumped bank (no plane pair), with each part's ESL and ESR typed in.</td>
+      </tr>
+      <tr>
+        <td class="tool">Bulk Capacitance Wizard <span class="pill none">NO FREE TOOL</span></td>
+        <td class="party">— (hand-check)</td>
+        <td class="compare">Check the charge rule C = I·Δt ÷ ΔV and the ESR rule ESR = ΔV ÷ ΔI with the numbers from your datasheets.</td>
       </tr>
       <tr>
         <td class="tool">Buck / Boost Inductor <span class="pill partial">PARTIAL</span></td>
@@ -399,7 +413,7 @@
         <td class="tool">Thermal Via Array <span class="pill partial">PARTIAL</span></td>
         <td class="party">Sierra Circuits — Via Thermal Resistance Calculator
           <a class="url" href="https://www.protoexpress.com/tools/via-thermal-resistance-calculator/" target="_blank" rel="noopener">protoexpress.com/tools/via-thermal-resistance-calculator</a></td>
-        <td class="compare">Compare the <b>parallel-via θ term</b> for a given via count/drill/spacing. Does not model Lee spreading resistance or solder-void penalty — compare that term only.</td>
+        <td class="compare">Compare the <b>parallel-via θ term</b> for a given via count/drill/spacing. It does not model the spreading resistance or the solder-void penalty — compare that term only.</td>
       </tr>
       <tr>
         <td class="tool">Padstack Calculator</td>
@@ -425,10 +439,15 @@
         <td class="compare">Closest free analog: max trace width for breakout between lands. Does not output routing-channel-count or signal-layer-count — compare the per-channel width only.</td>
       </tr>
       <tr>
-        <td class="tool">DDR Length Matching <span class="pill partial">PARTIAL</span></td>
-        <td class="party">Calculator City — PCB Trace Length Delay
-          <a class="url" href="https://cal26.calculator.city/pcb-trace-length-delay-calculator/" target="_blank" rel="noopener">cal26.calculator.city/pcb-trace-length-delay-calculator</a></td>
-        <td class="compare">Length→delay (microstrip/stripline) with a mismatch/skew input — compare per-net delay &amp; byte-lane skew. JEDEC DDR3/4/5 tolerance presets &amp; serpentine sizing not encoded — check tolerances manually.</td>
+        <td class="tool">DDR Length Matching <span class="pill none">NO FREE TOOL</span></td>
+        <td class="party">— (hand-check)</td>
+        <td class="compare">Delay = length × √ε<sub>eff</sub> ÷ c, about 150 ps/in at ε<sub>eff</sub> 3.1. Compare each delay and the skew. Take the limit from your controller maker's layout guide: JEDEC does not set one.</td>
+      </tr>
+      <tr>
+        <td class="tool">BGA Pad Designer (NSMD / SMD) <span class="pill partial">PARTIAL</span></td>
+        <td class="party">Saturn PCB Toolkit (free desktop download)
+          <a class="url" href="https://saturnpcb.com/saturn-pcb-toolkit/" target="_blank" rel="noopener">saturnpcb.com/saturn-pcb-toolkit</a></td>
+        <td class="compare">Compare the land diameter for the same ball. Saturn does not size the mask opening, dam or stencil.</td>
       </tr>
     </tbody>
   </table>
@@ -441,21 +460,20 @@
       <tr>
         <td class="tool">PCB Design Wizard <span class="pill none">COMPOSITE</span></td>
         <td class="party">— (validate via component tools)</td>
-        <td class="compare">Not a single calculation — it orchestrates the stackup/impedance/trace/via/thermal calculators. Validate each recommendation against the matching row above (Conductor Impedance, Conductor Properties, BGA Escape, Thermal Management, etc.).</td>
+        <td class="compare">It works out a board from your parts and interfaces with the other tools, so check each part of the plan against its row above (Stackup Builder, Conductor Properties, BGA Escape, Via Stub Impact). The <a href="validation.html">scoreboard</a> compares its layer count and via type with six published boards.</td>
       </tr>
     </tbody>
   </table>
 
   <footer>
     <p><b>How to read this:</b> Enter identical inputs in CastGuidance and in the linked tool, then compare outputs.
-    Small differences are expected when the two use different model families (e.g. CastGuidance's Hammerstad-Jensen +
-    Kirschning-Jansen dispersion vs a non-dispersive Wheeler/Wadell tool) — match at the same frequency and check
-    the result is within a few percent.</p>
-    <p><span class="pill bot">BOT-BLOCK</span> — these pages returned HTTP 403 to the automated link checker (anti-bot policy)
-    but are live, public, free calculators in a normal browser.
+    Small differences are expected when the two use different model families (e.g. a field solver here against a
+    closed form there). Match the frequency, and the copper thickness and pressed dielectric height, before you compare.</p>
+    <p><span class="pill bot">BOT-BLOCK</span> — these pages refuse automated link checks (anti-bot policy).
+    Open them in a normal browser.
     <span class="pill partial">PARTIAL</span> — the third-party tool validates only part of CastGuidance's tool; the noted extra terms must be checked separately.
     <span class="pill none">NO FREE TOOL</span> — no free online calculator exists; an authoritative reference equation/document is cited for a hand-check instead.</p>
-    <p>Compiled 2026-05-26 for CastGuidance PCB Toolkit. Third-party tools and URLs are the property of their respective owners and are listed for cross-validation convenience only.</p>
+    <p>Updated 2026-12-17 for CastGuidance PCB Toolkit. Third-party tools and URLs are the property of their respective owners and are listed for cross-validation convenience only.</p>
   </footer>
 </div>
 

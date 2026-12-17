@@ -128,11 +128,12 @@ of the same material, a larger step than most gaps between neighbouring rows.</p
 different one. This tool moves the datasheet point using the
 <strong>Djordjevic-Sarkar causal wideband Debye model</strong>, which is the standard way to
 extrapolate a single measured point into a physically consistent curve.</p>
-<p><strong>Inputs.</strong> Pick a material from the dropdown to auto-fill datasheet Dk, Df and
-spec frequency, or choose <strong>Custom</strong> to type your own. Then set the <strong>target
-frequency</strong> where you want to know the values.</p>
-<p><strong>Outputs.</strong> Dk and Df at the target frequency, the change in Dk versus the
-datasheet, and the fitted <code>ε_∞</code> and <code>Δε</code> parameters that define the model.</p>
+<p><strong>Inputs.</strong> The datasheet point: Dk, Df and the frequency they are quoted at
+(<a href="#material-comparison">Material Comparison</a> lists them by product). Then the
+<strong>target frequency</strong> where you want to know the values. The model's corners, m₁
+and m₂, have defaults you can leave alone.</p>
+<p><strong>Outputs.</strong> Dk and Df at the target frequency, and the parameters that define
+the model: <code>ε_∞</code>, <code>Δε</code> and the corners m₁ and m₂.</p>
 <h3 id="exact-and-approximate-fits">Exact and approximate fits</h3>
 <p>By default the fit is <strong>exact at the datasheet point</strong>: ask for the datasheet's
 own frequency and you get its Dk and Df back, whatever the corners m₁ and m₂.
@@ -141,9 +142,10 @@ the corners are far apart and drifts from the datasheet point when they are
 not. The line under the outputs always shows both, at the target and at the
 datasheet point. The same exact fit moves the laminate in the Trace Impedance
 tool's picker and in the Insertion Loss Budget and Conductor Loss tools' line
-sections, so all three agree with this page at the default corners (10 kHz and
-1 THz there; this page's defaults are 10³ and 10¹⁵ rad/s). A warning appears
-if the fit needs ε∞ below 1 — a loss too high for corners that close.</p>
+sections. Those tools put the corners at 10 kHz and 1 THz, and this page starts
+at 10³ and 10¹⁵ rad/s. For their numbers, set m₁ to 6.283e4 and m₂ to 6.283e12
+here. A warning appears if the fit needs ε∞ below 1 — a loss too high for
+corners that close.</p>
 <p><strong>Why &quot;causal&quot; matters.</strong> A model that lets Dk stay flat while Df is non-zero
 is physically impossible — it implies a response before the stimulus. The
 Djordjevic-Sarkar form ties the two together correctly, which is why it is what
@@ -155,8 +157,8 @@ roughly 1 Ω — small. Over the same span Df can nearly double, which is not
 small at all in a loss budget.</p>
 <h2 id="er-effective">Er Effective</h2>
 <p>Computes the effective dielectric constant a <strong>microstrip</strong> trace sees, using
-the Hammerstad-Jensen static solution plus the Kirschning-Jansen dispersion
-correction. There is no methodology dropdown; this is the accepted pair.</p>
+the Hammerstad-Jensen static solution. <strong>Method</strong> adds the Kirschning-Jansen
+dispersion correction (the default) or leaves it out.</p>
 <p><strong>Inputs.</strong> Trace width W, height H to the reference plane, bulk substrate εr,
 and the frequency of interest.</p>
 <p><strong>Outputs.</strong> ε_eff at DC (no dispersion), ε_eff at your frequency, and the W/H
@@ -269,10 +271,14 @@ and check the loaded stack.</p>
 <p>Predicts whether a stackup will warp, and checks the result against the
 IPC-6012E bow and twist limit for your board size.</p>
 <p><strong>Inputs.</strong> A table with one row per layer, each carrying that layer's copper
-weight and coverage as a percentage, or a preset to fill it (below). Plus the
-board length, which sets the IPC limit.</p>
+weight and coverage as a percentage, or a preset to fill it (below). Tick
+<strong>Active</strong> on the rows you use, for 4 to 12 layers. The <strong>assembly type</strong> and
+the board length set the IPC limit: 0.75 % for a board with surface-mount parts,
+1.5 % for through-hole only.</p>
 <p><strong>Outputs.</strong> Layer count, a symmetry score, a colour-coded warp risk (low /
-medium / high), and the IPC-6012E bow limit in absolute terms for your board.</p>
+medium / high), and the IPC-6012E bow limit in absolute terms for your board.
+<strong>Pair balance</strong> lists each mirrored pair of layers with the copper on both
+sides and the difference, so you can see which pair to fix.</p>
 <p><strong>How to read it.</strong> Boards warp because copper and resin shrink differently as
 the laminate cools from lamination temperature. A stackup that is a mirror
 image about its centreline shrinks evenly and comes out flat. One that is
@@ -282,13 +288,13 @@ how well layer <em>n</em> from the top matches layer <em>n</em> from the bottom.
 pours) to the sparse layers to balance coverage, or restack so the heavy planes
 sit symmetrically about the centre. Both are free changes at design time and
 expensive after the first article comes back bowed.</p>
-<p><strong>Insight.</strong> IPC-6012E's limit is 0.75 % of the diagonal for surface-mount
+<p><strong>Insight.</strong> IPC-6012E's bow limit is 0.75 % of the length for surface-mount
 boards — on a 200 mm board that is 1.5 mm of bow, which sounds generous until
 you try to place a 0.5 mm-pitch BGA on it.</p>
 <h3 id="stackup-presets-gnd-planes-only">Stackup presets: GND planes only</h3>
-<p>The <strong>Preset</strong> list fills the table from seven curated stackups: 4, 6, 8 and
-10 layers, each in a best-SI and a high-density arrangement. The first is
-<strong>4-layer SIG/GND/GND/SIG (recommended)</strong>.</p>
+<p>The <strong>Preset</strong> list fills the table from seven curated stackups: one with 4
+layers, and a best-SI and a high-density arrangement each for 6, 8 and 10. The
+first is <strong>4-layer SIG/GND/GND/SIG (recommended)</strong>.</p>
 <p>Every plane in them is GND, the same policy as the
 <a href="design-wizard.html#no-power-planes">PCB Design Wizard</a>:</p>
 <ul>
@@ -296,8 +302,9 @@ you try to place a 0.5 mm-pitch BGA on it.</p>
 <li>the GND planes are stitched together with vias;</li>
 <li>every signal layer has a GND reference within 4.5 mil.</li>
 </ul>
-<p>The 6-layer high-density preset (S-G-S-S-G-S) and the 8-layer best-SI preset
-(S-G-S-G-G-S-G-S) are the wizard's own arrangements.</p>
+<p>The 4-layer preset and the best-SI ones with 8 and 10 layers are the wizard's
+own arrangements. For 6 layers the wizard uses S-G-S-G-G-S, which is not a
+preset here.</p>
 <p><strong>The one thing given up.</strong> A tight centre pair of planes 4 mil apart is two
 GND planes, not GND and power. So it loses the plane capacitance a GND–power
 pair would add: about 240 pF/in² at 4 mil and Dk 4.3. The decoupling
@@ -311,10 +318,12 @@ signal. Those score lower until the signal layer is copper-filled.</p>
 <p>Answers &quot;how many signal layers will it take to break this BGA out&quot;, from the
 pad geometry and your fab's design rules.</p>
 <p><strong>Inputs.</strong> Ball pitch, pad diameter, the pad-to-trace clearance from your DRC,
-and your trace width and spacing.</p>
-<p><strong>Outputs.</strong> Free space between adjacent pads, channels per row (how many
-traces physically fit between two balls), the trace+space channel pitch, and
-the number of signal layers needed for a full breakout.</p>
+your trace width and spacing, the number of <strong>rows to escape</strong>, and the <strong>via
+style</strong>: through-hole, blind microvia or via-in-pad.</p>
+<p><strong>Outputs.</strong> Channels per row (how many traces physically fit between two
+balls), traces per channel, the number of signal layers needed for a full
+breakout, the signals that can escape, and the usual fab rules at that pitch.
+A table says which rows escape.</p>
 <p><strong>The geometry.</strong> Free space = pitch − pad diameter − 2 × clearance. Channels =
 floor((free space + space) / (width + space)). One channel per row means you
 escape one row per layer, which is why fine-pitch parts explode layer counts.</p>

@@ -41,16 +41,18 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <p><strong>In your browser.</strong> The web build runs the whole toolkit as WebAssembly — no
 install, no account, nothing uploaded. Everything computes on your own machine
 inside the browser tab. This is the fastest way to try a calculation.</p>
-<p><strong>On Windows, as a desktop app.</strong> The desktop build is the same application
-with one addition: it bundles the openEMS 3D field solver, so the <a href="trace-and-routing.html#trace-impedance-openems-3d">Trace
-Impedance</a> tool can run a real
-full-wave FDTD extraction instead of only the closed-form estimates. If you do
-not need 3D simulation, the browser build is functionally complete.</p>
+<p><strong>On Windows, as a desktop app.</strong> The desktop build has the same tools and adds
+three things: the 2D field solver in <a href="trace-and-routing.html#trace-impedance-openems-3d">Trace
+Impedance</a>, the openEMS 3D field
+solver beside it, and the <a href="#the-ai-helper">AI helper</a>. The browser build answers
+from the <a href="trace-and-routing.html#the-clemens-method">Clemens Method</a>, which was
+trained on the 2D solver. <a href="openems.html#what-else-differs-in-the-browser">What else differs in the
+browser</a> has the list.</p>
 <p>Both builds are free and carry a licence that permits commercial use.</p>
 <h2 id="the-window">The window</h2>
 <p>The layout is the same in both builds.</p>
 <ul>
-<li><strong>Left — the tool menu.</strong> Eight category groups plus the Design Wizard pinned
+<li><strong>Left — the tool menu.</strong> Eight category groups, with the two wizards pinned
 at the top. The groups read top-to-bottom like a design flow: stackup →
 routing → vias → signal integrity → power integrity → RF → DFM → reference.</li>
 <li><strong>Top of the menu — the search box.</strong> Type any part of a tool's name, an
@@ -76,10 +78,10 @@ Designer.</p>
 <a href="design-wizard.html">Design Wizard</a> — it asks about the board you are building
 and points at the tools that matter for it.</p>
 <h2 id="how-a-tool-page-behaves">How a tool page behaves</h2>
-<p><strong>Everything is live.</strong> There is no Calculate button. Change an input and the
-outputs update as you type. The only exception is the 3D FDTD simulation on the
-impedance tool, which has an explicit <strong>Run 3D Simulation</strong> button because it
-takes tens of seconds to minutes.</p>
+<p><strong>Almost everything is live.</strong> Change an input and the outputs update as you
+type. Only the slow work waits for a button: the field solvers and the corners
+in Trace Impedance, the solve over a hatch, the Monte Carlo runs, and in the
+browser the via network and the plane pair. The wizards plan when you ask.</p>
 <p><strong>Diagnostics appear below the outputs.</strong> Coloured banners carry three
 severities:</p>
 <ul>
@@ -93,25 +95,36 @@ value is missing or nonsensical.</li>
 the geometry does not work, it says so.</p>
 <p><strong>Nothing is saved automatically.</strong> Inputs reset to sensible defaults each time
 you open a tool, except in the Design Wizard, which keeps its answers while the
-app is open and can save them to a file. Tools that produce a document — the Design Wizard, the LC
-Matching Ladder — have explicit export buttons; see
-<a href="files-and-formats.html">Files and exports</a>.</p>
+app is open and can save them to a file. The Stackup Builder saves and reopens a
+stack. Tools that produce a document have export buttons; see <a href="files-and-formats.html">Files and
+exports</a>.</p>
 <h2 id="reading-an-output">Reading an output</h2>
 <p>Most outputs are shown in a monospaced font so columns line up. Lengths, typed
 and shown, follow the <strong>Units</strong> switch (mm or mil) in the header bar at the top
-right of the window. It applies to every tool at once and is remembered between
-sessions — see <a href="units-and-conventions.html">Units and conventions</a>.</p>
+right of the window. It applies to every tool at once. The desktop app remembers
+it between sessions; the browser keeps it until you close the tab. See <a href="units-and-conventions.html">Units and
+conventions</a>.</p>
 <p>Numbers that are estimates rather than derivations are labelled as such —
 <code>(est.)</code> in a column header, or an explicit sentence in the help panel. When a
 tool has more than one methodology (IPC-2152 vs IPC-2221, Binomial vs
 Chebyshev, Cannonball-Huray vs Hammerstad-Jensen), a dropdown at the top of the
 inputs selects it, and the choice is reported with the result.</p>
+<h2 id="the-ai-helper">The AI helper</h2>
+<p>The <strong>AI helper</strong> button in the header of the desktop app opens a chat that
+answers questions about the tools, their inputs and their numbers. It answers
+from this manual and names the sections it used.</p>
+<p>It runs on your own computer, and nothing you type is sent anywhere. The first
+time, it asks before it downloads a language model from Hugging Face: about
+1.9 GB for the faster model or 2.5 GB for the better one. After that it needs no
+connection.</p>
+<p>It can be wrong. Open the section it names before you rely on an answer. The
+browser build has no AI helper.</p>
 <h2 id="what-the-toolkit-does-not-do">What the toolkit does not do</h2>
 <p>It does not phone home, does not require an account, and does not upload your
 design. The browser build in particular is entirely client-side — closing the
 tab discards everything.</p>
 <p>It also does not read your CAD files. There is no Gerber, ODB++, IPC-2581 or
-netlist import; every input is typed. See <a href="verification-and-limits.html#what-the-toolkit-does-not-do">Verification and
+netlist import; your board's numbers are typed. See <a href="verification-and-limits.html#what-the-toolkit-does-not-do">Verification and
 limits</a> for the full
 list of boundaries.</p>
 </main>

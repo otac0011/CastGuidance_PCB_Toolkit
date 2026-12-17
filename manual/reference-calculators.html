@@ -40,15 +40,15 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <p>Thirteen small tools for the arithmetic you do constantly. No methodology
 choices, no diagnostics worth arguing about — just fast answers.</p>
 <h2 id="ohms-law">Ohm's Law</h2>
-<p>Enter any two of voltage, current, resistance and power; the other two appear.
-The four quantities are linked, so there is no solve-mode dropdown. Resistance
-is also snapped to the nearest E12 and E24 standard value.</p>
+<p>Pick the two quantities you know under <strong>Solve mode</strong> (voltage, current,
+resistance, power: six pairs), type them, and the other two appear.</p>
 <p><strong>Insight.</strong> Watch the power figure. If it exceeds 50 % of a typical 0603
 resistor's 100 mW rating, move to 1206 or 2010.</p>
 <h2 id="conversion-calculator">Conversion Calculator</h2>
-<p>Tabbed converter: distance (mil / mm / inch / µm), temperature, power and dBm,
-rectangular ↔ polar, and degrees ↔ radians. Type into either side of a tab and
-the other updates.</p>
+<p>Six converters on one page: distance (mil / mm / inch / µm), temperature, gain
+(dB ↔ voltage and power ratio), dBm ↔ power ↔ voltage at a reference impedance
+you set, rectangular ↔ polar, and degrees ↔ radians. Type into any field and
+the others in its group update.</p>
 <p>Handy exact values: 1 mil = 0.0254 mm, 1 inch = 25.4 mm, 0 dBm = 1 mW =
 224 mVrms at 50 Ω, 10 dB = 10× power = 3.16× voltage.</p>
 <h2 id="si-prefix-reference">SI Prefix Reference</h2>
@@ -56,17 +56,18 @@ the other updates.</p>
 symbol, power of ten and an example. For when you cannot remember whether P is
 peta or pico.</p>
 <h2 id="dbm-reference-chart">dBm Reference Chart</h2>
-<p>A lookup table from −50 dBm to +40 dBm mapping each level to milliwatts and to
-Vrms, at a system impedance you choose: 50 Ω (RF default), 75 Ω (video/CATV),
+<p>A lookup table from −60 dBm to +60 dBm in 1 dBm steps, giving each level in
+milliwatts, watts and Vrms, at a system impedance you choose: 50 Ω (RF default), 75 Ω (video/CATV),
 600 Ω (legacy audio), or a custom value.</p>
 <p><strong>Insight.</strong> dBm is an absolute power, so it only maps to a voltage once you
 fix the impedance. The same 0 dBm is 224 mV at 50 Ω and 774 mV at 600 Ω.</p>
 <h2 id="mechanical-reference">Mechanical Reference</h2>
-<p>Two static tables with a live filter box.</p>
+<p>Two static tables, each with a live filter box.</p>
 <p><strong>Drill sizes</strong> — every ANSI numbered drill (#80 to #1) and lettered drill (A
 to Z) with diameter in inch and mm.</p>
-<p><strong>Screw threads</strong> — every UNC size (#00-90 up to 1/4-20) with major diameter,
-threads per inch and the recommended tap drill.</p>
+<p><strong>Screw threads</strong> — imperial sizes from #0-80 to 1/2-20, coarse (UNC) and fine
+(UNF), with major diameter, threads per inch and the recommended tap drill.
+There are no metric threads.</p>
 <h2 id="wire-ampacity--resistance--thermal">Wire Ampacity / Resistance / Thermal</h2>
 <p>The most substantial of the reference tools — a full wire analyzer.</p>
 <p><strong>Wire specification.</strong> AWG gauge (4/0 down to 40); conductor material (solid
@@ -82,8 +83,9 @@ resistance bump).</p>
 <p><strong>Outputs.</strong> Cross-section, diameter, resistance per metre at ambient, total
 resistance at operating temperature, maximum continuous ampacity colour-coded
 against the insulation rating, Preece fusing current, the wire's temperature at
-your current, voltage drop with its percentage of source, power dissipated,
-skin depth, AC resistance, and mass per metre.</p>
+your current, voltage drop with its percentage of source, the voltage at the
+load, power dissipated, skin depth, AC resistance, and mass per metre and in
+total.</p>
 <p><strong>Insight.</strong> Wire temperature at your actual current is the number that
 matters. If it exceeds the insulation's continuous rating the tool raises an
 explicit <strong>OVERHEAT</strong> or <strong>THERMAL RUNAWAY</strong> diagnostic.</p>
@@ -98,18 +100,20 @@ the same part, four orders of magnitude apart. Q sets bandwidth: BW ≈ f₀ / Q
 blue/white, 3.0–3.5 V power LEDs), desired forward current (10–20 mA for
 indicators, 350 mA for a 1 W part), and the number of LEDs in series.</p>
 <p><strong>Outputs.</strong> The exact resistance, the nearest E12 and E24 values, the actual
-current with the E24 part, the power dissipated, and a recommended resistor
-package.</p>
+current with the E24 part, the power dissipated, a recommended power rating for
+the resistor, and the headroom: the voltage left across it.</p>
 <h2 id="voltage-divider">Voltage Divider</h2>
-<p>Four-corner solve: enter any two of Vin, Vout, R1, R2 and the other two follow.
-Outputs also include total resistance, divider current, and the power in each
-resistor, with R1 and R2 snapped to E12/E24.</p>
+<p><strong>Mode</strong> picks what to solve: Vout, R1, R2, or both resistors from Vin, Vout and
+a total resistance. Outputs also include the total resistance, divider current,
+and the power in each resistor. The resistors are exact values: round them to
+stock ones yourself, then check Vout in <strong>Solve Vout</strong>.</p>
 <p><strong>Insight.</strong> For an ADC input keep R1 ∥ R2 at or below 10 kΩ so the source
 impedance does not fight the sampling capacitor.</p>
 <h2 id="series--parallel-r-l-c">Series / Parallel R-L-C</h2>
-<p>A table of up to eight elements. Pick R, L or C, enter the values, and get the
-series and parallel totals. Values add in series for R and L and in parallel
-for C; the reciprocals apply the other way round.</p>
+<p>Up to eight parts of one kind. Pick the component (R, L or C), series or
+parallel, and the unit, enter the values, and get the combined total. A blank
+or zero field is skipped. Values add in series for R and L and in parallel for
+C; the reciprocals apply the other way round.</p>
 <p>Useful for making an odd value out of stock parts, or for paralleling resistors
 to spread dissipation.</p>
 <h2 id="ppm-frequency-tolerance">PPM Frequency Tolerance</h2>
@@ -131,11 +135,11 @@ if you want an asymmetric pair.</p>
 temperature and will detune the oscillator; on a part with a ±10 ppm crystal
 that is a self-inflicted wound.</p>
 <h2 id="wavelength">Wavelength</h2>
-<p>λ = c / (f · √ε_eff), with a list of useful fractions.</p>
-<p><strong>Inputs.</strong> Frequency and ε_eff — use 1 for vacuum or air, roughly 0.65 × Dk
-for microstrip, and Dk itself for stripline.</p>
-<p><strong>Outputs.</strong> Full λ, the fractional wavelengths (λ/2, λ/4, λ/8, λ/10, λ/20),
-and the period in nanoseconds.</p>
+<p>λ = c / (f · √ε_eff), and any common fraction of it.</p>
+<p><strong>Inputs.</strong> Frequency; ε_eff — use 1 for vacuum or air, roughly 0.65 × Dk
+for microstrip, and Dk itself for stripline; and the fraction you want, from
+the full λ through λ/2, λ/4 (the default), λ/8, λ/10 and λ/16 to λ/20.</p>
+<p><strong>Outputs.</strong> Full λ, the chosen fraction, and the period.</p>
 <p><strong>Insight.</strong> λ/20 is the conventional boundary between lumped and distributed
 behaviour. Anything longer than λ/20 at your highest frequency of interest
 needs controlled-impedance treatment.</p>

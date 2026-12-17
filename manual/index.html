@@ -37,17 +37,18 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <body>
 <nav class="sidebar"><div class="brand">CastGuidance<span>PCB Toolkit</span></div><a href="design-wizard.html">The PCB Design Wizard</a><a href="dfm-thermal-emc.html">DFM, thermal and EMC</a><a href="faq.html">Frequently asked questions</a><a href="files-and-formats.html">Files and exports</a><a href="getting-started.html">Getting started</a><a href="index.html" class="current">CastGuidance PCB Toolkit — User Manual</a><a href="openems.html">The 3D field solver</a><a href="power-integrity.html">Power integrity and power electronics</a><a href="reference-calculators.html">Reference calculators</a><a href="rf-microwave.html">RF and microwave</a><a href="signal-integrity.html">Signal integrity</a><a href="stackup-and-materials.html">Stackup and materials</a><a href="trace-and-routing.html">Trace and routing</a><a href="units-and-conventions.html">Units and conventions</a><a href="verification-and-limits.html">Verification and limits</a><a href="vias-and-padstacks.html">Vias and padstacks</a></nav>
 <main><h1 id="castguidance-pcb-toolkit--user-manual">CastGuidance PCB Toolkit — User Manual</h1>
-<p>Fifty PCB engineering calculators and wizards in one window: impedance, signal
-integrity, power integrity, RF matching, thermal, EMC, DFM and cost. Every
-formula is sourced to a published standard or paper, and every calculator is
-checked against a reference implementation before it ships.</p>
+<p>Around fifty PCB engineering calculators and wizards in one window: impedance,
+signal integrity, power integrity, RF matching, thermal, EMC and DFM. Every
+formula is sourced to a published standard or paper, and <a href="verification-and-limits.html">Verification and
+limits</a> says how each tool is checked and which are
+not yet.</p>
 <p>This manual is the complete reference. If you have a specific question, start
 with the <a href="faq.html">FAQ</a> — it is written as questions, in the words people
 actually use.</p>
 <h2 id="start-here">Start here</h2>
 <ul>
 <li><strong><a href="getting-started.html">Getting started</a></strong> — the two ways to run the toolkit,
-how the window is laid out, and how to find a tool.</li>
+how the window is laid out, how to find a tool, and the AI helper.</li>
 <li><strong><a href="units-and-conventions.html">Units and conventions</a></strong> — what the toolkit
 means by mil, oz, Dk, ε_eff, and why the numbers are all SI underneath.</li>
 <li><strong><a href="faq.html">FAQ</a></strong> — over a hundred answers, grouped by what you are trying
@@ -70,7 +71,7 @@ reads top-to-bottom like a design flow.</p>
 </tr>
 <tr>
 <td><a href="trace-and-routing.html">Trace and routing</a></td>
-<td>Bandwidth &amp; Max Length, Trace Impedance (openEMS 3D), Differential Pair Designer, Parallel Jumper Impedance, Conductor Properties, Fusing Current, Min Conductor Spacing</td>
+<td>Bandwidth &amp; Max Length, Trace Impedance (openEMS 3D), Flex Hatch Impedance, Differential Pair Designer, Parallel Jumper Impedance, Conductor Properties, Fusing Current, Min Conductor Spacing</td>
 </tr>
 <tr>
 <td><a href="vias-and-padstacks.html">Vias and padstacks</a></td>
@@ -104,16 +105,16 @@ reads top-to-bottom like a design flow.</p>
 answer is enough, and why the solver is desktop-only.</li>
 <li><strong><a href="design-wizard.html">The PCB Design Wizard</a></strong> — the guided path for a new
 board, and the Bulk Capacitance Wizard that walks a rail's datasheets.</li>
-<li><strong><a href="files-and-formats.html">Files and exports</a></strong> — Touchstone, HTML, Markdown,
-and where the toolkit keeps its settings.</li>
+<li><strong><a href="files-and-formats.html">Files and exports</a></strong> — Touchstone, HTML, text, CSV
+and Altium stackups, and where the toolkit keeps its settings.</li>
 <li><strong><a href="verification-and-limits.html">Verification and limits</a></strong> — how the numbers
 are checked, and the honest list of what this toolkit will not do for you.</li>
 </ul>
 <h2 id="what-this-toolkit-is-for">What this toolkit is for</h2>
 <p>It is a <strong>design-time calculator set</strong>, not a simulator and not a quoting
 engine. It answers &quot;what width should this trace be&quot;, &quot;how much loss will this
-channel have&quot;, &quot;is this pad buildable at my fab&quot;, &quot;roughly what will this
-board cost&quot; — quickly, with the standard behind each answer named, so you can
+channel have&quot;, &quot;is this pad buildable at my fab&quot;, &quot;how many layers does this
+board need&quot; — quickly, with the standard behind each answer named, so you can
 make a decision and move on.</p>
 <p>Where a number is an estimate rather than a derivation, the tool says so. Where
 the toolkit cannot answer a question at all, <a href="verification-and-limits.html">Verification and

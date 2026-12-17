@@ -38,13 +38,17 @@ blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:2px 16px;co
 <nav class="sidebar"><div class="brand">CastGuidance<span>PCB Toolkit</span></div><a href="design-wizard.html">The PCB Design Wizard</a><a href="dfm-thermal-emc.html">DFM, thermal and EMC</a><a href="faq.html">Frequently asked questions</a><a href="files-and-formats.html" class="current">Files and exports</a><a href="getting-started.html">Getting started</a><a href="index.html">CastGuidance PCB Toolkit — User Manual</a><a href="openems.html">The 3D field solver</a><a href="power-integrity.html">Power integrity and power electronics</a><a href="reference-calculators.html">Reference calculators</a><a href="rf-microwave.html">RF and microwave</a><a href="signal-integrity.html">Signal integrity</a><a href="stackup-and-materials.html">Stackup and materials</a><a href="trace-and-routing.html">Trace and routing</a><a href="units-and-conventions.html">Units and conventions</a><a href="verification-and-limits.html">Verification and limits</a><a href="vias-and-padstacks.html">Vias and padstacks</a></nav>
 <main><h1 id="files-and-exports">Files and exports</h1>
 <h2 id="what-the-toolkit-can-export">What the toolkit can export</h2>
-<p>Most tools are read-only: you type numbers and read numbers. Three produce
+<p>Most tools are read-only: you type numbers and read numbers. Four produce
 files.</p>
 <p><strong>LC Matching Ladder</strong> exports a 2-port Touchstone <code>.s2p</code> (or a 1-port <code>.s1p</code>),
 plus HTML and plain-text summaries of the solved network.</p>
 <p><strong>PCB Design Wizard</strong> exports its report as HTML or text, and saves its answers as
 a <code>.json</code> it can reopen.</p>
-<p><strong>Material Comparison</strong> links out to the datasheet PDF for each laminate via the
+<p><strong>Stackup Builder</strong> saves a stack as a <code>.json</code> it can reopen, and exports an HTML
+report, a CSV, and an Altium <code>.stackupx</code>. See <a href="stackup-and-materials.html#stackup-builder-outputs">Stackup Builder
+outputs</a>.</p>
+<p><strong>Bulk Capacitance Wizard</strong> exports its result as a <code>.txt</code>.</p>
+<p><strong>Material Comparison</strong> writes no file. It links out to the datasheet PDF for each laminate via the
 <strong>Open</strong> button. That goes through your browser rather than the app, and some
 sites, Panasonic's among them, save the PDF to Downloads instead of showing it.</p>
 <h2 id="touchstone-files">Touchstone files</h2>
@@ -78,24 +82,27 @@ frequency of interest and type them into the Zs / Zl fields.</p>
 <li>No IBIS or IBIS-AMI models</li>
 <li>No Touchstone import</li>
 </ul>
-<p>Every input is typed. This is a deliberate scope boundary, not a missing
-feature — the toolkit is a calculator set, and a layout parser is a different
+<p>Your board's numbers are typed. The only files the toolkit opens are the ones it
+saved itself: a Stackup Builder stack and the PCB Design Wizard's answers. This
+is a deliberate scope boundary, not a missing feature — the toolkit is a calculator set, and a layout parser is a different
 product.</p>
 <p>The practical consequence: when a tool asks for a trace length or a stackup
 height, get that number from your CAD tool and type it in.</p>
 <h2 id="settings-and-where-they-live">Settings and where they live</h2>
-<p>The desktop build stores its preferences in a small file under the per-user
-application data directory. There is no project file and no document model —
-tool inputs reset to defaults each time you open a tool.</p>
+<p>The desktop build stores its preferences, and the AI helper's model if you
+downloaded one, under the per-user application data directory. There is no
+project file: apart from the two kinds above, tool inputs reset to defaults each
+time you open a tool.</p>
 <p>The browser build stores nothing outside the tab. Closing it discards
 everything.</p>
 <p><strong>Nothing is uploaded.</strong> Neither build sends your inputs anywhere. The browser
 build in particular does all its computation inside the WebAssembly sandbox in
-your own tab; the only network traffic is fetching the application itself.</p>
+your own tab; the only network traffic is fetching the application itself. The
+desktop build uses the network for the AI helper's one-time model download, after
+you agree to it, and when you open a datasheet link.</p>
 <h2 id="copying-results">Copying results</h2>
 <p>Every output value is selectable text. For a full record of a calculation, the
-usual approaches are a screenshot, or — for the two tools that support it — the
-HTML/Markdown export.</p>
+usual approaches are a screenshot, or the export buttons of the tools above.</p>
 <p>There is no &quot;export all results as CSV&quot; across tools. If you need to sweep a
 parameter and tabulate the results, that is a manual loop.</p>
 </main>

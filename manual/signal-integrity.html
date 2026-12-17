@@ -142,8 +142,8 @@ roughness alone can be a 30–60 % loss difference.</p>
 <h3 id="conductor-loss-on-a-real-line">Conductor Loss on a real line</h3>
 <p>K multiplies the loss of a <em>surface</em>, not of a line. The <strong>On a line</strong> section
 applies it to a cross-section: pick the topology and dimensions and the
-laminate's Dk and Df as the datasheet quotes them, and the 2D field solver
-gives the line's resistance per inch at DC, smooth and rough, the multiplier
+laminate's Dk and Df as the datasheet quotes them, and the 2D field solver (on
+the web, tables made with it) gives the line's resistance per inch at DC, smooth and rough, the multiplier
 that results on this line, and the conductor loss αc = R/(2Z) in dB/in, smooth
 and rough. Z comes from the same solve with the laminate's Dk moved causally to
 the frequency (see <a href="stackup-and-materials.html#dielectric-dkdf-vs-frequency">Dielectric Dk/Df vs
@@ -161,7 +161,8 @@ against the specification's budget.</p>
 <p><strong>Line from.</strong> Two ways to describe the line:</p>
 <ul>
 <li><strong>Cross-section (2D field solver, causal laminate)</strong> — the default. Describe
-the line itself and let the solver find its loss.</li>
+the line itself and let the solver find its loss. The web version reads it
+from tables made with the same solver.</li>
 <li><strong>Per-inch inputs</strong> — type Z₀, ε_eff and tan δ yourself, as earlier versions
 did. Nothing is moved with frequency, and R is the textbook ρ/(δ·2(w+t)).</li>
 </ul>
@@ -206,29 +207,32 @@ holds Dk and Df flat.</p>
 <p>Total peak-to-peak jitter at a target bit error rate, using the Dual-Dirac
 model.</p>
 <p><strong>Inputs.</strong> Deterministic jitter Dj peak-to-peak in ps, random jitter Rj as an
-RMS value in ps, the baud rate, and the target BER (1e-9 / 1e-12 / 1e-15).</p>
+RMS value in ps, the baud rate, and the target BER (1e-6 / 1e-9 / 1e-12 /
+1e-15).</p>
 <p><strong>Outputs.</strong> Tj peak-to-peak at your BER, the unit interval, Tj as a percentage
 of the UI, and the Q factor the BER implies.</p>
 <p><strong>The model.</strong> Dual-Dirac separates jitter into a bounded deterministic part
-and an unbounded Gaussian part: <code>Tj(BER) = Dj + Q(BER) × Rj</code>, where Q is 12.7
-at 1e-12 and 14.07 at 1e-15. The two parts must be kept separate because only
+and an unbounded Gaussian part: <code>Tj(BER) = Dj + 2 × Q(BER) × Rj</code>. Q is 7.03 at
+1e-12 and 7.94 at 1e-15, so Rj counts 14.1 and 15.9 times; some texts print
+that doubled figure as their multiplier. The two parts must be kept separate because only
 the random part grows as you demand a lower error rate.</p>
 <p><strong>Insight.</strong> Random jitter is the expensive one. Halving Dj improves Tj by that
-amount once; halving Rj improves it by roughly 6.4 ps per ps at 1e-12, and by
-more at lower BER. If your budget is blown, attack the reference clock and the
+amount once; every picosecond taken off Rj takes about 14 ps off Tj at 1e-12,
+and more at lower BER. If your budget is blown, attack the reference clock and the
 PLL before you attack the routing.</p>
 <h2 id="ddr-length-matching">DDR Length Matching</h2>
 <p>Group skew against a working limit, with a per-signal trim
 recommendation.</p>
-<p><strong>Inputs.</strong> Pick the standard (DDR3 / DDR4 / DDR5) to load a working
-limit for the group. JEDEC sets no matching limits: makers' layout guides do, and
-they differ from 2 ps to 100 ps, so follow your controller's. Then fill the per-signal length table with
-the as-routed length of every DQ, DM, DQS, ADDR, CMD and CK signal. Set ε_eff
+<p><strong>Inputs.</strong> Pick the standard (DDR3 / DDR4 / DDR5) and the <strong>signal group</strong>:
+address and command to clock, DQ to DQS in one byte lane (the default), DQS to
+clock, or P to N inside a pair. Together they load a working limit. JEDEC sets
+no matching limits: makers' layout guides do, and they differ from 2 ps to
+100 ps, so follow your controller's. Then type the as-routed lengths of that
+one group, its strobe or clock included; a length of 0 skips the row. Set ε_eff
 for the propagation-velocity conversion.</p>
-<p><strong>Outputs.</strong> The working limit for the chosen standard, each signal's
-deviation from its group reference (DQS for DQ within a byte lane, CK for
-address and command), worst-case skew, shortest and longest signal, and a
-colour-coded in-spec / out-of-spec result.</p>
+<p><strong>Outputs.</strong> The working limit, the shortest and longest signal, the skew
+between them, and a pass or fail result. <strong>Trim</strong> is the length to add to each
+signal to reach the longest one in the table.</p>
 <p><strong>The grouping is the important part.</strong> DDR is not matched to one global
 length. Each byte lane is matched to its own DQS strobe, and the
 address/command group is matched to CK. Byte lanes do <strong>not</strong> need to match

@@ -42,11 +42,10 @@ deliver, and what the mounting costs you.</p>
 <h2 id="pdn-target-and-plane-cap">PDN Target and Plane Cap</h2>
 <p>Sets the target impedance for a power rail and works out how much of it the
 plane capacitance alone can cover.</p>
-<p><strong>Inputs.</strong> Voltage rail (0.85 V, 1.0 V core, 1.8 V, 3.3 V, 5 V…), allowed
-ripple as a percentage or in mV, maximum current, and the transient fraction —
-what proportion of the maximum current is the actual step. Then the plane
-geometry: width, length, separation, dielectric εr, and the frequency of
-interest.</p>
+<p><strong>Inputs.</strong> Rail voltage, allowed ripple as a percentage of it, maximum current,
+and the transient fraction — what proportion of the maximum current is the
+actual step. Then the plane pair: its area in square inches, its separation and
+dielectric εr, and the frequency to analyse.</p>
 <p><strong>Outputs.</strong> Z_target from V_ripple ÷ I_transient, plane capacitance from the
 parallel-plate formula, the plane's Xc at your frequency, and the Xc-to-Z_target
 ratio — which tells you the frequency above which the planes alone stop being
@@ -60,8 +59,9 @@ step is what the PDN sees, not the total current — a 20 A rail with a 20 %
 transient is a 4 A step and a much easier target than a 20 A step would be.</p>
 <h2 id="mlcc-dc-bias-derating">MLCC DC-Bias Derating</h2>
 <p>What a ceramic capacitor actually delivers once it is biased and warm.</p>
-<p><strong>Inputs.</strong> Nominal capacitance (the sticker value), rated voltage, the voltage
-you will actually apply, and the operating temperature.</p>
+<p><strong>Inputs.</strong> The dielectric class (C0G, X7R, X6S, X5R or Y5V), the package (01005
+to 1206), the nominal capacitance (the sticker value), rated voltage, the
+voltage you will actually apply, and the operating temperature.</p>
 <p><strong>Outputs.</strong> Effective capacitance under bias, the applied-to-rated voltage
 ratio, and a combined retention percentage broken into its voltage and
 temperature components.</p>
@@ -79,7 +79,8 @@ available at small values.</p>
 vias — usually larger than the capacitor's own ESL.</p>
 <p><strong>Inputs.</strong> Via height from the capacitor pad down to the reference plane, via
 diameter (8–12 mil typical), pad length, and the pad-to-via separation; for the
-AN 958 route also the power-to-GND via spacing and the capacitor's case size.</p>
+AN 958 route also the power-to-GND via spacing and the capacitor's case size.
+<strong>Mounting</strong> is one or two vias per pad.</p>
 <p><strong>Outputs.</strong> Total mounting inductance, split into the via and pad/trace
 contributions, plus single-via inductance for reference.</p>
 <h3 id="the-an-958-via-pair-route">The AN 958 via-pair route</h3>
@@ -103,7 +104,7 @@ more vias in parallel, and only then chase a lower-ESL capacitor.</p>
 <h2 id="cap-bank-analyzer-zf">Cap Bank Analyzer (Z(f))</h2>
 <p>Plots the impedance of a whole decoupling bank against frequency and finds the
 anti-resonance peaks.</p>
-<p><strong>Inputs.</strong> Build the capacitor table at the top: value, case size, count, and
+<p><strong>Inputs.</strong> Build the capacitor table at the top, or start from a <strong>Preset</strong>: value, case size, count, and
 the ESL and ESR of each part. Tick a row's model boxes and its ESL comes from
 the case's body ESL plus the mounting set below (AN 958's via pair and the pad
 traces as microstrips), its ESR from the typical X5R/X7R law; untick them to
@@ -155,11 +156,11 @@ press <strong>Solve plane pair</strong>. It assumes the GND plane is whole under
 the edges open, and the load's via pairs uncoupled to each other.</p>
 <h2 id="buck--boost-inductor">Buck / Boost Inductor</h2>
 <p>Inductor and output-capacitor sizing for a CCM switching converter.</p>
-<p><strong>Inputs.</strong> V_in, V_out, load current, switching frequency (500 kHz – 2 MHz for
+<p><strong>Inputs.</strong> The topology (buck or boost), V_in, V_out, load current, switching frequency (500 kHz – 2 MHz for
 silicon, above 3 MHz for GaN), inductor ripple as a fraction of I_out (25–40 %
 is the usual choice), and the target output ripple voltage.</p>
 <p><strong>Outputs.</strong> Duty cycle, the required inductance, inductor ripple current ΔI_L,
-peak and RMS inductor current, average input current, and the minimum output
+peak and RMS inductor current, and the minimum output
 capacitance with the maximum ESR that meets your ripple budget.</p>
 <p><strong>Insight.</strong> Size the inductor's saturation rating against the <strong>peak</strong>
 current, not the RMS or the average. A converter that saturates its inductor on

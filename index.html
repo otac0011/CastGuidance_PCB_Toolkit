@@ -222,7 +222,7 @@ SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
 
 <div class="hero">
   <div class="pill">Free · Run in your browser or install for Windows</div>
-  <h1>Fifty PCB&nbsp;engineering calculators in&nbsp;<span>one&nbsp;window</span>.</h1>
+  <h1>Around fifty PCB&nbsp;engineering calculators in&nbsp;<span>one&nbsp;window</span>.</h1>
   <p class="tag">
     Impedance, signal integrity, power integrity, RF matching, thermal, EMC,
     DFM, high-speed digital — all in one self-contained app with
@@ -243,7 +243,7 @@ SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
       Download for Windows (~320 MB)
     </a>
     <a class="btn btn-ghost" href="manual/index.html">Read the user manual</a>
-    <a class="btn btn-ghost" href="https://github.com/otac0011/CastGuidance_PCB_Toolkit" target="_blank">Source &amp; releases on GitHub</a>
+    <a class="btn btn-ghost" href="https://github.com/otac0011/CastGuidance_PCB_Toolkit" target="_blank">Releases on GitHub</a>
   </div>
   <div class="stats">
     <span>around <b>50</b> tools</span>
@@ -285,14 +285,14 @@ SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
       <p>The complete guide to every tool and wizard — inputs, outputs, how far to trust each number, and the validation behind it. The same manual the desktop app's AI helper answers from.</p>
       <div class="meta">16 pages · updated with each release</div>
     </div>
-    <div class="card placeholder">
-      <a class="card-title">Quick-start tutorials</a>
-      <p>Step-by-step walkthroughs of common workflows (designing a USB-C charger, controlled-impedance stackup, RF matching).</p>
-      <div class="meta">Coming soon</div>
+    <div class="card">
+      <a class="card-title" href="tool_walkthrough.html">Tool walkthrough</a>
+      <p>Every tool on one page: a picture of it, what each input and output means, and a link to its chapter in the manual.</p>
+      <div class="meta">Pictures from the current version</div>
     </div>
     <div class="card">
       <a class="card-title" href="manual/faq.html">FAQ</a>
-      <p>About 170 answers written as the questions people actually ask: units, "what number do I put here?", stubs, bulk capacitance, stackups.</p>
+      <p>Over 160 answers written as the questions people actually ask: units, "what number do I put here?", stubs, bulk capacitance, stackups.</p>
       <div class="meta">Part of the manual</div>
     </div>
   </div>
@@ -317,7 +317,7 @@ SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
 
 <section id="verification">
   <h2>Verification &amp; math validation</h2>
-  <p class="section-lede">Every formula in the toolkit is sourced and cross-checked against published references or independent free third-party tools. These pages document each comparison.</p>
+  <p class="section-lede">Every formula names its source. The scoreboard shows how each tool compares with published and measured references, and which tools nothing checks yet.</p>
   <div class="cards">
     <div class="card">
       <a class="card-title" href="validation.html">Validation scoreboard</a>
@@ -325,18 +325,8 @@ SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
       <div class="meta">79 benchmarks · 728 checks · updated each release</div>
     </div>
     <div class="card">
-      <a class="card-title" href="verification_results.html">Earlier verification results</a>
-      <p>The original tool-vs-reference table (2026-06) with status chips and delta percentages, kept for history; the validation scoreboard supersedes it.</p>
-      <div class="meta">42 entries</div>
-    </div>
-    <div class="card">
-      <a class="card-title" href="verification_guide.html">Verification methodology</a>
-      <p>How each tool was verified — Chemandy JS extraction, closed-form math, source review, equation by hand. Includes step-by-step instructions to reproduce the manual checks.</p>
-      <div class="meta">Methodology + checklist</div>
-    </div>
-    <div class="card">
       <a class="card-title" href="validation_references.html">Third-party validators</a>
-      <p>Curated list of free online tools you can cross-check the toolkit against, organised by tool category. Includes Chemandy, KiCad PCB Calculator, Polar Si9000e, pdntool.com, NW Engineering PDN, Saturn, Omni Calculator, and more.</p>
+      <p>Curated list of free online tools you can cross-check the toolkit against, organised by tool category, with what to compare for each tool. Includes Sierra Circuits, Saturn, Chemandy, pdntool.com, Omni Calculator and more.</p>
       <div class="meta">Cross-reference table</div>
     </div>
   </div>
@@ -381,7 +371,7 @@ SPDX-License-Identifier: LicenseRef-CastGuidance-PCB-Toolkit-EULA
 
 <section id="source">
   <h2>Source code &amp; license</h2>
-  <p class="section-lede">The build artefacts (the <code>.exe</code>) are distributed under a permissive EULA. The Python source itself is closed-source, hosted in a private repository.</p>
+  <p class="section-lede">The build artefacts (the <code>.exe</code>) are distributed under a permissive EULA. The source code is closed and kept in a private repository.</p>
   <div class="cards">
     <div class="card">
       <a class="card-title" href="https://github.com/otac0011/CastGuidance_PCB_Toolkit">Public repo</a>

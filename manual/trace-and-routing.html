@@ -45,11 +45,13 @@ before you have to treat it as a transmission line.</p>
 <p><strong>Methodology dropdown.</strong> IPC-2251 knee frequency (BW = 0.35 / t_r), Howard
 Johnson (BW = 0.5 / t_r, more conservative), or direct frequency entry if you
 already know the number.</p>
-<p><strong>Inputs.</strong> Rise time t_r measured 20–80 %, the frequency if you chose direct
-entry, and ε_r_eff for the propagation velocity.</p>
+<p><strong>Inputs.</strong> Rise time t_r measured 10–90 %, the frequency if you chose direct
+entry, ε_r_eff for the propagation velocity, and the <strong>wavelength fraction</strong>
+that counts as long: λ/4, λ/6, λ/7, λ/10 (the default) or λ/20. If your
+datasheet gives a 20–80 % time, multiply it by about 1.5 first.</p>
 <p><strong>Outputs.</strong> Signal bandwidth (the knee frequency), the wavelength at that
-frequency, and the maximum conductor length before reflections matter —
-typically λ/6 of the knee.</p>
+frequency, and the maximum trace length: the chosen fraction of that
+wavelength.</p>
 <p><strong>Insight.</strong> The number that matters is the <em>edge rate</em>, not the clock rate. A
 10 MHz clock from a modern FPGA with a 200 ps edge has a knee frequency near
 1.75 GHz and needs the same care as a much faster bus. Ask what the driver's
@@ -75,9 +77,10 @@ after a change its row reads &quot;press Solve 2D&quot; until you press it again
 the 2D solver is the headline (solder mask, or outside the Clemens Method's
 tables), the headline waits for the button too.</p>
 <p><strong>On the web.</strong> The web version has no field solvers here: no 2D solve, no
-solder mask option. The Clemens Method answers every line; it was trained on
-the desktop's 2D solver, so nothing is solved as you type. The desktop app has
-everything.</p>
+solder mask option. The Clemens Method answers every line inside its tables; it
+was trained on the desktop's 2D solver, so nothing is solved as you type.
+Outside the tables the headline is a closed form, labelled as one, with the
+reason under it. The desktop app has everything.</p>
 <p><strong>Topology.</strong> Pick from Standard Microstrip, Embedded Microstrip, Differential
 Microstrip, CPWG, Differential CPWG, Stripline, Edge-Coupled Differential
 Stripline, or Broadside-Coupled Differential Stripline. The dimensioned diagram
@@ -125,7 +128,7 @@ tick it and H follows the built (or the sold) thickness.</p>
 <p><strong>Inputs.</strong> Trace width W, copper thickness T and substrate height H are always
 shown. The rest appear only when the topology needs them: cover height h_cover
 for embedded microstrip, top substrate h_top for any stripline (broadside
-included), edge spacing s for any differential variant, broadside spacing s_b
+included), edge spacing s for the edge-coupled pairs, broadside spacing s_b
 for broadside-coupled, and coplanar gap g for CPWG variants. H is the laminate
 under the trace (its underside to the plane); h_top is the trace's top to the
 upper plane; a broadside pair is H, the lower trace, s_b, the upper trace and
@@ -146,7 +149,7 @@ which solves the same cross-section). Below them, every closed form is listed wi
 2D answer. Treat the 2D number as the reference for a uniform line's
 impedance: it is checked within 0.3 % against Cohn's exact stripline (see
 <a href="verification-and-limits.html#the-2d-field-solver-validation">Verification and limits</a>).
-A solve takes 17–400 ms; the status line shows the time and the grid size.</p>
+A solve takes 25–550 ms; the status line shows the time and the grid size.</p>
 <p><strong>Analytic outputs.</strong> Four independent closed-form estimates — Cohn (1955),
 Hammerstad-Jensen, IPC-2141 and Ghione-Naldi. Only the methods that apply to
 the chosen topology produce a number; the rest show <code>—</code>. For the differential
@@ -250,15 +253,16 @@ case, not a statistic: a real board lies inside it. A controlled-impedance
 fab also trims the widths toward the target, so what it delivers spreads
 less. No fab publishes its etch as a ± figure, so the width tolerance is the
 least certain number here.</p>
-<p><strong>Speed.</strong> The corners solve when you press <strong>Solve the corners</strong>, off the UI
-thread on the desktop and in a few tenths of a second in the browser. They
-reuse the nominal answer when it is current.</p>
+<p><strong>Speed.</strong> The corners solve when you press <strong>Solve the corners</strong> and reuse the
+nominal answer when it is current. On the web the corners and the yield come
+from the Clemens Method.</p>
 <h3 id="width-for-a-target-and-yield">Width for a target, and yield</h3>
 <p>A card under the corners answers two questions without you iterating by hand.</p>
 <p><strong>Find the width.</strong> Enter the target (Z₀, or Zdiff for a pair) and press
 <strong>Find the width</strong>. The tool searches the width by the
 <a href="#the-clemens-method">Clemens Method</a>,
-then solves that width on the real 2D field solver. If the solver disagrees, it
+then solves that width on the real 2D field solver (desktop only; the web stops
+at the Clemens Method). If the solver disagrees, it
 takes the difference out once and solves again. It sets W to the answer and
 shows the solver's impedance there, usually within 0.2 % of the target in one
 or two solves. Solder mask is not in the Clemens Method's tables: untick it,
@@ -481,9 +485,10 @@ differential impedance and it sweeps a two-dimensional grid of trace widths and
 edge-to-edge spacings, showing every combination that lands inside your
 tolerance band.</p>
 <p><strong>Inputs.</strong> Structure (edge-coupled microstrip or edge-coupled embedded
-microstrip), target Z_diff and tolerance, substrate εr, frequency, copper
-thickness T, substrate height H, cover height h_cover for the embedded variant,
-and the W and S sweep ranges that bound the search.</p>
+microstrip), a <strong>protocol preset</strong> that fills in the target Z_diff and
+tolerance, substrate εr, copper thickness T, substrate height H, the cover's
+height h_cover and εr for the embedded variant, the W and S sweep ranges that
+bound the search, and the <strong>grid size</strong> per axis (25 by default).</p>
 <p><strong>Outputs.</strong></p>
 <ul>
 <li>A 3D isometric surface of Z_diff over (W, S), with a <strong>green band</strong> filling
@@ -495,7 +500,7 @@ both are less sensitive to etch variation.</li>
 S/H ratios.</li>
 <li>Diagnostics for &quot;no cell hits the band — widen the sweep&quot; and &quot;the
 recommendation is sitting on the edge of the swept range&quot;.</li>
-<li>A standing validation warning: this closed form reads Zdiff high (see
+<li>Where the closed form is used, a warning that it reads Zdiff high (see
 below). Confirm the recommended W and S in the Trace Impedance tool's 2D
 solver before you commit a stackup.</li>
 </ul>
@@ -503,19 +508,20 @@ solver before you commit a stackup.</li>
 given Z_diff; there is a whole valley of them. Seeing the valley tells you
 which end of it is robust. A solution at the narrow-trace end will drift with
 etch tolerance far more than one at the wide end.</p>
-<p><strong>Insight.</strong> Common targets: 90 Ω for USB 2.0, 100 Ω for Ethernet, PCIe Gen3+
-and HDMI, 120 Ω for CAN-FD. If the green band is empty, the usual fix is a
+<p><strong>Insight.</strong> Common targets: 90 Ω for USB 2.0 and 3.x, 85 Ω for PCIe and USB4,
+100 Ω for Ethernet and HDMI, 120 Ω for CAN. If the green band is empty, the usual fix is a
 thinner dielectric to the reference plane, not a different trace width.</p>
 <h3 id="how-far-to-trust-the-designers-surface">How far to trust the designer's surface</h3>
-<p>For <strong>edge-coupled microstrip</strong> and <strong>symmetric edge-coupled stripline</strong> the
-surface comes from the <a href="#the-clemens-method">Clemens Method</a>, within 0.25 % of
-the 2D field solver. The line under the recommendation says so.</p>
-<p>The other structures (embedded, asymmetric, broadside) still use the designer's
-closed form: a Hammerstad–Jensen single line and a coupling term
-0.347·e^(−2.655·s/h). Against the 2D field solver it reads Zdiff 8–15 % high on
-microstrip pairs, because that coupling term is nearly zero at ordinary spacings
+<p>For <strong>edge-coupled microstrip</strong> the surface comes from the <a href="#the-clemens-method">Clemens
+Method</a>, within 1 % of the 2D field solver. The line under
+the recommendation says so.</p>
+<p>The <strong>embedded</strong> structure, and any cell outside the Clemens Method's tables,
+still uses the designer's closed form: a Hammerstad–Jensen single line and a
+coupling term 0.347·e^(−2.655·s/h). Against the 2D field solver it reads Zdiff
+8–15 % high on microstrip pairs, because that coupling term is nearly zero at
+ordinary spacings
 (<a href="verification-and-limits.html#closed-forms-against-the-2d-solver">validation</a>).
-For those structures, confirm the numbers in Trace Impedance.</p>
+Confirm those numbers in Trace Impedance.</p>
 <h3 id="fab-tolerance-corners-designer">Fab-tolerance corners (designer)</h3>
 <p>The corners card takes the recommended (W, S) to the fab's <strong>High Z</strong> and
 <strong>Low Z</strong> corners. It uses the same fab classes and tolerances as
@@ -628,6 +634,8 @@ under Show advanced).</li>
 <li>εr of that dielectric.</li>
 <li>The lands: pad length, pad width, and the gap between one part's two pads.</li>
 <li>Your <strong>minimum pad-to-pad gap</strong> between the two parts (default 5 mil).</li>
+<li>Whether the plane is <strong>voided under the pads</strong>. The distance above is then to
+the deeper plane.</li>
 </ul>
 <p><strong>Outputs.</strong></p>
 <ul>
@@ -719,24 +727,34 @@ halves the current, an assumption IPC-2152's measurements overturned, so there
 IPC-2152 gives about 1.4–1.5× as much. A nearby plane raises the IPC-2152
 figure further. Use IPC-2152 unless a customer specification names IPC-2221
 (<a href="verification-and-limits.html#current-capacity">validation</a>).</p>
-<p><strong>Inputs.</strong> Width W, thickness T, length L, current I, allowed temperature rise
-ΔT, ambient T_a, frequency (for skin depth), distance to the nearest plane
-(IPC-2152 only), and a parallel count for paralleled power feeds.</p>
-<p><strong>Outputs.</strong> Cross-section, the recommended width for your current, DC
-resistance, voltage drop, power dissipated (in W and dBm), skin depth, the
-skin-depth-to-thickness ratio, and the &quot;virtual&quot; ΔT the formula was calibrated
-against.</p>
+<p><strong>Solve</strong> picks the question: the width for a current, or the current a width
+carries. <strong>Layer</strong> is external or internal.</p>
+<p><strong>Inputs.</strong> Width W or current I, thickness T, length L, allowed temperature
+rise ΔT, ambient T_a and frequency (for skin depth; 0 skips it). With IPC-2152
+you can also tick <strong>Ground plane present</strong> and give its distance and copper
+weight, or tick <strong>Parallel conductors share load</strong> and give their number.</p>
+<p><strong>Outputs.</strong> Width and current capacity, cross-section, DC resistance, voltage
+drop, power dissipated (in W and dBm), skin depth, the skin-depth-to-thickness
+ratio, and the &quot;virtual&quot; ΔT the formula was calibrated against. <strong>CF plane</strong> and
+<strong>CF parallel</strong> are the correction factors the plane and the parallel
+conductors apply.</p>
 <p><strong>Insight.</strong> ΔT of 10 °C is conservative, 20 °C is normal, 30 °C is aggressive
 but common in power sections. The plane distance input matters a lot in
 IPC-2152 — a trace over a nearby plane runs much cooler than one in free space
 because the plane is a heatsink.</p>
 <h2 id="fusing-current">Fusing Current</h2>
 <p>The current at which a trace melts, via Onderdonk's adiabatic equation.</p>
-<p><strong>Methodology dropdown.</strong> Onderdonk 1928 (adiabatic, conservative), or
-Onderdonk × a user multiplier when you want to apply your own derating.</p>
-<p><strong>Inputs.</strong> Width W, thickness T, fault duration t, ambient T_a, the multiplier
-if you chose the advisory method, and optionally a steady-state current for
-cross-checking against the ampacity tool.</p>
+<p><strong>Methodology dropdown.</strong></p>
+<ul>
+<li><strong>Onderdonk 1928</strong> (adiabatic, conservative), for faults up to about 1 s.</li>
+<li><strong>Brooks-Adam 2015</strong> (transient), which lets the board carry heat away. Use it
+for longer faults.</li>
+<li><strong>Onderdonk × user multiplier</strong>, to apply your own derating.</li>
+</ul>
+<p><strong>Inputs.</strong> Width W, thickness T, fault duration t, ambient T_a, and the
+multiplier if you chose that method. Brooks-Adam also asks for the
+<strong>steady-state I_∞</strong>, the current the trace carries for ever; at 0 it gives the
+Onderdonk answer.</p>
 <p><strong>Outputs.</strong> Fusing current at your chosen duration, the raw Onderdonk value,
 and the cross-section in both mil² and circular mils.</p>
 <p><strong>Adiabatic means</strong> the model assumes <em>no</em> heat escapes during the fault — all

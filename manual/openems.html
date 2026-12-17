@@ -130,7 +130,7 @@ the exact value:</p>
 <tr>
 <td>High</td>
 <td>about −0.4 % / −0.2 %</td>
-<td>30 s – 3 min</td>
+<td>1–3 min</td>
 </tr>
 </tbody>
 </table>
@@ -165,14 +165,21 @@ value: that is the line's real dispersion at the pulse's frequency, not error.</
 runs inside a browser sandbox. In the web build the 3D section is visible but
 disabled, with a banner explaining that 3D FDTD simulation runs locally only
 and a link to download the desktop app.</p>
-<p><strong>Everything else in the toolkit is identical between the two builds.</strong> The
-analytic impedance estimates, the 2D field solver and the laminate builder,
-and all 48 other tools, work exactly the same in the browser. The 2D solver is
-pure managed code, compiled ahead of time to WebAssembly, so a solve takes
-about the same time in the browser as on a desktop (a microstrip in roughly
-0.1 s). It runs only when you press <strong>Solve 2D</strong>, so typing never waits on it;
-the browser runs it on its one thread, so a slow pair geometry may pause the
-page briefly while it solves.</p>
+<h3 id="what-else-differs-in-the-browser">What else differs in the browser</h3>
+<p>Every tool is in both builds. These parts of them are desktop-only or lighter
+on the web:</p>
+<ul>
+<li><strong>The 2D field solver</strong> in Trace Impedance, with its solder mask option and
+its Solve buttons. The web gives the <a href="trace-and-routing.html#the-clemens-method">Clemens
+Method</a>, pre-solved by that solver.</li>
+<li><strong>Conductor Loss and Insertion Loss</strong> take a cross-section's loss from tables
+made with the same solver. A section outside them gives a message, not a number.</li>
+<li><strong>Flex Hatch Impedance</strong> gives its best fit only. The solve over the hatch is
+on the desktop.</li>
+<li><strong>Via Properties</strong> starts with the via network alone. The full wave runs on
+its button and can take a minute or more.</li>
+<li><strong>The AI helper</strong> is desktop-only.</li>
+</ul>
 <h2 id="what-ships-with-the-desktop-installer">What ships with the desktop installer</h2>
 <p>The Windows installer bundles a portable Python runtime, the openEMS native
 engine and its dependencies, and the sidecar script that connects them to the

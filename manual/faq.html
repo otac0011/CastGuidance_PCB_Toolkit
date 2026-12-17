@@ -42,20 +42,27 @@ description of a tool instead, the <a href="index.html#tool-reference">tool refe
 walks each one field by field.</p>
 <h2 id="getting-started">Getting started</h2>
 <h3 id="what-is-this-toolkit-for">What is this toolkit for?</h3>
-<p>It is a set of 49 design-time calculators for printed circuit boards —
-impedance, signal integrity, power integrity, RF matching, thermal, EMC, DFM
-and cost. You type geometry and materials in, you get engineering answers out,
+<p>It is a set of around fifty design-time calculators for printed circuit boards —
+impedance, signal integrity, power integrity, RF matching, thermal, EMC and
+DFM. You type geometry and materials in, you get engineering answers out,
 and every formula names the standard behind it. It is a calculator set, not a
 simulator: see <a href="#what-can-this-toolkit-not-do">what it does not do</a>.</p>
 <h3 id="do-i-need-to-install-anything">Do I need to install anything?</h3>
 <p>No. The browser build runs the entire toolkit as WebAssembly in your own tab —
 nothing to install, no account, nothing uploaded. Install the Windows desktop
-build only if you want the bundled openEMS 3D field solver.</p>
+build if you want the 2D and 3D field solvers or the AI helper.</p>
 <h3 id="what-is-the-difference-between-the-browser-version-and-the-windows-app">What is the difference between the browser version and the Windows app?</h3>
-<p>One thing: the desktop build bundles the openEMS 3D FDTD solver, so the Trace
-Impedance tool can run a real full-wave extraction. Every other tool, and the
-analytic impedance estimates, behave identically in both. In the browser the 3D
-section is visible but disabled with a banner explaining why.</p>
+<p>Both have every tool. The desktop app adds the 2D field solver, the openEMS 3D
+solver and the <a href="getting-started.html#the-ai-helper">AI helper</a>. In the browser,
+impedance comes from the Clemens Method, which was trained on the 2D solver and
+agrees with it within 1 %, and the 3D section is disabled with a banner saying
+why. <a href="openems.html#what-else-differs-in-the-browser">What else differs in the
+browser</a> lists the rest.</p>
+<h3 id="what-is-the-ai-helper">What is the AI helper?</h3>
+<p>A chat in the desktop app that answers questions from this manual and names the
+sections it used. It runs on your own computer and sends nothing you type
+anywhere. It asks before its one-time model download of about 2 GB. See <a href="getting-started.html#the-ai-helper">The AI
+helper</a>.</p>
 <h3 id="is-it-free-can-i-use-it-commercially">Is it free? Can I use it commercially?</h3>
 <p>Yes to both. The licence permits commercial use.</p>
 <h3 id="does-it-upload-my-design-or-phone-home">Does it upload my design or phone home?</h3>
@@ -69,9 +76,10 @@ the toolkit's name for a thing — <code>Onderdonk</code> finds Fusing Current, 
 finds the Differential Pair Designer, <code>creepage</code> finds Min Conductor Spacing,
 <code>NSMD</code> finds the BGA Pad Designer.</p>
 <h3 id="where-is-the-calculate-button">Where is the Calculate button?</h3>
-<p>There isn't one. Every tool recalculates as you type. The single exception is
-<strong>Run 3D Simulation</strong> on the impedance tool, which is explicit because it takes
-tens of seconds to minutes.</p>
+<p>There isn't one. Tools recalculate as you type. Only slow work has a button: the
+2D and 3D solvers and the fab corners in Trace Impedance, the solve over a flex
+hatch, and the Monte Carlo runs. In the browser the via network and the plane
+pair wait for <strong>Solve</strong> too.</p>
 <h3 id="what-do-the-coloured-banners-under-the-outputs-mean">What do the coloured banners under the outputs mean?</h3>
 <p><strong>INFO</strong> is context worth knowing, <strong>WARN</strong> means something is outside a normal
 range or a manufacturability limit has been crossed, and <strong>ERROR</strong> means the
@@ -79,16 +87,19 @@ inputs describe something that cannot be built. A tool never silently clamps a
 bad input and shows you a plausible number instead.</p>
 <h3 id="can-i-save-my-work">Can I save my work?</h3>
 <p>In a few tools. The Design Wizard saves its answers to a file you can reopen and
-exports its report as HTML or text, the Stackup Builder saves its stack, and the
-LC Matching Ladder exports Touchstone, HTML or TXT. Elsewhere inputs reset to
+exports its report as HTML or text. The Stackup Builder saves its stack and
+exports HTML, CSV and Altium. The LC Matching Ladder exports Touchstone, HTML or
+TXT, and the Bulk Capacitance Wizard a text file. Elsewhere inputs reset to
 defaults each time you open a tool.</p>
 <h3 id="can-i-open-my-gerber-altium-or-kicad-files">Can I open my Gerber, Altium or KiCad files?</h3>
 <p>No. There is no CAD import of any kind — no Gerber, ODB++, IPC-2581, netlist,
 project file, stackup file, IBIS model or Touchstone import. Every input is
 typed. Get the number from your CAD tool and enter it.</p>
 <h3 id="why-did-my-inputs-reset-when-i-came-back-to-a-tool">Why did my inputs reset when I came back to a tool?</h3>
-<p>Because there is no document model — each tool opens at its defaults. If you
-need to keep a result, export it (Wizard, LC Ladder) or screenshot it.</p>
+<p>Because there is no document model — each tool opens at its defaults, except the
+Design Wizard, which keeps its answers while the app is open. If you need to keep
+a result, use the tool's export if it has one (<a href="files-and-formats.html#what-the-toolkit-can-export">which do</a>),
+or take a screenshot.</p>
 <h3 id="can-i-run-it-on-macos-or-linux">Can I run it on macOS or Linux?</h3>
 <p>Use the browser build, which runs anywhere with a modern browser. The packaged
 desktop installer with the bundled solver is Windows-only.</p>
@@ -101,12 +112,12 @@ input, what you got, what you expected and where your expectation came from.</p>
 <h2 id="units-and-reading-results">Units and reading results</h2>
 <h3 id="is-a-mil-a-millimetre">Is a &quot;mil&quot; a millimetre?</h3>
 <p>No — a mil is one <strong>thousandth of an inch</strong>, exactly 0.0254 mm or 25.4 µm. It
-is the dominant unit in North American PCB fabrication, so most fields default
-to it. Package drawings from semiconductor vendors are metric.</p>
+is the dominant unit in North American PCB fabrication. The app starts in mm; the
+<strong>Units</strong> switch changes every length to mil. Package drawings from semiconductor vendors are metric.</p>
 <h3 id="how-do-i-switch-between-mm-and-mils">How do I switch between mm and mils?</h3>
 <p>Use the <strong>Units</strong> switch in the header bar at the top right of the window. It
-sets mm or mil for every length in every tool, inputs and outputs alike, and is
-remembered between sessions. Switching units converts the display; it never
+sets mm or mil for every length in every tool, inputs and outputs alike. The
+desktop app remembers it between sessions. Switching units converts the display; it never
 reinterprets what you typed.</p>
 <h3 id="what-is-the-difference-between-dk-εr-and-ε_eff">What is the difference between Dk, εr and ε_eff?</h3>
 <p><strong>Dk</strong> (also written εr) is the bulk permittivity of the laminate from its
@@ -212,28 +223,29 @@ the <a href="design-wizard.html">Design Wizard</a> for a whole-stackup recommend
 <h3 id="how-do-i-get-a-50-ω-trace">How do I get a 50 Ω trace?</h3>
 <p>Open <a href="trace-and-routing.html#trace-impedance-openems-3d">Trace Impedance</a>, pick
 your topology, enter the material and the dielectric height to the reference
-plane, then adjust the trace width until the analytic estimates read 50 Ω. The
-dielectric height matters more than anything else — if 50 Ω needs an
+plane. Then adjust the trace width until the large number reads 50 Ω, or open
+<strong>Show advanced</strong> and let <strong>Find the width</strong> do it. The dielectric height matters more than anything else — if 50 Ω needs an
 unmanufacturably wide or narrow trace, change the layer spacing, not the width.</p>
-<h3 id="there-are-four-impedance-numbers-which-one-do-i-use">There are four impedance numbers. Which one do I use?</h3>
-<p>When they agree, any of them. Hammerstad-Jensen is the usual choice for
-microstrip and Cohn for stripline. What matters more than picking one is the
-<strong>spread between them</strong>: close agreement means your geometry is well inside
-their validated range.</p>
-<h3 id="why-do-the-four-analytic-estimates-disagree-with-each-other">Why do the four analytic estimates disagree with each other?</h3>
-<p>Because each is an empirical fit with its own validated range of W/H, T/H and
-εr, and your geometry has fallen outside one or more of them. Treat divergence
-as a warning rather than a nuisance — that is exactly when to run the 3D solver
-or change the geometry until they converge.</p>
+<h3 id="there-are-several-impedance-numbers-which-one-do-i-use">There are several impedance numbers. Which one do I use?</h3>
+<p>The large one at the top: the <a href="trace-and-routing.html#the-clemens-method">Clemens
+Method</a>, within 1 % of the 2D field
+solver. On the desktop, <strong>Solve 2D</strong> checks it on your exact cross-section. The
+closed forms beside it are for comparison with other calculators.</p>
+<h3 id="why-do-the-closed-form-estimates-disagree-with-each-other">Why do the closed-form estimates disagree with each other?</h3>
+<p>Because each is an empirical fit with its own range of W/H, T/H and εr, and some
+read off even inside it: IPC-2141 reads 4–11 % low on ordinary microstrip
+(<a href="verification-and-limits.html#which-do-not-known-failures">validation</a>). Do not
+average them. Use the Clemens Method or the 2D solver.</p>
 <h3 id="when-should-i-run-the-3d-simulation">When should I run the 3D simulation?</h3>
-<p>When the analytic estimates disagree, when your copper is unusually thick, when
-you have a tight coplanar gap, or as a final confirmation once the geometry is
-settled. Converge with the instant analytic numbers first — running FDTD on
-every trial width wastes minutes for nothing.</p>
+<p>When the question is about something a cross-section cannot show, such as loss
+and dispersion of a whole line, or as an independent check of a geometry you are
+about to commit to. For a uniform line's Z₀ the 2D solver is the reference, and
+it takes under a second. Settle the geometry first: running FDTD on every trial
+width wastes minutes for nothing.</p>
 <h3 id="why-is-the-3d-simulation-greyed-out">Why is the 3D simulation greyed out?</h3>
 <p>You are in the browser build. The solver is a native compiled engine driven
 through a Python sidecar, and neither runs in a browser sandbox. Install the
-Windows desktop build if you need it; everything else is identical.</p>
+Windows desktop build if you need it.</p>
 <h3 id="how-long-does-a-3d-simulation-take">How long does a 3D simulation take?</h3>
 <p>Tens of seconds at coarse mesh settings, up to several minutes at fine ones.
 The <strong>Sim quality</strong> dropdown is the trade-off, and the tool reports the mesh
@@ -650,8 +662,9 @@ reference resistance); shunt-first puts it on the source side (when the load is
 below). The tool raises an advisory if your choice is the opposite of what the
 terminations call for.</p>
 <h3 id="how-many-legs-should-my-ladder-have">How many legs should my ladder have?</h3>
-<p>Start with the fewest that meet your |S11| target. One leg is an L-network and
-is fully determined. More legs buy bandwidth and lower node Q, at the cost of
+<p>Start with the fewest that meet your |S11| target. Two legs are the L-network,
+which is fully determined. One leg can rarely match both the resistance and the
+reactance. More legs buy bandwidth and lower node Q, at the cost of
 parts, board area and insertion loss. Add legs when a 2-leg solution is too
 narrow or too high-Q, not by default.</p>
 <h3 id="what-is-the-component-value-spread-slider-for">What is the component-value spread slider for?</h3>
@@ -664,7 +677,7 @@ and layout.</p>
 have been dropped. Every position you can select is a design that actually
 works — the slider never offers you a solution that fails.</p>
 <h3 id="why-is-the-spread-slider-disabled">Why is the spread slider disabled?</h3>
-<p>You have a 1- or 2-element match, which is fully determined — there is exactly
+<p>You have a 1- or 2-element match, which leaves nothing free — there is at most
 one answer, so there is no family to sweep. The slider becomes active at 3 legs.</p>
 <h3 id="what-is-node-q-and-why-should-i-care">What is node Q and why should I care?</h3>
 <p>It is how sharply tuned each node of the network is, and it predicts how touchy
@@ -786,8 +799,8 @@ It is the standard answer for a mixed-technology board.</p>
 <h3 id="what-is-the-difference-between-ipc-class-2-and-class-3">What is the difference between IPC Class 2 and Class 3?</h3>
 <p>Class 2 is the general commercial standard; Class 3 adds tighter annular ring,
 plating thickness and defect criteria for high-reliability products. Class 3
-costs about +20 % at US fabs and is effectively unavailable at low-cost Chinese
-proto fabs — the estimator warns you about that combination.</p>
+costs more, and many low-cost prototype fabs do not offer it, so ask yours
+before you design to it.</p>
 <h2 id="getting-started-on-a-new-board">Getting started on a new board</h2>
 <h3 id="where-do-i-even-start-on-a-brand-new-design">Where do I even start on a brand new design?</h3>
 <p>Open the <a href="design-wizard.html">Design Wizard</a>. Pick the preset closest to your
@@ -852,11 +865,13 @@ and <a href="signal-integrity.html#via-stub-impact-s21-eye-and-budget">Via Stub 
 decide on back-drilling.</p>
 <h2 id="trust-and-limits">Trust and limits</h2>
 <h3 id="how-do-i-know-these-numbers-are-right">How do I know these numbers are right?</h3>
-<p>Every calculator names the standard or paper it implements, and the toolkit is
-checked against a reference implementation with over fifteen thousand parity
-assertions covering every calculator's numeric output. There are also published
-verification pages comparing results against independent third-party
-calculators. See <a href="verification-and-limits.html">Verification and limits</a>.</p>
+<p>Every calculator names the standard or paper it implements. The <a href="https://otac0011.github.io/CastGuidance_PCB_Toolkit/validation.html">validation
+scoreboard</a>
+compares them with exact solutions, published measurements and other solvers, and
+shows every error, the known failures and the tools nothing checks yet. To check
+one yourself, the site also <a href="https://otac0011.github.io/CastGuidance_PCB_Toolkit/validation_references.html">lists free
+calculators</a>
+for most tools. See <a href="verification-and-limits.html">Verification and limits</a>.</p>
 <h3 id="what-does-engineering-grade-mean">What does &quot;engineering-grade&quot; mean?</h3>
 <p>Good enough to make a design decision with, not good enough to be a
 specification or a contract. The EMC tool is a screen, not a compliance
@@ -873,7 +888,7 @@ both directions. On an outer layer with no plane IPC-2152 allows about 25 % less
 current; on an inner layer, where IPC-2221 halves the current, IPC-2152 allows
 about 1.4–1.5× more. Check which methodology each tool is set to.</p>
 <h3 id="when-should-i-distrust-a-result">When should I distrust a result?</h3>
-<p>When the four analytic impedance estimates disagree with each other; when a
+<p>When a validation warning names the number you are reading; when a
 diagnostic says you are outside a standard's validated range; when you may have
 given a tool bulk Dk where it wanted ε_eff; when a datasheet number is quoted at
 a different frequency than your design; and whenever a manufacturability limit
@@ -883,8 +898,8 @@ matters and you have not asked your actual fab.</p>
 stackup file, IBIS model or Touchstone import. It cannot simulate a whole board
 or a channel end to end, produce a real eye diagram, or do thermal or mechanical
 FEA. It cannot check DRC or verify a layout, compare two revisions, or place an
-order with a fab. And it has no project model — inputs reset when you reopen a
-tool.</p>
+order with a fab. And it has no project model — in most tools, inputs reset when
+you reopen them.</p>
 <h3 id="can-it-check-my-layout-or-run-drc">Can it check my layout or run DRC?</h3>
 <p>No. It tells you what the rules <em>should</em> be; it cannot see your board and
 cannot tell you whether the board follows them. Take the numbers into your CAD

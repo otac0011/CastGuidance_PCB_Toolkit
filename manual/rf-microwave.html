@@ -63,9 +63,9 @@ frequency f₀, a sweep band for the plot, the matching objective (reflectionles
 to Z₀, or conjugate to the source), and the pass target for |S11|.</p>
 <h3 id="the-three-calculation-modes">The three calculation modes</h3>
 <ol>
-<li><strong>Raw ideal</strong> — exact mathematical values, no parasitics.</li>
-<li><strong>Ideal snapped</strong> — those values rounded to the purchasable RF grid.</li>
-<li><strong>Purchasable re-solved</strong> — the values re-solved so that the <em>real</em> network
+<li><strong>Raw (ideal, exact)</strong> — exact mathematical values, no parasitics.</li>
+<li><strong>Ideal, purchasable</strong> — those values rounded to the purchasable RF grid.</li>
+<li><strong>Purchasable + parasitics</strong> — the values re-solved so that the <em>real</em> network
 — including body ESL, mounting and solder inductance, pad capacitance and
 ESR — meets the target at f₀.</li>
 </ol>
@@ -145,13 +145,15 @@ microstrip widths solved for you.</p>
 <p><strong>Methodology dropdown.</strong> Binomial (maximally flat, monotonic VSWR — clean
 in-band response) or Chebyshev (equal-ripple — wider bandwidth at the cost of
 in-band ripple).</p>
-<p><strong>Inputs.</strong> Source Z and load Z (both must be real), design frequency,
-substrate height h and copper thickness t for the width solver, the number of
-sections (1–9), and the VSWR criterion that defines the bandwidth edge (1.5:1,
-2:1 or 3:1).</p>
-<p><strong>Outputs.</strong> Fractional bandwidth, the frequency range that meets your VSWR
-criterion, total transformer length, a per-section table of impedance / width /
-length, and a VSWR-versus-frequency plot.</p>
+<p><strong>Inputs.</strong> Source Z and load Z (both must be real), design frequency, the number
+of sections (1–9), the line's effective εr, which sets the section length, and
+the <strong>VSWR target</strong> that defines the bandwidth edge (2 by default). Tick <strong>Solve
+microstrip widths</strong> and give the substrate's εr and height and the copper
+thickness to get a width for each section.</p>
+<p><strong>Outputs.</strong> Fractional and absolute bandwidth, the lower and upper edge of the
+band that meets your VSWR target, the worst VSWR, and a table with each
+section's impedance, length and width. <strong>Monte Carlo</strong> gives the yield with
+tolerances on the two impedances, the frequency and the effective εr.</p>
 <p><strong>Insight.</strong> Each extra section roughly doubles the usable bandwidth but adds a
 quarter wavelength of board. At 2.4 GHz on FR-4 a section is about 17 mm, so a
 4-section transformer is nearly 70 mm of trace — often the reason a lumped LC
@@ -162,10 +164,10 @@ which handles complex terminations directly.</p>
 <h2 id="pi-pad-attenuator">Pi-Pad Attenuator</h2>
 <p>A resistive Pi-network attenuator (shunt → series → shunt).</p>
 <p><strong>Inputs.</strong> Attenuation in dB (3, 6, 10, 20, 30 dB are the common values), and
-Zin and Zout. Equal impedances give a symmetric pad; unequal ones give a
-matching pad.</p>
+Zin. Tick <strong>Asymmetric</strong> to give a different Zout, which makes it a matching pad.</p>
 <p><strong>Outputs.</strong> The three exact resistor values — series, shunt input, shunt
-output — each snapped to the nearest E24 standard value.</p>
+output — each snapped to the nearest E24 standard value, and the attenuation the
+E24 parts really give. <strong>Monte Carlo</strong> gives the yield with resistor tolerance.</p>
 <h2 id="t-pad-attenuator">T-Pad Attenuator</h2>
 <p>The dual topology (series → shunt → series). Same inputs as the Pi-pad;
 outputs are the two series resistors and the shunt resistor, exact and
@@ -184,7 +186,8 @@ al., 1999).</p>
 <p><strong>Inputs.</strong> Shape (square, hexagonal, octagonal, circular), number of turns N,
 conductor width W, spacing S between turns, and the outer diameter d_out.</p>
 <p><strong>Outputs.</strong> Inductance, the back-calculated inner diameter, average diameter
-d_avg, fill factor ρ, and the shape constants K₁ and K₂ the formula uses.</p>
+d_avg, fill factor ρ, the shape constants K₁ and K₂ the formula uses, and the
+inductance per turn.</p>
 <p><strong>Insight.</strong> Circular spirals have the best inductance-per-area and the highest
 Q; octagonal is the usual compromise when your layout tool dislikes curves.
 Fill factor ρ near 0.5 is roughly optimal — pack the turns too tightly and
